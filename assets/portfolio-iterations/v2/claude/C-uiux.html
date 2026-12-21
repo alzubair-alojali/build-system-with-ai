@@ -1,0 +1,661 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light" data-palette="1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>الزبير · منظومات ومواقع للشركات في ليبيا</title>
+<meta name="description" content="الزبير، مطوّر من بنغازي. منظومات ومواقع ومتاجر وأتمتة بالذكاء الاصطناعي للشركات في ليبيا، بأسعار واضحة تبدأ من 1,200 د.ل.">
+<meta name="theme-color" content="#F8FAFC">
+<script>
+(function () {
+  var d = document.documentElement, q = new URLSearchParams(location.search), t = q.get('theme'), p = q.get('palette');
+  try { if (!t) t = localStorage.getItem('az-c-theme'); if (!p) p = localStorage.getItem('az-c-palette'); } catch (e) {}
+  if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  if (!/^[1-4]$/.test(p || '')) p = '1';
+  d.dataset.theme = t; d.dataset.palette = p;
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@500;600;700&family=Noto+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Design system: ui-ux-pro-max -> B2B Service · Minimalism & Swiss Style · Trust & Authority + Conversion · Arabic Elegant pairing */
+:root {
+  --bg: #F8FAFC; --surface: #FFFFFF; --ink: #0F172A; --muted: #475569; --line: #CBD5E1; --line-soft: #E2E8F0;
+  --primary: #1E3A8A; --on-primary: #FFFFFF; --accent: #B45309; --on-accent: #FFFFFF;
+  --f-head: "Noto Naskh Arabic", serif; --f-body: "Noto Sans Arabic", system-ui, sans-serif;
+  --s1: 8px; --s2: 16px; --s3: 24px; --s4: 32px; --s5: 48px; --s6: 64px; --s7: 96px; --s8: 144px;
+  --max: 1200px; --nav: 72px;
+  --t-fast: 150ms; --t-base: 220ms; --ease: cubic-bezier(.2, .8, .2, 1);
+  color-scheme: light;
+}
+[data-palette="2"] { --primary: #0F172A; --accent: #A16207; --line: #CBD5E1; }
+[data-palette="3"] { --primary: #1E40AF; --accent: #15803D; --line: #BFDBFE; --line-soft: #DBEAFE; }
+[data-palette="4"] { --bg: #FFFFFF; --surface: #FAFAFA; --ink: #09090B; --muted: #52525B; --line: #D4D4D8; --line-soft: #E4E4E7; --primary: #18181B; --accent: #18181B; }
+[data-theme="dark"] { --bg: #0B1120; --surface: #0F172A; --ink: #F1F5F9; --muted: #94A3B8; --line: #334155; --line-soft: #1E293B; --primary: #9DB8F2; --on-primary: #0B1120; --accent: #F59E0B; --on-accent: #1A0F00; color-scheme: dark; }
+[data-theme="dark"][data-palette="2"] { --primary: #E2E8F0; --accent: #EAB308; --on-accent: #1A1400; }
+[data-theme="dark"][data-palette="3"] { --primary: #93C5FD; --accent: #22C55E; --on-accent: #03140A; }
+[data-theme="dark"][data-palette="4"] { --bg: #09090B; --surface: #111113; --ink: #FAFAFA; --muted: #A1A1AA; --line: #3F3F46; --line-soft: #27272A; --primary: #FAFAFA; --accent: #FAFAFA; --on-accent: #09090B; }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: calc(var(--nav) + 24px); background: var(--bg); }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 17px; line-height: 1.8; letter-spacing: 0; -webkit-font-smoothing: antialiased; transition: background-color var(--t-base), color var(--t-base); }
+::selection { background: var(--primary); color: var(--on-primary); }
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; touch-action: manipulation; }
+a, button { -webkit-tap-highlight-color: transparent; }
+h1, h2, h3 { margin: 0; font-family: var(--f-head); font-weight: 700; letter-spacing: 0; text-wrap: balance; }
+p { margin: 0; text-wrap: pretty; }
+:focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; }
+bdi { unicode-bidi: isolate; }
+.skip { position: fixed; inset-inline-start: 16px; top: -80px; z-index: 100; background: var(--ink); color: var(--bg); padding: 10px 20px; border-radius: 999px; }
+.skip:focus { top: 12px; }
+.wrap { width: min(100% - 48px, var(--max)); margin-inline: auto; }
+
+/* section rhythm */
+section { padding-block: var(--s8); border-top: 1px solid var(--line-soft); }
+.hero { border-top: 0; }
+.sec-head { text-align: center; max-width: 680px; margin: 0 auto var(--s6); }
+.sec-head h2 { font-size: clamp(34px, 2.2rem + 1.4vw, 54px); line-height: 1.35; color: var(--ink); }
+.sec-head p { margin-top: var(--s2); color: var(--muted); font-size: 18px; }
+.rule { height: 2px; background: var(--primary); transform-origin: right center; }
+.rule.thin { height: 1px; background: var(--line); }
+
+/* buttons */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 28px; border-radius: 999px;
+  font-family: var(--f-body); font-weight: 600; font-size: 16px; line-height: 1; white-space: nowrap; cursor: pointer; border: 1px solid transparent;
+  transition: background-color var(--t-base) var(--ease), color var(--t-base) var(--ease), border-color var(--t-base) var(--ease), transform var(--t-fast) var(--ease);
+}
+.btn svg { width: 18px; height: 18px; transition: transform var(--t-base) var(--ease); }
+.btn:active { transform: scale(.97); }
+.btn-cta { background: var(--accent); color: var(--on-accent); }
+.btn-cta:hover { background: color-mix(in srgb, var(--accent) 85%, #000); }
+[data-theme="dark"] .btn-cta:hover { background: color-mix(in srgb, var(--accent) 85%, #fff); }
+.btn-out { border-color: var(--ink); color: var(--ink); background: transparent; }
+.btn-out:hover { background: var(--ink); color: var(--bg); }
+.btn-out:hover svg { transform: translateX(-4px); }
+.btn-lg { min-height: 60px; padding: 0 36px; font-size: 17px; }
+.tlink { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; color: var(--primary); border-bottom: 1px solid currentColor; padding-bottom: 2px; transition: gap var(--t-base) var(--ease), color var(--t-base); }
+.tlink svg { width: 17px; height: 17px; transition: transform var(--t-base) var(--ease); }
+.tlink:hover svg { transform: translateX(-4px); }
+
+/* nav */
+.nav { position: sticky; top: 0; z-index: 50; height: var(--nav); background: var(--bg); border-bottom: 1px solid var(--line); transition: background-color var(--t-base), border-color var(--t-base); }
+.nav .wrap { height: 100%; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 24px; }
+.brand { justify-self: start; font-family: var(--f-head); font-weight: 700; font-size: 26px; line-height: 1; display: inline-flex; align-items: center; gap: 10px; }
+.brand i { width: 12px; height: 12px; background: var(--primary); display: inline-block; }
+.links { display: flex; gap: 4px; }
+.links a { padding: 10px 16px; font-size: 15px; color: var(--muted); border-radius: 999px; transition: color var(--t-fast), background-color var(--t-fast); }
+.links a:hover { color: var(--ink); background: var(--line-soft); }
+.end { justify-self: end; display: flex; align-items: center; gap: 8px; }
+.end .btn { min-height: 44px; padding: 0 20px; font-size: 15px; }
+.lang { font-size: 14px; font-weight: 600; color: var(--muted); padding: 10px 8px; min-height: 44px; display: inline-flex; align-items: center; }
+.lang:hover { color: var(--ink); }
+.ic { width: 44px; height: 44px; display: inline-grid; place-items: center; border-radius: 999px; border: 1px solid var(--line); background: transparent; cursor: pointer; transition: background-color var(--t-fast), border-color var(--t-fast); }
+.ic:hover { background: var(--line-soft); }
+.ic svg { width: 18px; height: 18px; }
+.theme-ic .moon { display: none; }
+[data-theme="dark"] .theme-ic .sun { display: none; }
+[data-theme="dark"] .theme-ic .moon { display: block; }
+.menu-ic { display: none; }
+.pal { position: relative; }
+.pal-btn { gap: 0; }
+.pal-btn span { width: 14px; height: 14px; background: var(--primary); box-shadow: 4px 4px 0 -1px var(--accent); }
+.pal-menu {
+  position: absolute; top: calc(100% + 8px); inset-inline-end: 0; z-index: 60; width: 236px; padding: 8px; background: var(--surface); border: 1px solid var(--line);
+  opacity: 0; visibility: hidden; transform: translateY(-4px); transition: opacity var(--t-fast), transform var(--t-fast), visibility 0s var(--t-fast);
+}
+.pal-menu.open { opacity: 1; visibility: visible; transform: none; transition: opacity var(--t-base) var(--ease), transform var(--t-base) var(--ease); }
+.pal-menu p { font-size: 13px; color: var(--muted); padding: 6px 10px 4px; }
+.pal-opt { width: 100%; display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 10px; border: 0; background: transparent; cursor: pointer; font-size: 15px; text-align: start; }
+.pal-opt:hover { background: var(--line-soft); }
+.pal-opt b { display: flex; direction: ltr; }
+.pal-opt b i { width: 14px; height: 14px; }
+.pal-opt[aria-checked="true"] { background: var(--line-soft); font-weight: 600; }
+.pal-opt[aria-checked="true"]::after { content: ""; margin-inline-start: auto; width: 8px; height: 8px; background: var(--primary); }
+
+/* hero */
+.hero { padding-block: var(--s7) 0; }
+.hero-in { text-align: center; display: flex; flex-direction: column; align-items: center; }
+.hero h1 { font-size: clamp(42px, 1.8rem + 4.4vw, 84px); line-height: 1.4; max-width: 16ch; }
+.hero h1 em { font-style: normal; color: var(--primary); }
+.lede { margin-top: var(--s3); font-size: clamp(18px, 1rem + .5vw, 22px); line-height: 1.75; color: var(--muted); max-width: 40ch; }
+.cta-row { margin-top: var(--s5); display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+.facts { margin-top: var(--s7); }
+.facts ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); }
+.facts li { padding: var(--s3) var(--s3) var(--s5); text-align: center; border-inline-start: 1px solid var(--line); }
+.facts li:first-child { border-inline-start: 0; }
+.facts small { display: block; font-size: 14px; color: var(--muted); }
+.facts strong { display: block; margin-top: 4px; font-size: 18px; font-weight: 600; line-height: 1.5; }
+
+/* services */
+.svc-grid { display: grid; grid-template-columns: repeat(4, 1fr); border-bottom: 1px solid var(--line); }
+.svc { padding: var(--s4) var(--s3) var(--s5); text-align: center; display: flex; flex-direction: column; align-items: center; border-inline-start: 1px solid var(--line); transition: background-color var(--t-base); }
+.svc:first-child { border-inline-start: 0; }
+.svc:hover { background: var(--surface); }
+.svc h3 { font-size: 26px; line-height: 1.5; }
+.svc p { margin-top: var(--s1); font-size: 15px; color: var(--muted); max-width: 24ch; }
+.svc .from { margin-top: auto; padding-top: var(--s4); font-size: 14px; color: var(--muted); }
+.svc .amt { font-size: 38px; font-weight: 600; line-height: 1.3; color: var(--primary); font-variant-numeric: tabular-nums; }
+.svc .amt span { font-size: 18px; font-weight: 500; margin-inline-start: 6px; }
+.svc-note { margin-top: var(--s4); text-align: center; color: var(--muted); font-size: 16px; }
+
+/* work */
+.project + .project { margin-top: var(--s7); }
+.frame { max-width: 920px; margin-inline: auto; width: 100%; border: 1px solid var(--line); background: var(--surface); text-align: start; }
+.frame-bar { height: 40px; display: flex; align-items: center; gap: 16px; padding-inline: 16px; border-bottom: 1px solid var(--line); }
+.frame-bar .sq { display: flex; gap: 6px; direction: ltr; }
+.frame-bar .sq i { width: 9px; height: 9px; background: var(--line); }
+.frame-bar .addr { margin-inline: auto; font-size: 12px; color: var(--muted); direction: ltr; border: 1px solid var(--line-soft); padding: 2px 18px; border-radius: 999px; }
+.screen { padding: clamp(16px, 3vw, 32px); display: grid; gap: clamp(12px, 1.6vw, 18px); font-size: clamp(11px, .55rem + .45vw, 14px); line-height: 1.6; min-height: clamp(200px, 22vw, 290px); align-content: start; }
+.scr-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.scr-top b { font-family: var(--f-head); font-size: 1.6em; }
+.scr-btn { background: var(--primary); color: var(--on-primary); padding: .4em 1.2em; border-radius: 999px; font-weight: 600; }
+.tbl { border-top: 2px solid var(--primary); }
+.tr { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 12px; padding: .8em .2em; border-bottom: 1px solid var(--line-soft); align-items: center; }
+.tr.th { color: var(--muted); font-size: .92em; }
+.tr .warn { color: var(--accent); font-weight: 600; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { padding: .45em 1.1em; border: 1px solid var(--line); border-radius: 999px; font-variant-numeric: tabular-nums; }
+.chip.on { background: var(--primary); color: var(--on-primary); border-color: var(--primary); }
+.chip.off { color: var(--muted); text-decoration: line-through; }
+.kpis { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 2px solid var(--primary); }
+.kpis div { padding: .9em .2em; border-inline-start: 1px solid var(--line-soft); padding-inline: 1em; }
+.kpis div:first-child { border-inline-start: 0; padding-inline-start: .2em; }
+.kpis small { display: block; color: var(--muted); }
+.kpis b { font-size: 1.9em; font-weight: 600; font-variant-numeric: tabular-nums; }
+.project { display: grid; grid-template-columns: 5fr 7fr; gap: var(--s6); align-items: center; }
+.project .frame { max-width: none; margin: 0; }
+.spec { border-top: 2px solid var(--primary); text-align: start; }
+.spec div { padding: var(--s3) 0; border-bottom: 1px solid var(--line); }
+.spec small { display: block; font-size: 13px; color: var(--muted); margin-bottom: 4px; }
+.spec h3 { font-size: 26px; line-height: 1.5; }
+.spec p { font-size: 17px; line-height: 1.7; }
+.all { margin-top: var(--s6); text-align: center; }
+
+/* products */
+.products { --band-bg: var(--primary); --band-ink: var(--on-primary); }
+[data-theme="dark"] .products { --band-bg: color-mix(in srgb, var(--primary) 12%, var(--bg)); --band-ink: var(--ink); }
+.products { background: var(--band-bg); color: var(--band-ink); border-top: 0; }
+.products .sec-head h2 { color: var(--band-ink); }
+.products .sec-head p { color: color-mix(in srgb, var(--band-ink) 75%, var(--band-bg)); }
+.prod-grid { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid color-mix(in srgb, var(--band-ink) 25%, transparent); border-bottom: 1px solid color-mix(in srgb, var(--band-ink) 25%, transparent); }
+.prod { position: relative; padding: var(--s6) var(--s4); text-align: center; display: flex; flex-direction: column; align-items: center; transition: background-color var(--t-base); }
+.prod + .prod { border-inline-start: 1px solid color-mix(in srgb, var(--band-ink) 25%, transparent); }
+.prod:hover { background: color-mix(in srgb, var(--band-ink) 6%, transparent); }
+.badge { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; padding: 4px 14px; border: 1px solid color-mix(in srgb, var(--band-ink) 40%, transparent); border-radius: 999px; }
+.badge i { width: 7px; height: 7px; background: currentColor; }
+.prod h3 { margin-top: var(--s3); font-size: clamp(40px, 2rem + 2vw, 64px); line-height: 1.3; }
+.prod p { margin-top: var(--s1); font-size: 18px; color: color-mix(in srgb, var(--band-ink) 80%, var(--band-bg)); }
+.prod .tlink { margin-top: var(--s4); color: var(--band-ink); }
+.prod a.cover { position: absolute; inset: 0; z-index: 2; }
+
+/* process */
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); position: relative; }
+.steps-wrap { position: relative; }
+.steps-rule { position: absolute; top: 7px; inset-inline: 10%; }
+.step { display: flex; flex-direction: column; align-items: center; text-align: center; padding-inline: 12px; position: relative; }
+.step .sq { width: 16px; height: 16px; background: var(--bg); border: 2px solid var(--primary); transition: background-color var(--t-base); }
+.step:last-child .sq { background: var(--accent); border-color: var(--accent); }
+.step h3 { margin-top: var(--s3); font-family: var(--f-body); font-weight: 600; font-size: 18px; line-height: 1.6; }
+.step p { margin-top: 4px; font-size: 15px; color: var(--muted); }
+
+/* about */
+.about-in { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.portrait { width: 200px; height: 240px; background: var(--line-soft); border: 1px solid var(--line); position: relative; overflow: hidden; margin-bottom: var(--s5); }
+.portrait svg { position: absolute; inset-inline: 0; bottom: 0; width: 100%; height: auto; color: var(--line); }
+.about-in h2 { font-size: clamp(34px, 2.2rem + 1.4vw, 54px); line-height: 1.35; }
+.about-in .body { margin-top: var(--s3); max-width: 46ch; color: var(--muted); font-size: 18px; display: grid; gap: var(--s2); }
+.quote { margin-top: var(--s6); padding-top: var(--s4); border-top: 2px solid var(--primary); max-width: 760px; }
+.quote p { text-wrap: balance; font-family: var(--f-head); font-weight: 600; font-size: clamp(26px, 1.4rem + 1.4vw, 40px); line-height: 1.6; }
+
+/* contact */
+.contact { text-align: center; padding-block: var(--s8); }
+.contact h2 { font-size: clamp(44px, 1.8rem + 4vw, 84px); line-height: 1.35; }
+.contact .lede { margin-inline: auto; }
+.mail { margin-top: var(--s4); display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; color: var(--muted); }
+.copy { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 20px; border: 1px solid var(--line); border-radius: 999px; background: transparent; cursor: pointer; transition: border-color var(--t-base), background-color var(--t-base); }
+.copy:hover { border-color: var(--ink); }
+.copy bdi { color: var(--ink); font-weight: 500; }
+.copy svg { width: 16px; height: 16px; }
+.copy .ok { display: none; color: var(--accent); }
+.copy.done .cp { display: none; }
+.copy.done .ok { display: block; }
+.copied { font-size: 14px; color: var(--accent); min-width: 4.5em; text-align: start; font-weight: 600; }
+.hours { margin-top: var(--s2); font-size: 15px; color: var(--muted); }
+
+footer { border-top: 1px solid var(--line); padding-block: var(--s5); }
+.foot { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: var(--s3); font-size: 15px; color: var(--muted); }
+.foot nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 6px; }
+.foot nav a { padding: 10px 12px; transition: color var(--t-fast); }
+.foot nav a:hover { color: var(--ink); }
+.foot .copy-r { justify-self: end; }
+
+/* sheet */
+.sheet { position: fixed; inset: 0; z-index: 70; background: var(--bg); display: flex; flex-direction: column; padding: 0 24px max(24px, env(safe-area-inset-bottom)); overflow-y: auto; opacity: 0; visibility: hidden; transition: opacity var(--t-base), visibility 0s var(--t-base); }
+.sheet.open { opacity: 1; visibility: visible; transition: opacity var(--t-base); }
+.sheet-top { height: 64px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); }
+.sheet nav a { display: block; font-family: var(--f-head); font-weight: 700; font-size: 30px; padding: 16px 0; border-bottom: 1px solid var(--line-soft); }
+.sheet .set { margin-top: var(--s4); display: grid; gap: var(--s2); }
+.sheet .set p { font-size: 13px; color: var(--muted); }
+.seg { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--line); border-radius: 999px; padding: 4px; }
+.seg button { min-height: 44px; border: 0; background: transparent; border-radius: 999px; cursor: pointer; font-size: 15px; color: var(--muted); }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.sheet .pals { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+.sheet-foot { margin-top: auto; padding-top: var(--s4); display: grid; gap: var(--s2); }
+.sheet-foot .btn { width: 100%; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: .01ms !important; animation: none !important; }
+}
+
+@media (max-width: 1080px) {
+  .links { display: none; }
+  .nav .wrap { grid-template-columns: 1fr auto; }
+  .svc-grid { grid-template-columns: 1fr 1fr; }
+  .svc:nth-child(3) { border-inline-start: 0; }
+  .svc:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+  .facts ul { grid-template-columns: 1fr 1fr; }
+  .facts li:nth-child(3) { border-inline-start: 0; }
+  .facts li:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+}
+@media (max-width: 760px) {
+  :root { --nav: 64px; --s8: 96px; --s7: 72px; }
+  body { font-size: 16px; }
+  .end .desk { display: none; }
+  .menu-ic { display: inline-grid; }
+  .hero { padding-top: var(--s6); }
+  .cta-row { width: 100%; max-width: 380px; flex-direction: column; }
+  .cta-row .btn { width: 100%; }
+  .facts ul { grid-template-columns: 1fr 1fr; }
+  .facts li { padding: var(--s3) 12px; }
+  .facts li:nth-child(3) { border-inline-start: 0; }
+  .facts li:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+  .facts strong { font-size: 16px; }
+  .svc-grid { grid-template-columns: 1fr; }
+  .svc { border-inline-start: 0 !important; border-bottom: 1px solid var(--line); padding-inline: 0; }
+  .svc:last-child { border-bottom: 0; }
+  .svc .from { padding-top: var(--s2); }
+  .tr { grid-template-columns: 2fr 1fr 1fr; }
+  .tr > :nth-child(2) { display: none; }
+  .kpis b { font-size: 1.5em; }
+  .project { grid-template-columns: 1fr; gap: var(--s4); }
+  .project .frame { order: -1; }
+  .spec { text-align: center; }
+  .prod-grid { grid-template-columns: 1fr; }
+  .prod { padding: var(--s5) 0; }
+  .prod + .prod { border-inline-start: 0; border-top: 1px solid color-mix(in srgb, var(--band-ink) 25%, transparent); }
+  .steps { grid-template-columns: 1fr; gap: var(--s4); }
+  .steps-rule { display: none; }
+  .step h3 { margin-top: 12px; }
+  .foot { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+  .foot .copy-r { justify-self: center; }
+  .contact .cta-row { margin-inline: auto; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">انتقل إلى المحتوى</a>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="الزبير، أول الصفحة"><i aria-hidden="true"></i>الزبير</a>
+    <nav class="links" aria-label="الأقسام">
+      <a href="#work">المشاريع</a>
+      <a href="/prompts">البرومبتات</a>
+      <a href="/tools">الأدوات</a>
+    </nav>
+    <div class="end">
+      <button class="ic theme-ic desk" type="button" data-toggle-theme aria-label="تبديل الوضع الفاتح والداكن">
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+      </button>
+      <div class="pal desk">
+        <button class="ic pal-btn" type="button" id="palBtn" aria-haspopup="menu" aria-expanded="false" aria-controls="palMenu" aria-label="الألوان"><span aria-hidden="true"></span></button>
+        <div class="pal-menu" id="palMenu" role="menu" aria-label="الألوان">
+          <p>الألوان</p>
+          <button class="pal-opt" role="menuitemradio" data-set-palette="1" aria-checked="false"><b><i style="background:#1E3A8A"></i><i style="background:#B45309"></i></b>كحلي وكهرماني</button>
+          <button class="pal-opt" role="menuitemradio" data-set-palette="2" aria-checked="false"><b><i style="background:#0F172A"></i><i style="background:#A16207"></i></b>أسود وذهبي</button>
+          <button class="pal-opt" role="menuitemradio" data-set-palette="3" aria-checked="false"><b><i style="background:#1E40AF"></i><i style="background:#15803D"></i></b>أزرق وأخضر</button>
+          <button class="pal-opt" role="menuitemradio" data-set-palette="4" aria-checked="false"><b><i style="background:#18181B"></i><i style="background:#D4D4D8"></i></b>أبيض وأسود</button>
+        </div>
+      </div>
+      <a class="lang desk" href="/en/" lang="en" hreflang="en">EN</a>
+      <a class="btn btn-cta desk" href="https://wa.me/218000000000?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D9%86%D8%AF%D9%8A%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9%3A%20">كلّمني على واتساب</a>
+      <button class="ic menu-ic" type="button" id="menuBtn" aria-expanded="false" aria-controls="sheet" aria-label="فتح القائمة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="القائمة">
+  <div class="sheet-top">
+    <a class="brand" href="#top" data-close><i aria-hidden="true"></i>الزبير</a>
+    <button class="ic" type="button" data-close aria-label="إغلاق القائمة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+  </div>
+  <nav aria-label="القائمة"><a href="#work" data-close>المشاريع</a><a href="/prompts">البرومبتات</a><a href="/tools">الأدوات</a></nav>
+  <div class="set">
+    <p>المظهر</p>
+    <div class="seg"><button type="button" data-set-theme="light" aria-pressed="false">فاتح</button><button type="button" data-set-theme="dark" aria-pressed="false">داكن</button></div>
+    <p>الألوان</p>
+    <div class="pals">
+      <button class="pal-opt" data-set-palette="1" aria-checked="false"><b><i style="background:#1E3A8A"></i><i style="background:#B45309"></i></b>كحلي وكهرماني</button>
+      <button class="pal-opt" data-set-palette="2" aria-checked="false"><b><i style="background:#0F172A"></i><i style="background:#A16207"></i></b>أسود وذهبي</button>
+      <button class="pal-opt" data-set-palette="3" aria-checked="false"><b><i style="background:#1E40AF"></i><i style="background:#15803D"></i></b>أزرق وأخضر</button>
+      <button class="pal-opt" data-set-palette="4" aria-checked="false"><b><i style="background:#18181B"></i><i style="background:#D4D4D8"></i></b>أبيض وأسود</button>
+    </div>
+  </div>
+  <div class="sheet-foot">
+    <a class="btn btn-cta btn-lg" href="https://wa.me/218000000000?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D9%86%D8%AF%D9%8A%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9%3A%20">كلّمني على واتساب</a>
+    <a class="btn btn-out" href="/en/" lang="en" hreflang="en">English</a>
+  </div>
+</div>
+
+<main id="main">
+  <section class="hero" id="top" aria-labelledby="h1">
+    <div class="wrap hero-in">
+      <h1 id="h1" data-split>أبني <em>منظومات</em> ومواقع للشركات</h1>
+      <p class="lede" data-up>وأبني منتجاتي الخاصة بنفس الطريقة.<br>من بنغازي، لكل ليبيا.</p>
+      <div class="cta-row" data-up>
+        <a class="btn btn-cta btn-lg" href="https://wa.me/218000000000?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D9%86%D8%AF%D9%8A%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9%3A%20">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>كلّمني على واتساب</a>
+        <a class="btn btn-out btn-lg" href="#work">شوف شغلي <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></a>
+      </div>
+    </div>
+    <div class="wrap facts">
+      <div class="rule" data-draw></div>
+      <ul data-stagger>
+        <li><small>مين أنا</small><strong>الزبير، مطوّر في بنغازي</strong></li>
+        <li><small>أبني</small><strong>منظومات، مواقع، متاجر، أتمتة</strong></li>
+        <li><small>الأسعار</small><strong>تبدأ من 1,200 د.ل</strong></li>
+        <li><small>الرد</small><strong>خلال 12 ساعة</strong></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="services" aria-labelledby="svc-h">
+    <div class="wrap">
+      <div class="sec-head" data-up>
+        <h2 id="svc-h">الخدمات والأسعار</h2>
+        <p>أسعار معلنة من البداية. لا تشمل الدومين والاستضافة.</p>
+      </div>
+      <div class="rule" data-draw></div>
+      <div class="svc-grid" data-stagger>
+        <div class="svc"><h3>موقع شركة</h3><p>يعرّف بشركتك ويوصّلك بعملائك.</p><span class="from">يبدأ من</span><span class="amt">1,200<span>د.ل</span></span></div>
+        <div class="svc"><h3>متجر إلكتروني</h3><p>تبيع منه أونلاين، بالدفع والتوصيل.</p><span class="from">يبدأ من</span><span class="amt">3,000<span>د.ل</span></span></div>
+        <div class="svc"><h3>منظومة</h3><p>مخازن، حجوزات، نقاط بيع، مدارس وجامعات.</p><span class="from">يبدأ من</span><span class="amt">4,000<span>د.ل</span></span></div>
+        <div class="svc"><h3>أتمتة بالذكاء الاصطناعي</h3><p>الشغل اللي يتكرر كل يوم يخلص لوحده.</p><span class="from">يبدأ من</span><span class="amt">1,500<span>د.ل</span></span></div>
+      </div>
+      <p class="svc-note" data-up>كل مشروع له سعره حسب حجمه، وهذا أقل سعر نبدأ منه.</p>
+    </div>
+  </section>
+
+  <section id="work" aria-labelledby="work-h">
+    <div class="wrap">
+      <div class="sec-head" data-up>
+        <h2 id="work-h">مشاريع مختارة</h2>
+        <p>ثلاث منظومات تشتغل كل يوم عند أصحابها.</p>
+      </div>
+
+      <!-- SAMPLE project 1: replace frame content with a real screenshot -->
+      <article class="project">
+        <div class="spec" data-stagger>
+          <div><small>العميل</small><h3>موزّع مواد غذائية، بنغازي</h3></div>
+          <div><small>المشكلة</small><p>المخزون على دفاتر، والنواقص تنكشف متأخر.</p></div>
+          <div><small>النتيجة</small><p>منظومة مخازن تبيّن النواقص قبل ما تخلص.</p></div>
+        </div>
+        <div class="frame" data-up aria-hidden="true">
+          <div class="frame-bar"><span class="sq"><i></i><i></i><i></i></span><span class="addr">stock.example.ly</span></div>
+          <div class="screen">
+            <div class="scr-top"><b>المخزون</b><span class="scr-btn">إضافة صنف</span></div>
+            <div class="tbl">
+              <div class="tr th"><span>الصنف</span><span>المكان</span><span>الكمية</span><span>الحالة</span></div>
+              <div class="tr"><span>أرز بسمتي 5 كجم</span><span>رف A-3</span><span>240</span><span>متوفر</span></div>
+              <div class="tr"><span>زيت زيتون 1 لتر</span><span>رف B-1</span><span>96</span><span>متوفر</span></div>
+              <div class="tr"><span>معجون طماطم 400 غ</span><span>رف C-2</span><span>18</span><span class="warn">قارب يخلص</span></div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- SAMPLE project 2 -->
+      <article class="project">
+        <div class="spec" data-stagger>
+          <div><small>العميل</small><h3>عيادة أسنان، طرابلس</h3></div>
+          <div><small>المشكلة</small><p>المواعيد بالتلفون، ومرضى كثير ينسوا موعدهم.</p></div>
+          <div><small>النتيجة</small><p>حجز أونلاين، وتذكير يوصل المريض قبل موعده بيوم.</p></div>
+        </div>
+        <div class="frame" data-up aria-hidden="true">
+          <div class="frame-bar"><span class="sq"><i></i><i></i><i></i></span><span class="addr">clinic.example.ly</span></div>
+          <div class="screen">
+            <div class="scr-top"><b>مواعيد السبت</b><span class="scr-btn">موعد جديد</span></div>
+            <div class="kpis"><div><small>مواعيد اليوم</small><b>14</b></div><div><small>تذكيرات أُرسلت</small><b>14</b></div><div><small>مواعيد فاضية</small><b>3</b></div></div>
+            <div class="chips"><span class="chip off">9:00</span><span class="chip off">9:30</span><span class="chip on">10:00</span><span class="chip">10:30</span><span class="chip off">11:00</span><span class="chip">11:30</span><span class="chip">12:00</span></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- SAMPLE project 3 -->
+      <article class="project">
+        <div class="spec" data-stagger>
+          <div><small>العميل</small><h3>مدرسة خاصة، بنغازي</h3></div>
+          <div><small>المشكلة</small><p>الدرجات والرسوم في ملفات إكسل متفرقة.</p></div>
+          <div><small>النتيجة</small><p>كل شيء في مكان واحد، وولي الأمر يتابع من جواله.</p></div>
+        </div>
+        <div class="frame" data-up aria-hidden="true">
+          <div class="frame-bar"><span class="sq"><i></i><i></i><i></i></span><span class="addr">school.example.ly</span></div>
+          <div class="screen">
+            <div class="scr-top"><b>الصف الثالث · أ</b><span class="scr-btn">كشف الدرجات</span></div>
+            <div class="tbl">
+              <div class="tr th"><span>الطالب</span><span>الحضور</span><span>المعدل</span><span>الرسوم</span></div>
+              <div class="tr"><span>سارة محمد</span><span>98%</span><span>94</span><span>مدفوعة</span></div>
+              <div class="tr"><span>أحمد علي</span><span>95%</span><span>88</span><span>مدفوعة</span></div>
+              <div class="tr"><span>مريم سالم</span><span>97%</span><span>91</span><span class="warn">قسط باقي</span></div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <div class="all" data-up><a class="tlink" href="/projects">كل المشاريع <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></a></div>
+    </div>
+  </section>
+
+  <section class="products" id="products" aria-labelledby="prod-h">
+    <div class="wrap">
+      <div class="sec-head" data-up>
+        <h2 id="prod-h">منتجاتي</h2>
+        <p>منتجات أملكها وأشغّلها بنفسي. لكل منتج صفحته.</p>
+      </div>
+      <div class="prod-grid" data-stagger>
+        <!-- SAMPLE product -->
+        <div class="prod">
+          <span class="badge"><i aria-hidden="true"></i>قيد الإطلاق · نوفمبر 2026</span>
+          <h3>حجزلي</h3>
+          <p>حجز مواعيد أونلاين للعيادات والصالونات.</p>
+          <span class="tlink">شوف صفحة المنتج <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></span>
+          <a class="cover" href="https://hajzli.example" aria-label="حجزلي: شوف صفحة المنتج"></a>
+        </div>
+        <!-- SAMPLE product -->
+        <div class="prod">
+          <span class="badge"><i aria-hidden="true"></i>قيد الإطلاق · نوفمبر 2026</span>
+          <h3>مخزوني</h3>
+          <p>المخزون والمبيعات للمحلات الصغيرة.</p>
+          <span class="tlink">شوف صفحة المنتج <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></span>
+          <a class="cover" href="https://makhzoni.example" aria-label="مخزوني: شوف صفحة المنتج"></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="process" aria-labelledby="proc-h">
+    <div class="wrap">
+      <div class="sec-head" data-up>
+        <h2 id="proc-h">طريقة الشغل</h2>
+        <p>نفس الخطوات مع كل عميل، وتعرف دائمًا وين وصلنا.</p>
+      </div>
+      <div class="steps-wrap">
+      <div class="rule thin steps-rule" data-draw aria-hidden="true"></div>
+      <ol class="steps" data-stagger>
+        <li class="step"><span class="sq" aria-hidden="true"></span><h3>مكالمة نفهم فيها فكرتك</h3></li>
+        <li class="step"><span class="sq" aria-hidden="true"></span><h3>عرض سعر واتفاق</h3></li>
+        <li class="step"><span class="sq" aria-hidden="true"></span><h3>أبني على أجزاء</h3><p>وأوريك بعد كل جزء</p></li>
+        <li class="step"><span class="sq" aria-hidden="true"></span><h3>الإطلاق</h3></li>
+        <li class="step"><span class="sq" aria-hidden="true"></span><h3>صيانة مجانية 3 شهور</h3><p>إصلاح أي خلل</p></li>
+      </ol>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" aria-labelledby="about-h">
+    <div class="wrap about-in">
+      <!-- PHOTO SLOT: replace with a portrait of Alzubair (5:6) -->
+      <div class="portrait" data-up role="img" aria-label="مكان صورة الزبير">
+        <svg viewBox="0 0 200 240" fill="currentColor" aria-hidden="true"><circle cx="100" cy="98" r="38"/><path d="M28 240c0-50 32-86 72-86s72 36 72 86Z"/></svg>
+      </div>
+      <h2 id="about-h" data-up>مين أنا</h2>
+      <div class="body" data-up>
+        <p>أنا الزبير، مطوّر من بنغازي. بدأت أبني منظومات لشركات حولي، واليوم أشتغل مع شركات من كل ليبيا.</p>
+        <p>وأنشر برومبتات وأدوات مجانية على تيك توك وفيسبوك وانستغرام.</p>
+      </div>
+      <blockquote class="quote" data-up><p>«أفضل منظومة هي اللي الموظف يفهمها من أول يوم.»</p></blockquote>
+    </div>
+  </section>
+
+  <section class="contact" id="contact" aria-labelledby="contact-h">
+    <div class="wrap">
+      <h2 id="contact-h" data-split>عندك فكرة؟ خلّينا نتكلم</h2>
+      <p class="lede" data-up>احكيلي عن شغلك، ونشوف مع بعض شنو يناسبه.</p>
+      <div class="cta-row" data-up>
+        <a class="btn btn-cta btn-lg" href="https://wa.me/218000000000?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D9%86%D8%AF%D9%8A%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9%3A%20">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>كلّمني على واتساب</a>
+      </div>
+      <div class="mail" data-up>
+        <span>أو على الإيميل</span>
+        <button type="button" class="copy" data-copy="hello@alzubair.dev" aria-label="انسخ الإيميل hello@alzubair.dev"><bdi>hello@alzubair.dev</bdi>
+          <svg class="cp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="1"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+          <svg class="ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+        </button>
+        <span class="copied" role="status" aria-live="polite"></span>
+      </div>
+      <p class="hours" data-up>أرد خلال 12 ساعة · العطلة الجمعة</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <a class="brand" href="#top"><i aria-hidden="true"></i>الزبير</a>
+    <nav aria-label="روابط">
+      <a href="https://www.tiktok.com/@alzubair">تيك توك</a>
+      <a href="https://www.facebook.com/alzubair">فيسبوك</a>
+      <a href="https://www.instagram.com/alzubair">انستغرام</a>
+      <a href="/prompts">البرومبتات</a>
+      <a href="/tools">الأدوات</a>
+    </nav>
+    <p class="copy-r"><bdi>@alzubair</bdi> · <bdi>alzubair.dev</bdi> © 2026</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var d = document.documentElement;
+  function save(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function sync() {
+    document.querySelectorAll('[data-set-theme]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.setTheme === d.dataset.theme)); });
+    document.querySelectorAll('[data-set-palette]').forEach(function (b) { b.setAttribute('aria-checked', String(b.dataset.setPalette === d.dataset.palette)); });
+    var t = document.querySelector('[data-toggle-theme]'); if (t) t.setAttribute('aria-pressed', String(d.dataset.theme === 'dark'));
+    var m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = getComputedStyle(d).getPropertyValue('--bg').trim();
+  }
+  function setTheme(v) { d.dataset.theme = v; save('az-c-theme', v); sync(); }
+  document.addEventListener('click', function (e) {
+    var tt = e.target.closest('[data-toggle-theme]'), st = e.target.closest('[data-set-theme]'), sp = e.target.closest('[data-set-palette]');
+    if (tt) setTheme(d.dataset.theme === 'dark' ? 'light' : 'dark');
+    if (st) setTheme(st.dataset.setTheme);
+    if (sp) { d.dataset.palette = sp.dataset.setPalette; save('az-c-palette', d.dataset.palette); sync(); }
+  });
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (e) {
+    var s = null; try { s = localStorage.getItem('az-c-theme'); } catch (x) {}
+    if (!s && !new URLSearchParams(location.search).get('theme')) { d.dataset.theme = e.matches ? 'dark' : 'light'; sync(); }
+  });
+  sync();
+
+  var pb = document.getElementById('palBtn'), pm = document.getElementById('palMenu');
+  function pal(o) { pm.classList.toggle('open', o); pb.setAttribute('aria-expanded', String(o)); if (o) { var c = pm.querySelector('[aria-checked="true"]') || pm.querySelector('.pal-opt'); c.focus(); } }
+  pb.addEventListener('click', function (e) { e.stopPropagation(); pal(!pm.classList.contains('open')); });
+  pm.addEventListener('click', function (e) { if (e.target.closest('.pal-opt')) { pal(false); pb.focus(); } });
+  pm.addEventListener('keydown', function (e) {
+    var items = Array.prototype.slice.call(pm.querySelectorAll('.pal-opt')), i = items.indexOf(document.activeElement);
+    if (e.key === 'ArrowDown') { e.preventDefault(); items[(i + 1) % items.length].focus(); }
+    if (e.key === 'ArrowUp') { e.preventDefault(); items[(i - 1 + items.length) % items.length].focus(); }
+  });
+  document.addEventListener('click', function (e) { if (!pm.contains(e.target) && e.target !== pb) pal(false); });
+
+  var sh = document.getElementById('sheet'), mb = document.getElementById('menuBtn');
+  function sheet(o) { sh.classList.toggle('open', o); mb.setAttribute('aria-expanded', String(o)); document.body.style.overflow = o ? 'hidden' : ''; if (o) sh.querySelector('[data-close]').focus(); else mb.focus({ preventScroll: true }); }
+  mb.addEventListener('click', function () { sheet(true); });
+  sh.querySelectorAll('[data-close]').forEach(function (el) { el.addEventListener('click', function () { sheet(false); }); });
+  document.addEventListener('keydown', function (e) { if (e.key !== 'Escape') return; if (pm.classList.contains('open')) { pal(false); pb.focus(); } if (sh.classList.contains('open')) sheet(false); });
+
+  document.querySelectorAll('[data-copy]').forEach(function (b) {
+    var out = b.nextElementSibling, t;
+    b.addEventListener('click', function () {
+      var v = b.dataset.copy;
+      function ok() { b.classList.add('done'); out.textContent = 'تم النسخ'; clearTimeout(t); t = setTimeout(function () { b.classList.remove('done'); out.textContent = ''; }, 2200); }
+      function fb() { var a = document.createElement('textarea'); a.value = v; a.style.position = 'fixed'; a.style.opacity = '0'; document.body.appendChild(a); a.select(); try { document.execCommand('copy'); ok(); } catch (e) {} a.remove(); }
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(v).then(ok, fb); else fb();
+    });
+  });
+})();
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+<script defer>
+/* Motion: Swiss rules draw across, then their content staggers in (ui-ux-pro-max Stagger List, standard tier). GSAP 3.12.5 core; IntersectionObserver triggers.
+   Content is visible until GSAP runs; reduced motion renders the final state. */
+addEventListener('DOMContentLoaded', function () {
+  if (!window.gsap || !('IntersectionObserver' in window)) return;
+  var mm = gsap.matchMedia();
+  mm.add('(prefers-reduced-motion: no-preference)', function () {
+    var ease = 'expo.out';
+    /* headline: word by word from a mask (words keep their Arabic joining) */
+    document.querySelectorAll('[data-split]').forEach(function (h, idx) {
+      var nodes = Array.prototype.slice.call(h.childNodes), frag = document.createDocumentFragment(), inner = [];
+      nodes.forEach(function (n) {
+        var parts = n.nodeType === 3 ? n.textContent.split(/(\s+)/) : [n];
+        parts.forEach(function (p) {
+          if (typeof p === 'string') { if (!p) return; if (/^\s+$/.test(p)) { frag.appendChild(document.createTextNode(p)); return; } var el = document.createElement('span'); el.textContent = p; p = el; }
+          var w = document.createElement('span'); w.style.display = 'inline-block'; w.style.overflow = 'hidden'; w.style.paddingBottom = '.18em'; w.style.marginBottom = '-.18em'; w.style.verticalAlign = 'top';
+          var i = document.createElement('span'); i.style.display = 'inline-block'; i.appendChild(p); w.appendChild(i); frag.appendChild(w); inner.push(i);
+        });
+      });
+      h.textContent = ''; h.appendChild(frag);
+      var tw = { yPercent: 110, duration: 1, ease: ease, stagger: 0.07 };
+      if (idx === 0) { tw.delay = 0.1; gsap.from(inner, tw); } else { gsap.set(inner, { yPercent: 110 }); var hio = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { gsap.to(inner, { yPercent: 0, duration: 1, ease: ease, stagger: 0.07 }); hio.disconnect(); } }); hio.observe(h); }
+    });
+    var hero = document.querySelector('.hero');
+    gsap.from(hero.querySelectorAll('[data-up]'), { y: 18, opacity: 0, duration: 0.8, ease: ease, stagger: 0.1, delay: 0.45 });
+    /* below the hero: an IntersectionObserver starts each tween (no cached scroll positions) */
+    var jobs = [];
+    document.querySelectorAll('[data-draw]').forEach(function (r) {
+      jobs.push([r, function () { gsap.fromTo(r, { scaleX: 0 }, { scaleX: 1, duration: 1.1, ease: 'power3.inOut' }); }, function () { gsap.set(r, { scaleX: 0 }); }]);
+    });
+    document.querySelectorAll('[data-stagger]').forEach(function (g) {
+      jobs.push([g, function () { gsap.fromTo(g.children, { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: 'power3.out', stagger: 0.07, delay: 0.25 }); }, function () { gsap.set(g.children, { y: 16, opacity: 0 }); }]);
+    });
+    document.querySelectorAll('section:not(.hero) [data-up]').forEach(function (el) {
+      jobs.push([el, function () { gsap.fromTo(el, { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, ease: ease }); }, function () { gsap.set(el, { y: 20, opacity: 0 }); }]);
+    });
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (en) { if (!en.isIntersecting) return; var j = en.target.__job; if (j) { j(); en.target.__job = null; } io.unobserve(en.target); });
+    }, { rootMargin: '0px' });
+    jobs.forEach(function (j) {
+      var r = j[0].getBoundingClientRect();
+      if (r.top < innerHeight && r.bottom > 0 && !j[0].closest('.hero')) return; /* already on screen: leave it at rest */
+      j[2](); j[0].__job = j[1]; io.observe(j[0]);
+    });
+  });
+});
+</script>
+</body>
+</html>

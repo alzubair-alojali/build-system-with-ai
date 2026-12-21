@@ -1,0 +1,1196 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الزبير، منظومات ومواقع للشركات من بنغازي</title>
+<meta name="description" content="الزبير، مطوّر من بنغازي: أبني منظومات المخازن والحجوزات ونقاط البيع والمدارس، ومواقع ومتاجر الشركات، وأتمتة بالذكاء الاصطناعي. الأسعار تبدأ من 1,200 د.ل.">
+<script>
+/* Theme and palette before first paint. URL params win, then saved choice, then the system. */
+(function () {
+  var d = document.documentElement, q = new URLSearchParams(location.search), t = null, p = null;
+  d.classList.add('js');
+  try { t = localStorage.getItem('az03-theme'); p = localStorage.getItem('az03-palette'); } catch (e) {}
+  if (q.get('theme') === 'dark' || q.get('theme') === 'light') t = q.get('theme');
+  if (/^[1-4]$/.test(q.get('palette') || '')) p = q.get('palette');
+  d.dataset.auto = t ? '0' : '1';
+  if (!t) t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+  d.dataset.theme = t;
+  d.dataset.palette = p || '1';
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@600;800;900&family=Noto+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* ───────── Palettes: each named, each with a light and a dark variant ───────── */
+:root {
+  /* 1 · غرافيت وبرتقالي (dealt) — dark is the default */
+  --p-bg:#18191b; --p-surface:#222427; --p-surface-2:#2d3034; --p-ink:#eff0f1; --p-muted:#a5a8ad;
+  --p-accent:#ff4a1f; --p-accent-ink:#141517;
+  --p-field:#eff0f1; --p-field-ink:#18191b; --p-field-muted:#55585e; --p-field-surface:#e0e3e5; --p-field-surface-2:#d2d6d9;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: light) { :root:not([data-theme]) {
+  --p-bg:#eceeef; --p-surface:#dfe2e4; --p-surface-2:#d1d5d8; --p-ink:#16171a; --p-muted:#4f535a;
+  --p-accent:#ff4a1f; --p-accent-ink:#141517;
+  --p-field:#18191b; --p-field-ink:#eff0f1; --p-field-muted:#a5a8ad; --p-field-surface:#24272a; --p-field-surface-2:#2f3236; color-scheme: light; } }
+:root[data-theme="light"][data-palette="1"] {
+  --p-bg:#eceeef; --p-surface:#dfe2e4; --p-surface-2:#d1d5d8; --p-ink:#16171a; --p-muted:#4f535a;
+  --p-accent:#ff4a1f; --p-accent-ink:#141517;
+  --p-field:#18191b; --p-field-ink:#eff0f1; --p-field-muted:#a5a8ad; --p-field-surface:#24272a; --p-field-surface-2:#2f3236; color-scheme: light; }
+/* 2 · بحر وملح — the sea and the salt flats of Benghazi */
+:root[data-theme="dark"][data-palette="2"] {
+  --p-bg:#0d1d22; --p-surface:#14282e; --p-surface-2:#1c343b; --p-ink:#e6efee; --p-muted:#9fb5b6;
+  --p-accent:#38c9b2; --p-accent-ink:#0b191d;
+  --p-field:#e6efee; --p-field-ink:#0d1d22; --p-field-muted:#465b5e; --p-field-surface:#d6e2e1; --p-field-surface-2:#c6d5d4; color-scheme: dark; }
+:root[data-theme="light"][data-palette="2"] {
+  --p-bg:#e7eeed; --p-surface:#d8e3e2; --p-surface-2:#c8d7d6; --p-ink:#0e2227; --p-muted:#40565a;
+  --p-accent:#0a7666; --p-accent-ink:#ffffff;
+  --p-field:#0d1d22; --p-field-ink:#e6efee; --p-field-muted:#9fb5b6; --p-field-surface:#16292f; --p-field-surface-2:#1f363d; color-scheme: light; }
+/* 3 · حديد — the iron in the name (زُبَر الحديد) */
+:root[data-theme="dark"][data-palette="3"] {
+  --p-bg:#131518; --p-surface:#1c1f23; --p-surface-2:#262a2f; --p-ink:#e8eaec; --p-muted:#a1a7ad;
+  --p-accent:#f2c200; --p-accent-ink:#131518;
+  --p-field:#e8eaec; --p-field-ink:#131518; --p-field-muted:#4b5258; --p-field-surface:#d9dde0; --p-field-surface-2:#cbd0d4; color-scheme: dark; }
+:root[data-theme="light"][data-palette="3"] {
+  --p-bg:#dfe3e6; --p-surface:#d1d6da; --p-surface-2:#c3c9ce; --p-ink:#111316; --p-muted:#475057;
+  --p-accent:#f2c200; --p-accent-ink:#111316;
+  --p-field:#131518; --p-field-ink:#e8eaec; --p-field-muted:#a1a7ad; --p-field-surface:#1e2125; --p-field-surface-2:#292d32; color-scheme: light; }
+/* 4 · الجبل الأخضر — the green mountain east of the city */
+:root[data-theme="dark"][data-palette="4"] {
+  --p-bg:#121912; --p-surface:#1a231b; --p-surface-2:#232f25; --p-ink:#e7ece2; --p-muted:#a6b2a1;
+  --p-accent:#8fd16a; --p-accent-ink:#111811;
+  --p-field:#e7ece2; --p-field-ink:#121912; --p-field-muted:#4a5746; --p-field-surface:#d8dfd1; --p-field-surface-2:#cad3c1; color-scheme: dark; }
+:root[data-theme="light"][data-palette="4"] {
+  --p-bg:#e8ebe3; --p-surface:#dbe0d4; --p-surface-2:#cdd5c4; --p-ink:#152016; --p-muted:#475544;
+  --p-accent:#2d6a34; --p-accent-ink:#ffffff;
+  --p-field:#121912; --p-field-ink:#e7ece2; --p-field-muted:#a6b2a1; --p-field-surface:#1b241c; --p-field-surface-2:#253026; color-scheme: light; }
+
+/* ───────── Roles (sections re-map them locally) ───────── */
+:root {
+  --bg: var(--p-bg); --surface: var(--p-surface); --surface-2: var(--p-surface-2);
+  --ink: var(--p-ink); --muted: var(--p-muted); --accent: var(--p-accent); --accent-ink: var(--p-accent-ink);
+  --btn-bg: var(--accent); --btn-ink: var(--accent-ink);
+
+  --f-display: "Noto Kufi Arabic", "Noto Sans Arabic", sans-serif;
+  --f-text: "Noto Sans Arabic", "Noto Kufi Arabic", sans-serif;
+  --s-small: 15px;
+  --s-body: clamp(17px, 16px + 0.2vw, 19px);
+  --s-lead: clamp(20px, 17px + 0.55vw, 24px);
+  --s-head: clamp(30px, 20px + 2.1vw, 50px);
+  --s-display: clamp(34px, 18px + 3.6vw, 68px);
+
+  --m: clamp(16px, 2.3vw, 32px);
+  --gap-sec: clamp(104px, 12vw, 200px);
+  --maxw: 1600px;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.76, 0, 0.24, 1);
+  --ease-soft: cubic-bezier(0.33, 1, 0.68, 1);
+  --t-press: 140ms; --t-hover: 180ms; --t-ui: 240ms;
+}
+.on-surface { --bg: var(--p-surface); --surface: var(--p-surface-2); --surface-2: var(--p-bg); }
+.on-field { --bg: var(--p-field); --ink: var(--p-field-ink); --muted: var(--p-field-muted); --surface: var(--p-field-surface); --surface-2: var(--p-field-surface-2); }
+.on-accent { --bg: var(--p-accent); --ink: var(--p-accent-ink); --muted: var(--p-accent-ink); --surface: var(--p-bg); --btn-bg: var(--p-accent-ink); --btn-ink: var(--p-accent); }
+.on-surface, .on-field, .on-accent { background: var(--bg); color: var(--ink); }
+
+/* ───────── Base ───────── */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 var(--s-body)/1.75 var(--f-text); letter-spacing: 0; overflow-x: clip; }
+img { display: block; max-width: 100%; }
+h1, h2, h3, h4, p, ol, ul, dl, dd, figure { margin: 0; }
+ol, ul { padding: 0; list-style: none; }
+a { color: inherit; }
+button, input { font: inherit; color: inherit; letter-spacing: 0; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.on-accent :focus-visible { outline-color: var(--ink); }
+::selection { background: var(--p-accent); color: var(--p-accent-ink); }
+.wrap { width: min(100% - 2 * var(--m), var(--maxw)); margin-inline: auto; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+bdi, .ltr { unicode-bidi: isolate; }
+
+h2 { font: 800 var(--s-head)/1.3 var(--f-display); text-wrap: balance; }
+.lead { font-size: var(--s-lead); line-height: 1.65; text-wrap: pretty; }
+p { text-wrap: pretty; }
+.muted { color: var(--muted); }
+.small { font-size: var(--s-small); line-height: 1.7; }
+
+/* Buttons: square corners, one fill, decided once */
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; min-width: 9em; padding: 10px 26px;
+  background: var(--btn-bg); color: var(--btn-ink); font: 700 var(--s-body)/1.3 var(--f-text); text-decoration: none; border: 0; cursor: pointer;
+  transition: transform var(--t-press) var(--ease-out), background-color var(--t-hover) ease, color var(--t-hover) ease; }
+.btn:active { transform: scale(0.97); }
+@media (hover: hover) and (pointer: fine) { .btn:hover { background: var(--ink); color: var(--bg); } }
+.btn-sm { min-height: 44px; min-width: 0; padding: 8px 18px; font-size: 16px; }
+.tlink { font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.35em; text-decoration-skip-ink: auto;
+  text-decoration-color: var(--accent); transition: text-decoration-color var(--t-hover) ease, color var(--t-hover) ease; }
+@media (hover: hover) and (pointer: fine) { .tlink:hover { text-decoration-color: currentColor; } }
+.on-accent .tlink { text-decoration-color: currentColor; }
+
+/* ───────── Navigation ───────── */
+.nav { display: flex; align-items: center; gap: clamp(16px, 2.5vw, 40px); padding-block: 18px; }
+.nav .mark { font: 900 22px/1 var(--f-display); text-decoration: none; padding-block: 8px; }
+.nav ul { display: flex; gap: clamp(16px, 2.2vw, 36px); margin-inline-start: clamp(8px, 4vw, 64px); }
+.nav ul a { text-decoration: none; font-size: 16px; padding-block: 10px; display: inline-block; transition: color var(--t-hover) ease; }
+@media (hover: hover) and (pointer: fine) { .nav ul a:hover { color: var(--accent); } }
+.nav .end { margin-inline-start: auto; display: flex; align-items: center; gap: 18px; }
+.nav .lang { text-decoration: none; font: 700 15px/1 var(--f-text); padding: 14px 6px; }
+
+/* ───────── Hero: the name as monument, the alif as the lighthouse ───────── */
+.hero { min-height: 100svh; display: flex; flex-direction: column; }
+.hero-top { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 24px clamp(24px, 4vw, 72px); align-content: start; padding-block: clamp(12px, 3vh, 40px) clamp(16px, 3vh, 32px); }
+.hero h1 { font: 800 clamp(36px, 15px + 3.7vw, 68px)/1.32 var(--f-display); grid-column: 1; }
+.hero h1 .line { display: block; overflow: clip; padding-block: 0.06em; margin-block: -0.06em; }
+.hero h1 .line > span { display: block; }
+.hero .sub { grid-column: 1; font-size: var(--s-lead); line-height: 1.6; max-width: 44ch; margin-top: -4px; }
+.hero .acts { grid-column: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; }
+.hero .note { grid-column: 2; grid-row: 1 / span 3; align-self: end; justify-self: end; max-width: 30ch; font-size: var(--s-small); line-height: 1.75; }
+.hero .note strong { display: block; font: 800 var(--s-lead)/1.5 var(--f-display); margin-bottom: 6px; }
+
+.mono-wrap { container-type: inline-size; flex: 1; display: flex; flex-direction: column; justify-content: flex-end; padding-bottom: clamp(8px, 2vh, 24px); }
+.monument { --F: min(calc(100cqi / 3.02), calc((100svh - 452px) / 1.2)); font: 900 var(--F)/1.2 var(--f-display); display: flex; align-items: baseline; justify-content: space-between; }
+.monument .pc { display: block; white-space: nowrap; }
+.alif { position: relative; width: 0.42em; height: 0.77em; overflow: clip; background: var(--surface); flex: none; }
+.alif img { width: 100%; height: 100%; object-fit: cover; object-position: 52% 45%; filter: grayscale(1) contrast(1.06); }
+
+/* ───────── Section rhythm ───────── */
+.sec { padding-block: var(--gap-sec) 0; }
+.sec-head { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 20px clamp(24px, 4vw, 72px); align-items: end; margin-bottom: clamp(40px, 5vw, 72px); }
+.sec-head .lead { max-width: 44ch; justify-self: end; }
+
+/* ───────── Products: each name holds its own interface ───────── */
+.product + .product { margin-top: clamp(160px, 12vw, 200px); }
+.pmono-wrap { container-type: inline-size; }
+.pmono { --F: calc(100cqi / 5.75); font: 900 var(--F)/1.24 var(--f-display); display: flex; align-items: baseline; gap: 0.06em; }
+.pmono .pc { flex: none; white-space: nowrap; }
+.pmono .pfrag { flex: 1 1 auto; min-width: 0; height: calc(var(--F) * 0.8); align-self: baseline; font-size: 14px; }
+.pinfo { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 4fr) minmax(0, 5fr); gap: 20px clamp(24px, 3.4vw, 56px); margin-top: clamp(20px, 2.4vw, 36px); align-items: start; }
+.pinfo h3 { font: 800 var(--s-head)/1.25 var(--f-display); }
+.pinfo .status { font-weight: 700; margin-top: 6px; }
+.pinfo .status::before { content: ""; display: inline-block; width: 0.55em; height: 0.55em; background: var(--accent); margin-inline-end: 0.45em; }
+.pinfo .why p + p { margin-top: 14px; }
+
+/* ───────── Featured projects: titles torn at the seam ───────── */
+.work-head { padding-block: var(--gap-sec) clamp(48px, 6vw, 96px); }
+.work-head .sec-head { margin-bottom: 0; }
+.proj { padding-block: clamp(80px, 9vw, 150px); }
+.torn { text-align: center; margin-bottom: clamp(36px, 4.5vw, 72px); }
+.tear-box { position: relative; display: inline-block; max-width: 100%; }
+.torn .tt { font: 800 var(--s-display)/1.3 var(--f-display); padding-inline: 0.1em; text-wrap: balance; }
+.torn .tt-b { position: absolute; inset: 0; pointer-events: none; }
+.js .torn .tt-a { clip-path: inset(0 0 0 50%); }
+.js .torn .tt-b { clip-path: inset(0 50% 0 0); }
+html:not(.js) .torn .tt-b { display: none; }
+.torn .who { margin-top: 10px; font-size: var(--s-lead); }
+.panes { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 3.4vw, 56px); align-items: start; }
+.pane h4 { font: 800 var(--s-lead)/1.5 var(--f-display); margin-bottom: 8px; }
+.pane > p { max-width: 52ch; }
+.pane > p + h4 { margin-top: 28px; }
+.pane figure { margin-top: 28px; }
+.pane > figure:first-child { margin-top: 0; margin-bottom: 28px; }
+.proj--2 .wide-ev { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(28px, 3.4vw, 56px); margin-top: clamp(32px, 4vw, 56px); align-items: start; }
+.proj--3 .after-row { display: grid; grid-template-columns: minmax(0, 1fr) 236px; gap: 24px; align-items: start; margin-top: 28px; }
+.more { padding-top: clamp(48px, 5vw, 80px); display: flex; justify-content: space-between; align-items: baseline; gap: 24px; flex-wrap: wrap; }
+.more .tlink { font-size: var(--s-lead); }
+
+/* ───────── Services: names are the list, one live figure ───────── */
+.svc { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: 0 clamp(32px, 5vw, 96px); }
+.svc .item { display: contents; }
+.svc .name { grid-column: 1; text-align: start; background: none; border: 0; padding: 6px 0; cursor: pointer; font: 800 clamp(26px, 12px + 2.6vw, 50px)/1.45 var(--f-display);
+  color: var(--muted); display: flex; align-items: center; gap: 0.35em; transition: color var(--t-hover) ease; }
+.svc .name::before { content: ""; width: 0.3em; height: 0.3em; background: var(--accent); flex: none; opacity: 0; transform: scale(0.6); transition: transform var(--t-ui) var(--ease-out), opacity var(--t-ui) ease; }
+.svc .name[aria-selected="true"] { color: var(--ink); }
+.svc .name[aria-selected="true"]::before { transform: none; opacity: 1; }
+@media (hover: hover) and (pointer: fine) { .svc .name:hover { color: var(--ink); } }
+.svc .stage { grid-column: 2; grid-row: 1 / span 4; align-self: start; }
+.js .svc .stage[hidden] { display: none; }
+.price { font: 800 clamp(56px, 20px + 6vw, 112px)/1.15 var(--f-display); font-variant-numeric: tabular-nums; display: flex; align-items: baseline; gap: 0.25em; }
+.price .cur { font-size: var(--s-lead); font-weight: 700; font-family: var(--f-text); }
+.price .from { font: 700 var(--s-lead)/1.4 var(--f-text); }
+.stage .desc { margin-block: 18px 28px; max-width: 46ch; font-size: var(--s-lead); line-height: 1.65; }
+.stage .incl { margin-bottom: 28px; max-width: 46ch; }
+.svc-note { margin-top: clamp(40px, 5vw, 72px); display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: 16px clamp(32px, 5vw, 96px); }
+.svc-note p:first-child { font-weight: 700; }
+
+/* ───────── How I work: the alif fills as you read ───────── */
+.how { padding-block: var(--gap-sec); }
+.how-grid { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: clamp(24px, 4vw, 72px); }
+.spine { position: sticky; top: 6vh; height: 86vh; align-self: start; display: flex; justify-content: center; }
+.spine .glyph { position: relative; font: 900 min(86vh, 40vw)/1 var(--f-display); height: 1em; }
+.spine .g { display: block; color: var(--surface); }
+.spine .lit { position: absolute; inset: 0; overflow: clip; }
+.spine .lit .g { color: var(--accent); }
+.steps { counter-reset: none; }
+.steps li { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); min-width: 0; gap: 20px clamp(24px, 3.4vw, 56px); align-items: start; }
+.steps li + li { margin-top: clamp(56px, 6vw, 96px); }
+.steps li p { max-width: 50ch; }
+.steps li p strong { font-weight: 700; }
+.how h2 { margin-bottom: clamp(36px, 4vw, 56px); }
+
+/* ───────── About ───────── */
+.about-row { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 6fr) minmax(0, 3fr); gap: 28px clamp(28px, 4vw, 72px); align-items: start; }
+.facts { display: grid; gap: 20px; }
+.facts dt { color: var(--muted); font-size: var(--s-small); }
+.facts dd { font-weight: 700; }
+.about-p { font-size: clamp(20px, 15px + 0.9vw, 28px); line-height: 1.6; }
+.me { aspect-ratio: 4 / 5; background: var(--surface); display: grid; place-content: center; text-align: center; padding: 24px; }
+.me p { font-weight: 700; }
+.me .muted { font-weight: 400; font-size: var(--s-small); margin-top: 6px; }
+.entry { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: 20px clamp(28px, 4vw, 72px); margin-top: clamp(72px, 8vw, 120px); align-items: baseline; }
+.entry .w { font: 900 clamp(56px, 18px + 6.4vw, 124px)/1.25 var(--f-display); }
+.entry .d { font-size: var(--s-lead); line-height: 1.7; max-width: 58ch; }
+.band { display: flex; height: 68svh; min-height: 420px; margin-top: clamp(72px, 8vw, 128px); }
+.band figure { position: relative; flex: var(--g) 1 0; min-width: 0; overflow: clip; background: var(--surface); transition: flex-grow 500ms var(--ease-in-out); }
+.band img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.05); }
+.band figcaption.title { position: absolute; inset-block-start: 24px; inset-inline-start: 24px; background: rgba(0, 0, 0, 0.55); color: #fff; padding: 10px 16px; font: 800 28px/1.45 var(--f-display); }
+@media (hover: hover) and (pointer: fine) { .band figure:hover { flex-grow: 6; } }
+.band-cap { margin-top: 16px; }
+
+/* ───────── Contact: your name, set the same way ───────── */
+.contact { padding-block: clamp(88px, 10vw, 160px); }
+.c-top { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 20px clamp(24px, 4vw, 72px); align-items: end; }
+.c-top .lead { max-width: 40ch; justify-self: end; }
+.c-form { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 20px clamp(24px, 4vw, 72px); margin-top: clamp(36px, 4vw, 56px); align-items: end; }
+.c-form label, .c-form legend { display: block; font-weight: 700; margin-bottom: 8px; padding: 0; }
+.c-form input[type="text"] { width: 100%; min-height: 56px; padding: 10px 16px; background: var(--p-bg); color: var(--p-ink); border: 0; border-bottom: 3px solid var(--p-accent-ink); font-size: 20px; border-radius: 0; }
+.c-form input[type="text"]::placeholder { color: var(--p-muted); }
+.c-form fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.kinds { display: flex; flex-wrap: wrap; gap: 8px; }
+.kinds label { margin: 0; }
+.kinds input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.kinds span { display: inline-flex; align-items: center; min-height: 48px; padding: 6px 16px; background: transparent; border: 2px solid var(--ink); font-weight: 700; cursor: pointer; transition: background-color var(--t-hover) ease, color var(--t-hover) ease, transform var(--t-press) var(--ease-out); }
+.kinds input:checked + span { background: var(--ink); color: var(--bg); }
+.kinds input:focus-visible + span { outline: 3px solid var(--ink); outline-offset: 3px; }
+.kinds span:active { transform: scale(0.97); }
+.future { margin-top: clamp(28px, 3vw, 44px); }
+.c-act { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 20px clamp(24px, 4vw, 72px); margin-top: clamp(28px, 3vw, 44px); align-items: start; }
+.c-act .btn { min-height: 60px; font-size: 20px; justify-self: start; }
+.c-act .msg { font-size: var(--s-body); }
+.c-act .msg q { font-weight: 700; quotes: "«" "»"; }
+.c-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px 40px; margin-top: clamp(48px, 6vw, 96px); }
+.copy { background: none; border: 0; padding: 0 4px; cursor: pointer; font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.35em; min-height: 44px; }
+.copy .done { display: none; }
+.copy.is-done .label { display: none; }
+.copy.is-done .done { display: inline; }
+
+/* ───────── Footer ───────── */
+.foot { padding-block: clamp(64px, 7vw, 112px) 28px; }
+.foot-top { display: grid; grid-template-columns: repeat(4, minmax(0, 2fr)) minmax(0, 4fr); gap: 32px clamp(20px, 3vw, 48px); align-items: start; }
+.foot-top ul li { font-size: 16px; line-height: 1.9; color: var(--muted); }
+.foot-top ul li:first-child { color: var(--ink); font-weight: 700; }
+.foot-top a { text-decoration: none; display: inline-block; padding-block: 3px; transition: color var(--t-hover) ease; }
+@media (hover: hover) and (pointer: fine) { .foot-top a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 0.3em; } }
+.map { background: var(--bg); }
+.map img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: 45% 30%; mix-blend-mode: multiply; }
+:root[data-theme="light"] .map img { filter: invert(1); mix-blend-mode: screen; }
+.map figcaption { margin-top: 8px; font-size: var(--s-small); color: var(--muted); }
+.foot-name-wrap { container-type: inline-size; margin-top: clamp(56px, 8vw, 140px); }
+.foot-name { --F: calc(100cqi / 2.98); font: 900 var(--F)/1.2 var(--f-display); display: flex; justify-content: space-between; align-items: baseline; }
+.foot-name .alif { background: var(--surface); }
+.legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 40px; margin-top: 12px; font-size: var(--s-small); }
+.credits { max-width: 110ch; color: var(--ink); }
+.credits a { text-underline-offset: 0.25em; }
+
+/* ───────── Prototype controls ───────── */
+.ctrl { position: fixed; inset-block-end: 12px; inset-inline-start: 12px; z-index: 50; display: flex; align-items: center; gap: 10px; padding: 6px 10px; background: var(--p-surface-2); color: var(--p-ink); font-size: 14px; }
+.ctrl .lbl { font-weight: 700; }
+.ctrl button { border: 0; cursor: pointer; transition: transform var(--t-press) var(--ease-out); }
+.ctrl button:active { transform: scale(0.94); }
+.ctrl .mode { background: var(--p-bg); color: var(--p-ink); padding: 6px 12px; min-height: 36px; font-weight: 700; font-size: 14px; }
+.ctrl .sw { width: 30px; height: 30px; padding: 0; display: grid; grid-template-columns: 1fr 1fr; background: none; }
+.ctrl .sw i { display: block; }
+.ctrl .sw[aria-pressed="true"] { outline: 2px solid var(--p-ink); outline-offset: 2px; }
+.ctrl .pname { min-width: 7.5em; }
+
+/* ───────── Interface fragments (their own conventions) ───────── */
+[data-ui] { --ui-line: color-mix(in srgb, var(--ink) 14%, var(--surface)); --ui-soft: color-mix(in srgb, var(--ink) 6%, var(--surface));
+  background: var(--surface); color: var(--ink); font: 400 14px/1.5 var(--f-text); border-radius: 6px; overflow: clip; position: relative; text-align: start; min-width: 0; max-width: 100%; }
+[data-ui] .ui-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 9px 14px; background: var(--ui-soft); border-bottom: 1px solid var(--ui-line); font-weight: 700; white-space: nowrap; }
+[data-ui] .ui-bar .ui-dim { font-weight: 400; color: var(--muted); }
+[data-ui] .chip { display: inline-flex; align-items: center; gap: 6px; padding: 1px 9px; border-radius: 99px; font-size: 13px; font-weight: 700; background: var(--ui-line); white-space: nowrap; }
+[data-ui] .chip.on { background: var(--accent); color: var(--accent-ink); }
+[data-ui] table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+[data-ui] th, [data-ui] td { padding: 7px 14px; border-bottom: 1px solid var(--ui-line); text-align: start; white-space: nowrap; }
+[data-ui] th { font-weight: 700; color: var(--muted); font-size: 13px; }
+[data-ui] .n { text-align: end; }
+[data-ui] .hot { background: var(--accent); color: var(--accent-ink); font-weight: 700; }
+[data-ui] .flash { animation: ui-flash 1200ms ease; }
+@keyframes ui-flash { 0% { background: var(--accent); color: var(--accent-ink); } 100% { background: transparent; } }
+[data-ui] .ui-foot { padding: 8px 14px; color: var(--muted); font-size: 13px; display: flex; justify-content: space-between; gap: 12px; }
+[data-ui] .ui-foot b { color: var(--ink); }
+[data-ui] .xl { display: flex; gap: 0; background: var(--ui-soft); border-bottom: 1px solid var(--ui-line); font-size: 13px; }
+[data-ui] .xl span { padding: 6px 12px; border-inline-end: 1px solid var(--ui-line); white-space: nowrap; }
+[data-ui] .xl span.cur { background: var(--surface); font-weight: 700; }
+[data-ui] .sheet td, [data-ui] .sheet th { border: 1px solid var(--ui-line); padding: 5px 10px; }
+[data-ui] .sheet th { background: var(--ui-soft); color: var(--muted); }
+[data-ui] .sheet .q { color: var(--accent); font-weight: 700; }
+[data-ui] .note { position: absolute; inset-block-end: 12px; inset-inline-end: 14px; background: var(--accent); color: var(--accent-ink); padding: 4px 10px; font-weight: 700; border-radius: 3px; transform: rotate(-3deg); }
+
+/* booking widget (حجزلي) */
+[data-ui].book { display: flex; flex-direction: column; }
+[data-ui].book .days { display: flex; gap: 6px; padding: 10px 14px 0; }
+[data-ui].book .days span { padding: 4px 10px; border-radius: 4px; background: var(--ui-soft); white-space: nowrap; }
+[data-ui].book .days span.on { background: var(--ink); color: var(--surface); font-weight: 700; }
+[data-ui].book .times { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; padding: 10px 14px; font-variant-numeric: tabular-nums; }
+[data-ui].book .times span { text-align: center; padding: 4px 0; border-radius: 4px; box-shadow: inset 0 0 0 1px var(--ui-line); transition: background-color 300ms ease, color 300ms ease; }
+[data-ui].book .times span.off { color: var(--muted); text-decoration: line-through; box-shadow: none; background: var(--ui-soft); }
+[data-ui].book .times span.on { background: var(--accent); color: var(--accent-ink); font-weight: 700; box-shadow: none; }
+[data-ui].book .go { margin: 0 14px 12px; padding: 7px 12px; background: var(--ink); color: var(--surface); font-weight: 700; border-radius: 4px; text-align: center; }
+/* shop stock (مخزوني) */
+[data-ui].shop .total { display: flex; justify-content: space-between; align-items: baseline; padding: 10px 14px 4px; }
+[data-ui].shop .total b { font-size: 22px; font-variant-numeric: tabular-nums; }
+[data-ui].shop .sale { padding: 2px 14px 6px; color: var(--muted); font-size: 13px; min-height: 26px; }
+/* notebook */
+[data-ui].book-paper { background: color-mix(in srgb, var(--surface) 70%, #f4efe2); }
+[data-ui].book-paper .pg { padding: 14px 18px 16px; }
+[data-ui].book-paper .pg p { border-bottom: 1px solid var(--ui-line); padding: 5px 0; font-variant-numeric: tabular-nums; }
+[data-ui].book-paper .pg p.x { text-decoration: line-through; color: var(--muted); }
+[data-ui].book-paper .pg p.dup { box-shadow: inset 0 0 0 2px var(--accent); padding-inline: 8px; border-radius: 40px; margin-inline: -8px; }
+[data-ui].book-paper .hd { font-weight: 700; font-size: 16px; padding-bottom: 6px; }
+/* day view */
+[data-ui].day .grid { display: grid; grid-template-columns: 56px 1fr 1fr; font-variant-numeric: tabular-nums; }
+[data-ui].day .grid > div { border-bottom: 1px solid var(--ui-line); min-height: 38px; padding: 4px 8px; position: relative; }
+[data-ui].day .grid .h { color: var(--muted); font-size: 13px; padding-top: 8px; }
+[data-ui].day .grid .col-h { font-weight: 700; background: var(--ui-soft); min-height: 0; padding: 7px 10px; }
+[data-ui].day .appt { display: block; border-radius: 4px; padding: 3px 8px; background: var(--ui-line); font-size: 13px; line-height: 1.45; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+[data-ui].day .appt b { display: block; font-size: 14px; }
+[data-ui].day .appt.new { background: var(--accent); color: var(--accent-ink); }
+[data-ui].sms { max-width: 360px; padding: 14px; }
+[data-ui].sms .from { font-weight: 700; margin-bottom: 6px; }
+[data-ui].sms .bubble { background: var(--ui-soft); padding: 10px 12px; border-radius: 12px 12px 12px 3px; }
+[data-ui].sms .meta { color: var(--muted); font-size: 13px; margin-top: 6px; }
+/* phone report */
+[data-ui].phone { border-radius: 26px; padding: 10px; background: var(--ink); }
+[data-ui].phone .scr { background: var(--surface); color: var(--ink); border-radius: 18px; overflow: clip; }
+[data-ui].phone .scr .top { padding: 14px 14px 8px; }
+[data-ui].phone .scr .top b { display: block; font-size: 16px; }
+[data-ui].phone .avg { display: flex; justify-content: space-between; align-items: baseline; padding: 10px 14px; background: var(--accent); color: var(--accent-ink); font-weight: 700; }
+[data-ui].phone .avg b { font-size: 24px; font-variant-numeric: tabular-nums; }
+[data-ui] .typing { box-shadow: inset 0 0 0 2px var(--accent); }
+/* evidence pieces */
+[data-ui].ev { width: 100%; }
+[data-ui].ev .body { padding: 12px 14px; }
+[data-ui].ev .row3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 12px 14px; }
+[data-ui].ev .row3 div { background: var(--ui-soft); border-radius: 4px; padding: 10px; min-height: 96px; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; }
+[data-ui].ev .url { display: flex; align-items: center; gap: 10px; margin: 12px 14px; padding: 6px 12px; background: var(--ui-soft); border-radius: 99px; }
+[data-ui] .tot td { font-weight: 700; border-bottom: 0; }
+/* the future header */
+[data-ui].fut { background: var(--surface); }
+[data-ui].fut .fbar { display: flex; align-items: center; gap: 18px; padding: 12px 18px; border-bottom: 1px solid var(--ui-line); white-space: nowrap; overflow: hidden; }
+[data-ui].fut .logo { width: 34px; height: 34px; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; font: 900 18px/1 var(--f-display); border-radius: 4px; flex: none; }
+[data-ui].fut .menu { display: flex; gap: 18px; color: var(--muted); }
+[data-ui].fut .menu span:first-child { color: var(--ink); font-weight: 700; }
+[data-ui].fut .login { margin-inline-start: auto; padding: 5px 12px; border-radius: 4px; box-shadow: inset 0 0 0 1px var(--ui-line); }
+[data-ui].fut .fname { padding: 6px 18px 0; font: 900 120px/1.3 var(--f-display); white-space: nowrap; }
+[data-ui].fut .fsub { padding: 0 18px 16px; color: var(--muted); font-size: 16px; display: flex; justify-content: space-between; gap: 12px; }
+
+/* ───────── Motion (all hidden states live under html.js and no-preference) ───────── */
+@media (prefers-reduced-motion: no-preference) {
+  .js .hero h1 .line > span { transform: translateY(105%); animation: rise 900ms var(--ease-expo) forwards; animation-delay: calc(120ms + var(--i) * 100ms); }
+  .js .hero [data-load] { opacity: 0; transform: translateY(14px); animation: fade-rise 600ms var(--ease-out) forwards; animation-delay: var(--d); }
+  /* signature: the name assembles, the lighthouse rises into the alif */
+  .js .hero .alif { clip-path: inset(100% 0 0 0); animation: shutter 1100ms var(--ease-in-out) 150ms forwards; }
+  .js .hero .alif img { transform: scale(1.12); animation: settle 1500ms var(--ease-soft) 150ms forwards; }
+  .js .hero .monument .pc { opacity: 0; transform: translateX(calc(var(--k) * -0.18em)); animation: assemble 1100ms var(--ease-expo) forwards; animation-delay: calc(380ms + var(--k) * 110ms); }
+  /* products: the name opens to show its interface */
+  .js .pmono .pc-a { transform: translateX(-0.5em); }
+  .js .pmono .pc-b { transform: translateX(0.5em); }
+  .js .pmono .pfrag { clip-path: inset(0 50% 0 50%); }
+  .js .pmono .pc, .js .pmono .pfrag { transition: transform 1200ms var(--ease-expo), clip-path 1100ms var(--ease-in-out); }
+  .js .pmono.in .pc { transform: none; }
+  .js .pmono.in .pfrag { clip-path: inset(0); }
+  /* staggered entrances */
+  .js [data-r] { opacity: 0; transform: translateY(24px); transition: opacity 700ms var(--ease-out), transform 900ms var(--ease-expo); transition-delay: calc(var(--r, 0) * 80ms); }
+  .js [data-r].in { opacity: 1; transform: none; }
+  .js .band figure img { transform: scale(1.08); transition: transform 2400ms var(--ease-soft); }
+  .js .band.in figure img { transform: scale(1.0); }
+  .js .foot-name .pc { transform: translateX(calc(var(--k) * -0.12em)); opacity: 0; transition: transform 1100ms var(--ease-expo), opacity 700ms var(--ease-out); transition-delay: calc(var(--k) * 110ms); }
+  .js .foot-name .alif { clip-path: inset(100% 0 0 0); transition: clip-path 1100ms var(--ease-in-out); }
+  .js .foot-name.in .pc { transform: none; opacity: 1; }
+  .js .foot-name.in .alif { clip-path: inset(0); }
+  .js .fname-in { animation: fade-rise 420ms var(--ease-out); }
+  .js .stage:not([hidden]) { animation: fade-in 240ms ease; }
+}
+@keyframes rise { to { transform: none; } }
+@keyframes fade-rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes shutter { to { clip-path: inset(0); } }
+@keyframes settle { to { transform: none; } }
+@keyframes assemble { to { opacity: 1; transform: none; } }
+
+/* ───────── Tablet ───────── */
+@media (max-width: 1080px) {
+  .nav ul { display: none; }
+  .pinfo { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .pinfo .why { grid-column: 1 / -1; }
+  .foot-top { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .foot-top .map { grid-column: 1 / -1; }
+  .steps li { grid-template-columns: minmax(0, 1fr); }
+  .about-row { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); }
+  .about-row .me { grid-column: 1; grid-row: 2; }
+  .about-row .about-p { grid-row: 1 / span 2; grid-column: 2; }
+}
+/* ───────── Phone: its own composition ───────── */
+@media (max-width: 720px) {
+  :root { --s-small: 14px; }
+  .nav { gap: 12px; padding-block: 12px; }
+  .nav .mark { font-size: 20px; }
+  .nav .end { gap: 6px; }
+  .nav .btn-sm { padding: 8px 12px; font-size: 15px; }
+  .hero { min-height: 0; }
+  .hero-top { grid-template-columns: minmax(0, 1fr); padding-block: 28px 32px; gap: 18px; }
+  .hero h1 { font-size: clamp(30px, 9.6vw, 40px); }
+  .hero .note { grid-column: 1; grid-row: auto; justify-self: start; max-width: none; }
+  .monument { --F: calc(100cqi / 3.02); }
+  .monument .alif { height: 1.25em; }
+  .sec-head, .c-top, .c-form, .c-act, .svc-note { grid-template-columns: minmax(0, 1fr); }
+  .sec-head .lead, .c-top .lead { justify-self: start; }
+  .pmono { --F: calc(100cqi / 4.15); flex-wrap: wrap; }
+  .pmono .pfrag { order: 3; flex: 1 0 100%; height: auto; margin-top: 14px; }
+  .pinfo { grid-template-columns: minmax(0, 1fr); }
+  .panes, .proj--2 .wide-ev { grid-template-columns: minmax(0, 1fr); }
+  .proj--3 .after-row { grid-template-columns: minmax(0, 1fr); }
+  .proj--3 .after-row [data-ui].phone { max-width: 260px; }
+  .torn .tt { font-size: clamp(34px, 10.4vw, 46px); }
+  .svc { display: block; }
+  .svc .item { display: block; }
+  .svc .name { width: 100%; font-size: clamp(26px, 7.6vw, 34px); padding-block: 8px; }
+  .svc .stage { padding: 4px 0 28px; }
+  .price { font-size: clamp(48px, 15vw, 64px); }
+  .how-grid { grid-template-columns: 56px minmax(0, 1fr); gap: 16px; }
+  .spine .glyph { font-size: 150px; }
+  .about-row { grid-template-columns: minmax(0, 1fr); }
+  .about-row .about-p { grid-row: 1; grid-column: 1; font-size: 19px; }
+  .about-row .facts { grid-template-columns: 1fr 1fr; }
+  .about-row .me { grid-row: auto; aspect-ratio: 4 / 3; }
+  .entry { grid-template-columns: minmax(0, 1fr); }
+  .band { display: grid; grid-template-columns: 64fr 36fr; grid-template-rows: 1fr 1fr; height: 84svh; }
+  .band figure:nth-child(3) { grid-column: 2; }
+  .band figure:nth-child(4) { grid-column: 1; grid-row: 2; }
+  .band figure:nth-child(3) { grid-row: 2; grid-column: 2; }
+  .band { grid-template-areas: none; }
+  .band figure:nth-child(1) { grid-column: 1; grid-row: 1; }
+  .band figure:nth-child(2) { grid-column: 2; grid-row: 1; }
+  .band figcaption.title { font-size: 20px; inset-block-start: 14px; inset-inline-start: 14px; }
+  .c-act .btn { width: 100%; }
+  .foot-top { grid-template-columns: 1fr 1fr; gap: 32px 20px; }
+  .foot-name-wrap { margin-top: 20svh; }
+  .ctrl { inset-block-end: 8px; inset-inline-start: 8px; gap: 6px; padding: 4px 8px; }
+  .ctrl .pname, .ctrl .lbl-c { display: none; }
+  [data-ui].fut .fname { font-size: 64px; }
+  [data-ui].fut .menu span:nth-child(n+3) { display: none; }
+}
+@media (max-width: 720px) and (orientation: portrait) {
+  .band { grid-template-columns: 1fr 1fr; }
+  .band figure:nth-child(1) { grid-column: 1; grid-row: 1; }
+}
+</style>
+</head>
+<body>
+
+<!-- ═════════════ 1 · HERO ═════════════ -->
+<header class="hero wrap" id="top">
+  <nav class="nav" aria-label="الرئيسية">
+    <a class="mark" href="#top">الزبير</a>
+    <ul>
+      <li><a href="#projects">المشاريع</a></li>
+      <li><a href="#">البرومبتات</a></li>
+      <li><a href="#">الأدوات</a></li>
+    </ul>
+    <div class="end">
+      <a class="btn btn-sm wa" data-kind="" href="https://wa.me/218000000000?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D9%86%D8%AF%D9%8A%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9%3A%20%5B%D9%86%D9%88%D8%B9%20%D8%A7%D9%84%D9%85%D8%B4%D8%B1%D9%88%D8%B9%5D%20%E2%80%94%20%D8%A7%D9%84%D9%85%D9%8A%D8%B2%D8%A7%D9%86%D9%8A%D8%A9%20%D8%A7%D9%84%D8%AA%D9%82%D8%B1%D9%8A%D8%A8%D9%8A%D8%A9%3A%20%E2%80%94%20%D8%A7%D9%84%D9%85%D9%88%D8%B9%D8%AF%3A">كلّمني على واتساب</a>
+      <a class="lang" href="#" lang="en" dir="ltr">EN</a>
+    </div>
+  </nav>
+
+  <div class="hero-top">
+    <h1><span class="line"><span style="--i:0">أبني منظومات</span></span><span class="line"><span style="--i:1">ومواقع للشركات</span></span></h1>
+    <p class="sub" data-load style="--d:420ms">وأبني منتجاتي الخاصة بنفس الطريقة. من بنغازي، لكل ليبيا.</p>
+    <div class="acts" data-load style="--d:520ms">
+      <a class="btn wa" data-kind="" href="https://wa.me/218000000000?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D9%86%D8%AF%D9%8A%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9%3A%20%5B%D9%86%D9%88%D8%B9%20%D8%A7%D9%84%D9%85%D8%B4%D8%B1%D9%88%D8%B9%5D%20%E2%80%94%20%D8%A7%D9%84%D9%85%D9%8A%D8%B2%D8%A7%D9%86%D9%8A%D8%A9%20%D8%A7%D9%84%D8%AA%D9%82%D8%B1%D9%8A%D8%A8%D9%8A%D8%A9%3A%20%E2%80%94%20%D8%A7%D9%84%D9%85%D9%88%D8%B9%D8%AF%3A">كلّمني على واتساب</a>
+      <a class="tlink" href="#contact">جرّب اسم شركتك</a>
+    </div>
+    <p class="note" data-load style="--d:900ms"><strong>الزَّبْر: القوة والإحكام.</strong>من هنا جاء اسمي، وهكذا أبني ما تشتغل عليه شركتك كل يوم. الألف في الاسم هي منارة سيدي اخريبيش في بنغازي.</p>
+  </div>
+
+  <div class="mono-wrap">
+    <div class="monument" role="img" aria-label="الزبير">
+      <figure class="alif"><img src="assets/03/benghazi-lighthouse-sidi-khreibish.jpg" width="1920" height="1440" fetchpriority="high" decoding="async" alt=""></figure>
+      <span class="pc" style="--k:1">لز</span>
+      <span class="pc" style="--k:2">بير</span>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- ═════════════ 2 · PRODUCTS ═════════════ -->
+<section class="sec wrap" id="products" aria-labelledby="products-h">
+  <div class="sec-head">
+    <h2 id="products-h" data-r>منتجاتي</h2>
+    <p class="lead" data-r style="--r:1">بنفس الطريقة اللي أبني بها لعملائي، أبني لنفسي. منتجان قيد الإطلاق في نوفمبر 2026، ولكل واحد صفحته.</p>
+  </div>
+
+  <article class="product" aria-labelledby="pr1">
+    <div class="pmono-wrap">
+      <div class="pmono" aria-hidden="true">
+        <span class="pc pc-a">حجز</span>
+        <div class="pfrag book" data-ui>
+          <div class="ui-bar"><span>عيادة النور <span class="ui-dim">احجز موعدك</span></span><span class="ui-dim">حجزلي</span></div>
+          <div class="days"><span>السبت 21</span><span class="on">الأحد 22</span><span>الإثنين 23</span><span>الثلاثاء 24</span><span>الأربعاء 25</span></div>
+          <div class="times" data-times>
+            <span>9:00</span><span class="off">9:30</span><span>10:00</span><span class="on">10:30</span>
+            <span class="off">11:00</span><span>11:30</span><span>12:00</span><span class="off">12:30</span>
+          </div>
+          <div class="go" data-go>أكّد الحجز: الأحد 22، الساعة 10:30</div>
+        </div>
+        <span class="pc pc-b">لي</span>
+      </div>
+    </div>
+    <div class="pinfo">
+      <div data-r><h3 id="pr1">حجزلي</h3><p class="status"><span>قيد الإطلاق</span>، نوفمبر 2026</p></div>
+      <p class="lead" data-r style="--r:1">حجز مواعيد أونلاين للعيادات والصالونات: الزبون يحجز من جواله، وأنت ترى يومك كاملاً.</p>
+      <div class="why" data-r style="--r:2">
+        <p>رأيت عيادات كثيرة تدير مواعيدها بدفتر وهاتف لا يتوقف. كل موعد ضائع كرسي فارغ في يوم كامل. بنيت حجزلي حتى يصير الحجز بلا مكالمة، والتذكير يصل وحده قبل الموعد بيوم.</p>
+        <p><a class="tlink" href="#">شوف صفحة المنتج</a></p>
+      </div>
+    </div>
+  </article>
+
+  <article class="product" aria-labelledby="pr2">
+    <div class="pmono-wrap">
+      <div class="pmono" aria-hidden="true">
+        <span class="pc pc-a">مخز</span>
+        <div class="pfrag shop" data-ui>
+          <div class="ui-bar"><span>بقالة السلام</span><span class="ui-dim">مخزوني</span></div>
+          <div class="total"><span>مبيعات اليوم</span><b><span data-total>412.50</span> د.ل</b></div>
+          <div class="sale" data-sale>آخر بيع: زيت عباد الشمس 1.8 لتر × 1، بـ 14.00 د.ل</div>
+          <table>
+            <tbody data-shop>
+              <tr><td>حليب بودرة 2.5 كغ</td><td class="n"><span class="chip on">ناقص</span></td><td class="n" data-q>4</td></tr>
+              <tr><td>سكر 1 كغ</td><td class="n"></td><td class="n" data-q>36</td></tr>
+              <tr><td>زيت عباد الشمس 1.8 لتر</td><td class="n"></td><td class="n" data-q>18</td></tr>
+              <tr><td>تن 160 غ</td><td class="n"></td><td class="n" data-q>52</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <span class="pc pc-b">وني</span>
+      </div>
+    </div>
+    <div class="pinfo">
+      <div data-r><h3 id="pr2">مخزوني</h3><p class="status"><span>قيد الإطلاق</span>، نوفمبر 2026</p></div>
+      <p class="lead" data-r style="--r:1">مخزون ومبيعات بسيطة للمحلات الصغيرة: تعرف كم عندك وكم بعت اليوم، من جوالك.</p>
+      <div class="why" data-r style="--r:2">
+        <p>صاحب المحل الصغير لا يحتاج منظومة شركة كبيرة. يحتاج أن يعرف ما الذي سينفد قبل أن ينفد، وكم دخل الدرج اليوم. مخزوني يفعل هذا فقط، وبشكل واضح من أول يوم.</p>
+        <p><a class="tlink" href="#">شوف صفحة المنتج</a></p>
+      </div>
+    </div>
+  </article>
+</section>
+
+<!-- ═════════════ 3 · FEATURED PROJECTS ═════════════ -->
+<section id="projects" aria-labelledby="projects-h">
+  <div class="work-head wrap">
+    <div class="sec-head">
+      <h2 id="projects-h" data-r>مشاريع مختارة</h2>
+      <p class="lead" data-r style="--r:1">لكل مشروع قصة قصيرة: كيف كانوا يشتغلون قبل، وما الذي بنيته، وما الذي تغيّر بعده.</p>
+    </div>
+  </div>
+
+  <!-- Project 1: warehouses -->
+  <article class="proj proj--1 on-surface" aria-labelledby="p1t">
+    <div class="wrap">
+      <div class="torn">
+        <div class="tear-box"><h3 id="p1t" class="tt tt-a" data-tear>مخزنان، رقم واحد</h3><p class="tt tt-b" aria-hidden="true">مخزنان، رقم واحد</p></div>
+        <p class="who" data-r>شركة توزيع مواد غذائية في بنغازي. منظومة مخازن.</p>
+      </div>
+      <div class="panes">
+        <div class="pane">
+          <h4 data-r>قبل</h4>
+          <p data-r style="--r:1">الجرد على الورق، ثم يُنقل إلى ملفات إكسل. كل مخزن يسجّل التحويل بطريقته، فلا يتفق المخزنان أبداً على رقم واحد.</p>
+          <figure data-ui data-r style="--r:2">
+            <div class="xl"><span class="cur">مخزن_الكيش.xlsx</span><span>مخزن_بنينا.xlsx</span></div>
+            <table class="sheet">
+              <tr><th>التاريخ</th><th>الصنف</th><th>صادر إلى بنينا</th><th>وارد في بنينا</th></tr>
+              <tr><td>12/11</td><td>دقيق 25 كغ</td><td class="n">40</td><td class="n q">32</td></tr>
+              <tr><td>13/11</td><td>سكر 50 كغ</td><td class="n">25</td><td class="n">25</td></tr>
+              <tr><td>14/11</td><td>زيت 1.8 لتر</td><td class="n">120</td><td class="n q">؟</td></tr>
+              <tr><td>15/11</td><td>أرز 5 كغ</td><td class="n">60</td><td class="n q">54</td></tr>
+            </table>
+            <div style="height:56px"></div>
+            <span class="note">وين 8 أكياس دقيق؟</span>
+          </figure>
+        </div>
+        <div class="pane">
+          <figure data-ui data-r>
+            <div class="ui-bar"><span>المخزون <span class="ui-dim">المخزنان معاً</span></span><span class="chip on">مباشر</span></div>
+            <table>
+              <thead><tr><th>الصنف</th><th class="n">الكيش</th><th class="n">بنينا</th><th class="n">المجموع</th></tr></thead>
+              <tbody data-stock>
+                <tr><td>سكر 50 كغ</td><td class="n">412</td><td class="n">268</td><td class="n">680</td></tr>
+                <tr><td>دقيق 25 كغ</td><td class="n">190</td><td class="n">305</td><td class="n">495</td></tr>
+                <tr><td>زيت عباد الشمس 1.8 لتر</td><td class="n">1,140</td><td class="n">860</td><td class="n">2,000</td></tr>
+                <tr><td>أرز 5 كغ</td><td class="n">530</td><td class="n">214</td><td class="n">744</td></tr>
+                <tr><td>معجون طماطم 400 غ</td><td class="n">96</td><td class="n">450</td><td class="n">546</td></tr>
+                <tr><td>مكرونة 500 غ <span class="chip on">تحت الحد</span></td><td class="n">38</td><td class="n">22</td><td class="n">60</td></tr>
+              </tbody>
+            </table>
+            <div class="ui-foot"><span data-log>آخر حركة: <b>تحويل 40 كيس دقيق من الكيش إلى بنينا</b></span><span>10:42</span></div>
+          </figure>
+          <h4 data-r>اللي بنيته</h4>
+          <p data-r style="--r:1">منظومة مخازن واحدة للمخزنين: استلام، صرف، تحويل بين المخزنين يُسجَّل مرة واحدة في الطرفين، وجرد من الجوال.</p>
+          <h4 data-r>اللي تغيّر</h4>
+          <p data-r style="--r:1">صار المخزون واحداً ومباشراً للمخزنين. الجرد الشهري الذي كان يأخذ أياماً يُنجز الآن في عصرية واحدة.</p>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- Project 2: dental clinic -->
+  <article class="proj proj--2 on-field" aria-labelledby="p2t">
+    <div class="wrap">
+      <div class="torn">
+        <div class="tear-box"><h3 id="p2t" class="tt tt-a" data-tear>لا موعد مكرر</h3><p class="tt tt-b" aria-hidden="true">لا موعد مكرر</p></div>
+        <p class="who" data-r>عيادة أسنان في طرابلس. منظومة حجوزات.</p>
+      </div>
+      <div class="panes">
+        <div class="pane">
+          <h4 data-r>قبل</h4>
+          <p data-r style="--r:1">مكالمات طول اليوم، ودفتر ورقي على مكتب الاستقبال. أكثر من مرة في الأسبوع يصل مريضان لنفس الساعة ونفس الكرسي.</p>
+        </div>
+        <div class="pane">
+          <h4 data-r>اللي بنيته</h4>
+          <p data-r style="--r:1">منظومة حجز: المريض يحجز أونلاين من صفحة العيادة، والاستقبال يرى اليوم كاملاً في شاشة واحدة، ورسالة تذكير تصل قبل الموعد بيوم.</p>
+          <h4 data-r>اللي تغيّر</h4>
+          <p data-r style="--r:1">انتهت المواعيد المكررة. الاستقبال يرد على مكالمات أقل، والمرضى يتذكرون مواعيدهم.</p>
+        </div>
+      </div>
+      <div class="wide-ev">
+        <figure class="book-paper" data-ui data-r>
+          <div class="pg">
+            <p class="hd">الإثنين 16 نوفمبر</p>
+            <p>9:00 أم يوسف، تنظيف</p>
+            <p>9:30 سالم بن عامر، خلع</p>
+            <p class="dup">10:00 مريم الورفلي، حشو</p>
+            <p class="dup">10:00 هدى، كشف</p>
+            <p class="x">11:00 عبد الله، تأجيل</p>
+            <p>11:30 علي القماطي، تركيب</p>
+          </div>
+        </figure>
+        <div>
+          <figure class="day" data-ui data-r style="--r:1">
+            <div class="ui-bar"><span>الثلاثاء 17 نوفمبر</span><span class="ui-dim">9 مواعيد</span></div>
+            <div class="grid" data-day>
+              <div class="col-h"></div><div class="col-h">د. هالة</div><div class="col-h">د. عمر</div>
+              <div class="h">9:00</div><div><span class="appt"><b>أم يوسف</b>تنظيف</span></div><div><span class="appt"><b>خالد الترهوني</b>كشف</span></div>
+              <div class="h">9:30</div><div><span class="appt"><b>سالم بن عامر</b>خلع</span></div><div></div>
+              <div class="h">10:00</div><div><span class="appt"><b>مريم الورفلي</b>حشو</span></div><div><span class="appt"><b>هدى الزوي</b>كشف</span></div>
+              <div class="h">10:30</div><div data-slot></div><div><span class="appt"><b>نوري الفاخري</b>تقويم</span></div>
+              <div class="h">11:00</div><div><span class="appt"><b>علي القماطي</b>تركيب</span></div><div><span class="appt"><b>رحاب المصراتي</b>تبييض</span></div>
+            </div>
+          </figure>
+          <figure class="sms" data-ui data-r style="--r:2; margin-top:16px">
+            <p class="from">رسالة التذكير، تُرسل وحدها</p>
+            <p class="bubble">عيادة الابتسامة: نذكّرك بموعدك غداً الأربعاء 18 نوفمبر، الساعة 10:30، مع د. هالة. للتأجيل رد بكلمة: تأجيل.</p>
+            <p class="meta">أُرسلت الثلاثاء 17 نوفمبر، 6:00 مساءً</p>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- Project 3: school -->
+  <article class="proj proj--3" aria-labelledby="p3t">
+    <div class="wrap">
+      <div class="torn">
+        <div class="tear-box"><h3 id="p3t" class="tt tt-a" data-tear>الدرجة تُكتب مرة</h3><p class="tt tt-b" aria-hidden="true">الدرجة تُكتب مرة</p></div>
+        <p class="who" data-r>مدرسة خاصة في بنغازي. منظومة مدرسة.</p>
+      </div>
+      <div class="panes">
+        <div class="pane">
+          <h4 data-r>قبل</h4>
+          <p data-r style="--r:1">الدرجات في ملف، والحضور في ملف آخر، ولكل معلم طريقته في الكتابة. كشف ولي الأمر يُجمع باليد آخر الفصل.</p>
+          <figure data-ui data-r style="--r:2">
+            <div class="xl"><span class="cur">درجات_خامس_أ.xlsx</span><span>الحضور_نوفمبر.xlsx</span><span>درجات_نهائي(2).xlsx</span></div>
+            <table class="sheet">
+              <tr><th>الطالب</th><th>رياضيات</th><th>عربي</th><th>علوم</th><th>الحضور</th></tr>
+              <tr><td>سارة الفيتوري</td><td class="n">88</td><td class="n">91</td><td class="n">85</td><td class="n">في الملف الآخر</td></tr>
+              <tr><td class="q">محمد عبيدي</td><td class="n">76</td><td class="n q">؟</td><td class="n">80</td><td class="n">في الملف الآخر</td></tr>
+              <tr><td>ريم المسماري</td><td class="n">92</td><td class="n">88</td><td class="n">95</td><td class="n">في الملف الآخر</td></tr>
+              <tr><td>يوسف بن طاهر</td><td class="n">81</td><td class="n">79</td><td class="n q">؟</td><td class="n">في الملف الآخر</td></tr>
+            </table>
+          </figure>
+        </div>
+        <div class="pane">
+          <h4 data-r>اللي بنيته</h4>
+          <p data-r style="--r:1">منظومة مدرسة: المعلم يُدخل الدرجة والحضور مرة واحدة في مكان واحد، والمنظومة تجمع كشف كل طالب وحدها.</p>
+          <h4 data-r>اللي تغيّر</h4>
+          <p data-r style="--r:1">ولي الأمر يستلم تقرير ابنه جاهزاً على جواله، والإدارة ترى الفصل كله دون أن تنتظر أحداً.</p>
+          <div class="after-row">
+            <figure data-ui data-r>
+              <div class="ui-bar"><span>الخامس (أ) <span class="ui-dim">رياضيات، الفصل الأول</span></span><span class="chip">يُحفظ وحده</span></div>
+              <table>
+                <thead><tr><th>الطالب</th><th class="n">الدرجة من 100</th><th class="n">الحضور</th></tr></thead>
+                <tbody>
+                  <tr><td>سارة الفيتوري</td><td class="n">88</td><td class="n">60 / 60</td></tr>
+                  <tr><td>محمد العبيدي</td><td class="n">76</td><td class="n">57 / 60</td></tr>
+                  <tr><td>ريم المسماري</td><td class="n" data-type>92</td><td class="n">58 / 60</td></tr>
+                  <tr><td>يوسف بن طاهر</td><td class="n">81</td><td class="n">59 / 60</td></tr>
+                  <tr><td>هبة الشريف</td><td class="n">95</td><td class="n">60 / 60</td></tr>
+                </tbody>
+              </table>
+            </figure>
+            <figure class="phone" data-ui data-r style="--r:1">
+              <div class="scr">
+                <div class="top"><b>تقرير ريم المسماري</b><span class="ui-dim">الخامس (أ)، الفصل الأول</span></div>
+                <table>
+                  <tr><td>رياضيات</td><td class="n">92</td></tr>
+                  <tr><td>لغة عربية</td><td class="n">88</td></tr>
+                  <tr><td>علوم</td><td class="n">95</td></tr>
+                  <tr><td>لغة إنجليزية</td><td class="n">84</td></tr>
+                  <tr><td>تربية إسلامية</td><td class="n">97</td></tr>
+                  <tr><td>الحضور</td><td class="n">58 من 60 يوماً</td></tr>
+                </table>
+                <div class="avg"><span>المعدل</span><b>91.2</b></div>
+              </div>
+            </figure>
+          </div>
+        </div>
+      </div>
+      <div class="more">
+        <p class="muted">الأسماء والتفاصيل هنا أمثلة، والمشاريع الكاملة في صفحة المشاريع.</p>
+        <a class="tlink" href="#projects">كل المشاريع</a>
+      </div>
+    </div>
+  </article>
+</section>
+
+<!-- ═════════════ 4 · SERVICES AND PRICES ═════════════ -->
+<section class="sec wrap" id="services" aria-labelledby="services-h">
+  <div class="sec-head">
+    <h2 id="services-h" data-r>الخدمات والأسعار</h2>
+    <p class="lead" data-r style="--r:1">اختر الخدمة لترى أقل سعر نبدأ منه وما يشمله.</p>
+  </div>
+  <div class="svc" data-svc>
+    <div class="item">
+      <button class="name" type="button" role="tab" id="t-web" aria-selected="false" aria-controls="s-web" data-r>موقع شركة</button>
+      <div class="stage" id="s-web" role="tabpanel" aria-labelledby="t-web">
+        <p class="price"><span class="from">يبدأ من</span><span>1,200</span><span class="cur">د.ل</span></p>
+        <p class="desc">موقع يعرّف بشركتك وخدماتك، بالعربي والإنجليزي، يفتح بسرعة على الجوال، وفيه زر واتساب ونموذج تواصل.</p>
+        <p class="incl">تعدّل النصوص والصور بنفسك من لوحة بسيطة. التسليم عادة خلال أسبوعين إلى ثلاثة.</p>
+        <a class="btn wa" data-kind="موقع شركة" href="https://wa.me/218000000000?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D9%86%D8%AF%D9%8A%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9%3A%20%D9%85%D9%88%D9%82%D8%B9%20%D8%B4%D8%B1%D9%83%D8%A9%20%E2%80%94%20%D8%A7%D9%84%D9%85%D9%8A%D8%B2%D8%A7%D9%86%D9%8A%D8%A9%20%D8%A7%D9%84%D8%AA%D9%82%D8%B1%D9%8A%D8%A8%D9%8A%D8%A9%3A%20%E2%80%94%20%D8%A7%D9%84%D9%85%D9%88%D8%B9%D8%AF%3A">اطلب موقع شركة</a>
+      </div>
+    </div>
+    <div class="item">
+      <button class="name" type="button" role="tab" id="t-store" aria-selected="false" aria-controls="s-store" data-r style="--r:1">متجر إلكتروني</button>
+      <div class="stage" id="s-store" role="tabpanel" aria-labelledby="t-store">
+        <p class="price"><span class="from">يبدأ من</span><span>3,000</span><span class="cur">د.ل</span></p>
+        <p class="desc">متجر بمنتجاتك وأسعارك بالدينار، والدفع عند الاستلام. الطلب يصل لجوالك لحظة ما يطلبه الزبون.</p>
+        <p class="incl">لوحة لإدارة المنتجات والطلبات والتوصيل، وتقرير بسيط لمبيعات كل يوم.</p>
+        <a class="btn wa" data-kind="متجر إلكتروني" href="https://wa.me/218000000000?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D9%86%D8%AF%D9%8A%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9%3A%20%D9%85%D8%AA%D8%AC%D8%B1%20%D8%A5%D9%84%D9%83%D8%AA%D8%B1%D9%88%D9%86%D9%8A%20%E2%80%94%20%D8%A7%D9%84%D9%85%D9%8A%D8%B2%D8%A7%D9%86%D9%8A%D8%A9%20%D8%A7%D9%84%D8%AA%D9%82%D8%B1%D9%8A%D8%A8%D9%8A%D8%A9%3A%20%E2%80%94%20%D8%A7%D9%84%D9%85%D9%88%D8%B9%D8%AF%3A">اطلب متجراً</a>
+      </div>
+    </div>
+    <div class="item">
+      <button class="name" type="button" role="tab" id="t-sys" aria-selected="true" aria-controls="s-sys" data-r style="--r:2">منظومة</button>
+      <div class="stage" id="s-sys" role="tabpanel" aria-labelledby="t-sys">
+        <p class="price"><span class="from">يبدأ من</span><span>4,000</span><span class="cur">د.ل</span></p>
+        <p class="desc">منظومة على مقاس شغلك: مخازن، حجوزات، نقاط بيع، أو مدارس وجامعات.</p>
+        <p class="incl">صلاحيات لكل موظف، تقارير تفهمها من أول نظرة، وتشتغل من الكمبيوتر والجوال.</p>
+        <a class="btn wa" data-kind="منظومة" href="https://wa.me/218000000000?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D9%86%D8%AF%D9%8A%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9%3A%20%D9%85%D9%86%D8%B8%D9%88%D9%85%D8%A9%20%E2%80%94%20%D8%A7%D9%84%D9%85%D9%8A%D8%B2%D8%A7%D9%86%D9%8A%D8%A9%20%D8%A7%D9%84%D8%AA%D9%82%D8%B1%D9%8A%D8%A8%D9%8A%D8%A9%3A%20%E2%80%94%20%D8%A7%D9%84%D9%85%D9%88%D8%B9%D8%AF%3A">اطلب منظومة</a>
+      </div>
+    </div>
+    <div class="item">
+      <button class="name" type="button" role="tab" id="t-ai" aria-selected="false" aria-controls="s-ai" data-r style="--r:3">أتمتة بالذكاء الاصطناعي</button>
+      <div class="stage" id="s-ai" role="tabpanel" aria-labelledby="t-ai">
+        <p class="price"><span class="from">يبدأ من</span><span>1,500</span><span class="cur">د.ل</span></p>
+        <p class="desc">أربط أدواتك بالذكاء الاصطناعي: ردود واتساب تلقائية، فرز الطلبات، وتقارير تُكتب وحدها.</p>
+        <p class="incl">نبدأ بالمهمة التي تأخذ من وقت فريقك أكثر من غيرها، ثم نكبر من هناك.</p>
+        <a class="btn wa" data-kind="أتمتة بالذكاء الاصطناعي" href="https://wa.me/218000000000?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D9%86%D8%AF%D9%8A%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9%3A%20%D8%A3%D8%AA%D9%85%D8%AA%D8%A9%20%D8%A8%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A%20%E2%80%94%20%D8%A7%D9%84%D9%85%D9%8A%D8%B2%D8%A7%D9%86%D9%8A%D8%A9%20%D8%A7%D9%84%D8%AA%D9%82%D8%B1%D9%8A%D8%A8%D9%8A%D8%A9%3A%20%E2%80%94%20%D8%A7%D9%84%D9%85%D9%88%D8%B9%D8%AF%3A">اطلب أتمتة</a>
+      </div>
+    </div>
+  </div>
+  <div class="svc-note">
+    <p data-r>كل مشروع له سعره حسب حجمه — هذا أقل سعر نبدأ منه.</p>
+    <p data-r style="--r:1">الأسعار بالدينار الليبي، ولا تشمل الدومين والاستضافة. أساعدك في حجزهما باسم شركتك.</p>
+  </div>
+</section>
+
+<!-- ═════════════ 5 · HOW I WORK ═════════════ -->
+<section class="how on-surface" id="how" aria-labelledby="how-h" style="margin-top:var(--gap-sec)">
+  <div class="wrap how-grid">
+    <div class="spine" aria-hidden="true"><div class="glyph" data-spine><span class="g">ا</span><span class="lit" data-lit><span class="g">ا</span></span></div></div>
+    <div>
+      <h2 id="how-h" data-r>طريقة الشغل</h2>
+      <ol class="steps">
+        <li>
+          <p data-r><strong>في البداية، مكالمة.</strong> نتكلم عن فكرتك وعن طريقة شغلكم اليوم. أسأل كثيراً، وأكتب ما يحتاجه الموظف فعلاً، لا ما يبدو جميلاً في العرض.</p>
+          <figure class="ev" data-ui data-r style="--r:1">
+            <div class="ui-bar"><span>مكالمة تعارف</span><span class="ui-dim">30 دقيقة، على واتساب</span></div>
+            <div class="body"><b>الأحد 22 نوفمبر، 10:00 صباحاً</b><br>كيف تشتغلون اليوم؟ من سيستخدم المنظومة؟ ما الذي يضيع وقتكم أكثر؟</div>
+          </figure>
+        </li>
+        <li>
+          <p data-r><strong>بعدها، عرض سعر واتفاق.</strong> أرسل لك عرضاً مكتوباً: ما سأبنيه، وما لن أبنيه، والسعر، والمدة. نتفق عندما يكون كل شيء واضحاً على الورق.</p>
+          <figure class="ev" data-ui data-r style="--r:1">
+            <div class="ui-bar"><span>عرض سعر: منظومة مخازن</span><span class="ui-dim">المدة: 5 أسابيع</span></div>
+            <table>
+              <tr><td>الأصناف والمخزنان والمستخدمون</td><td class="n">1,600 د.ل</td></tr>
+              <tr><td>الاستلام والصرف والتحويل</td><td class="n">1,400 د.ل</td></tr>
+              <tr><td>الجرد والتقارير</td><td class="n">1,000 د.ل</td></tr>
+              <tr class="tot"><td>المجموع</td><td class="n">4,000 د.ل</td></tr>
+            </table>
+          </figure>
+        </li>
+        <li>
+          <p data-r><strong>أثناء البناء، أجزاء.</strong> أبني المشروع جزءاً جزءاً، وبعد كل جزء أريك إياه شغالاً وتجرّبه بنفسك. ملاحظتك تدخل في الجزء التالي، لا في آخر المشروع.</p>
+          <figure class="ev" data-ui data-r style="--r:1">
+            <div class="ui-bar"><span>أجزاء المنظومة</span><span class="ui-dim">الأسبوع الثالث</span></div>
+            <div class="row3">
+              <div><b>الأصناف</b><span class="chip on">جرّبته، تمام</span></div>
+              <div><b>الاستلام والصرف</b><span class="chip">بين يديك للتجربة</span></div>
+              <div><b>التقارير</b><span class="chip">الأسبوع القادم</span></div>
+            </div>
+          </figure>
+        </li>
+        <li>
+          <p data-r><strong>يوم الإطلاق،</strong> أنقل المشروع للاستضافة، وأدرّب فريقك في جلسة قصيرة، وأسلّمك كل الحسابات والكلمات باسم شركتك.</p>
+          <figure class="ev" data-ui data-r style="--r:1">
+            <div class="url"><span class="chip on">شغّال</span><bdi dir="ltr">https://yourcompany.ly</bdi></div>
+            <div class="ui-foot"><span>تدريب الفريق: الخميس 10:00</span><span>الحسابات باسمك</span></div>
+          </figure>
+        </li>
+        <li>
+          <p data-r><strong>وبعد الإطلاق، 3 شهور صيانة مجانية.</strong> أي خطأ أو خلل يظهر أصلحه مجاناً. الإضافات والخصائص الجديدة لها اتفاق منفصل.</p>
+          <figure class="ev" data-ui data-r style="--r:1">
+            <div class="ui-bar"><span>بلاغ خلل</span><span class="chip on">تم الإصلاح، مجاناً</span></div>
+            <div class="body">التقرير الشهري لا يطبع الأسماء العربية. وصل الأحد، أُصلح الإثنين.</div>
+            <div class="ui-foot"><span>الصيانة المجانية</span><b>من 1 ديسمبر 2026 إلى 1 مارس 2027</b></div>
+          </figure>
+        </li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════ 6 · ABOUT ═════════════ -->
+<section class="sec" id="about" aria-labelledby="about-h">
+  <div class="wrap">
+    <h2 id="about-h" data-r style="margin-bottom:clamp(32px,4vw,56px)">مين أنا</h2>
+    <div class="about-row">
+      <dl class="facts" data-r>
+        <div><dt>المدينة</dt><dd>بنغازي، ليبيا</dd></div>
+        <div><dt>أشتغل مع</dt><dd>شركات في كل ليبيا</dd></div>
+        <div><dt>الرد</dt><dd>خلال 12 ساعة، العطلة الجمعة</dd></div>
+        <div><dt>اللغات</dt><dd>العربية والإنجليزية</dd></div>
+      </dl>
+      <p class="about-p" data-r style="--r:1">أنا الزبير، مطوّر من بنغازي. بدأت أبني لأن المحلات حولي كانت تدير كل شيء بالدفتر والذاكرة، وكنت أرى كم يضيع بين ورقة وأخرى. اليوم أبني منظومات ومواقع لشركات في كل ليبيا، وأبني منتجاتي الخاصة. وأؤمن بشيء واحد: أفضل منظومة هي اللي الموظف يفهمها من أول يوم بدون دورة تدريبية.</p>
+      <figure class="me" data-r style="--r:2"><p>هنا صورتي الحقيقية</p><p class="muted">إطار محجوز لصورة يضعها صاحب الموقع</p></figure>
+    </div>
+    <div class="entry">
+      <p class="small muted" data-r>معنى الاسم</p>
+      <div>
+        <p class="w" data-r>الزَّبْر</p>
+        <p class="d" data-r style="--r:1">في العربية: القوة والإحكام. يقال زَبَرَ البئرَ إذا طواها بالحجارة حتى تتماسك، ومنه جاء اسم الزبير. هذا ما أريده لكل منظومة أسلّمها: شيء تستند عليه شركتك كل يوم ولا يميل.</p>
+      </div>
+    </div>
+  </div>
+  <div class="band" data-band>
+    <figure style="--g:5"><img src="assets/03/bengasi-tribunale.jpg" width="1536" height="986" loading="lazy" decoding="async" alt="بطاقة بريدية قديمة لمبنى بأقواس ونوافذ مدببة عند ناصية شارعين في بنغازي، مع نخيل ودراجات"><figcaption class="title">من بنغازي،<br>لكل ليبيا</figcaption></figure>
+    <figure style="--g:2"><img src="assets/03/libia-bengasi-1935-via-del-littorio.jpg" width="1078" height="1657" loading="lazy" decoding="async" alt="بطاقة بريدية من 1935 لشارع في بنغازي، برج بشرفة وأقواس على الرصيف"></figure>
+    <figure style="--g:3"><img src="assets/03/benghazi-omar-mukhtar-street.jpg" width="1920" height="1437" loading="lazy" decoding="async" alt="شارع عمر المختار في بنغازي، أقواس بيضاء وأعمدة على الجانبين"></figure>
+    <figure style="--g:2"><img src="assets/03/benghazi-waterfront.jpg" width="1920" height="1440" loading="lazy" decoding="async" alt="الواجهة البحرية لبنغازي فوق ماء هادئ"></figure>
+  </div>
+  <p class="band-cap wrap small muted">بنغازي بين 1930 و2009: ناصية كورسو إيطاليا وشارع روما، شارع الليتوريو سنة 1935، شارع عمر المختار، والواجهة البحرية.</p>
+</section>
+
+<!-- ═════════════ 7 · CONTACT (the live thing) ═════════════ -->
+<section class="contact on-accent" id="contact" aria-labelledby="contact-h" style="margin-top:var(--gap-sec)">
+  <div class="wrap">
+    <div class="c-top">
+      <h2 id="contact-h" data-r>تواصل</h2>
+      <p class="lead" data-r style="--r:1">اكتب اسم شركتك واختر ما تحتاجه. أجهّز لك الرسالة، وأنت ترسلها على واتساب.</p>
+    </div>
+    <form class="c-form" data-live onsubmit="return false">
+      <div data-r>
+        <label for="co">اسم شركتك</label>
+        <input id="co" type="text" name="company" autocomplete="organization" placeholder="مثلاً: مخازن الهواري" maxlength="28">
+      </div>
+      <fieldset data-r style="--r:1">
+        <legend>نوع المشروع</legend>
+        <div class="kinds">
+          <label><input type="radio" name="kind" value="منظومة" checked><span>منظومة</span></label>
+          <label><input type="radio" name="kind" value="موقع شركة"><span>موقع شركة</span></label>
+          <label><input type="radio" name="kind" value="متجر إلكتروني"><span>متجر إلكتروني</span></label>
+          <label><input type="radio" name="kind" value="أتمتة بالذكاء الاصطناعي"><span>أتمتة</span></label>
+        </div>
+      </fieldset>
+    </form>
+    <figure class="future fut" data-ui data-r aria-live="polite">
+      <div class="fbar"><span class="logo" data-logo>ش</span><span class="menu" data-menu><span>المخزون</span><span>المبيعات</span><span>التقارير</span><span>المستخدمون</span></span><span class="login">تسجيل الدخول</span></div>
+      <div class="fname" data-fname>شركتك</div>
+      <div class="fsub"><span data-fsub>منظومة المخازن والمبيعات</span><span>من بنغازي، لكل ليبيا</span></div>
+    </figure>
+    <div class="c-act">
+      <a class="btn wa" id="wa-live" data-kind="منظومة" href="https://wa.me/218000000000?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D9%86%D8%AF%D9%8A%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9%3A%20%D9%85%D9%86%D8%B8%D9%88%D9%85%D8%A9%20%E2%80%94%20%D8%A7%D9%84%D9%85%D9%8A%D8%B2%D8%A7%D9%86%D9%8A%D8%A9%20%D8%A7%D9%84%D8%AA%D9%82%D8%B1%D9%8A%D8%A8%D9%8A%D8%A9%3A%20%E2%80%94%20%D8%A7%D9%84%D9%85%D9%88%D8%B9%D8%AF%3A">أرسل على واتساب</a>
+      <p class="msg">الرسالة اللي ستصلني: <q data-msg>السلام عليكم، عندي مشروع: منظومة — الميزانية التقريبية: — الموعد:</q></p>
+    </div>
+    <div class="c-foot">
+      <p>أو على الإيميل: <bdi dir="ltr">hello@alzubair.dev</bdi> <button class="copy" type="button" data-copy="hello@alzubair.dev"><span class="label">انسخ</span><span class="done" aria-live="polite">تم النسخ</span></button></p>
+      <p><b>أرد خلال 12 ساعة — العطلة الجمعة.</b></p>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ═════════════ 8 · FOOTER ═════════════ -->
+<footer class="foot on-field">
+  <div class="wrap">
+    <div class="foot-top">
+      <ul><li>الزبير</li><li>منظومات ومواقع للشركات</li><li>بنغازي، ليبيا</li><li><bdi dir="ltr">alzubair.dev</bdi></li></ul>
+      <ul><li>للمتابعين</li><li><a href="#">البرومبتات</a></li><li><a href="#">الأدوات</a></li><li><a href="#projects">المشاريع</a></li></ul>
+      <ul><li>حساباتي</li><li><a href="#">تيك توك <bdi dir="ltr">@alzubair</bdi></a></li><li><a href="#">فيسبوك <bdi dir="ltr">@alzubair</bdi></a></li><li><a href="#">إنستغرام <bdi dir="ltr">@alzubair</bdi></a></li></ul>
+      <ul><li>تواصل</li><li><a class="wa" data-kind="" href="https://wa.me/218000000000">واتساب</a></li><li><a href="mailto:hello@alzubair.dev"><bdi dir="ltr">hello@alzubair.dev</bdi></a></li><li>العطلة الجمعة</li></ul>
+      <figure class="map"><img src="assets/03/plan-bengasi.png" width="1920" height="1981" loading="lazy" decoding="async" alt="خريطة قديمة لميناء ومدينة بنغازي، بالأبيض والأسود، مع السبخة والبحيرة المالحة"><figcaption>ميناء ومدينة بنغازي، خريطة من 1912.</figcaption></figure>
+    </div>
+    <div class="foot-name-wrap">
+      <div class="foot-name" data-foot role="img" aria-label="الزبير">
+        <figure class="alif"><img src="assets/03/benghazi-lighthouse-sidi-khreibish.jpg" width="1920" height="1440" loading="lazy" decoding="async" alt=""></figure>
+        <span class="pc" style="--k:1">لز</span>
+        <span class="pc" style="--k:2">بير</span>
+      </div>
+    </div>
+    <div class="legal">
+      <p>© 2026 الزبير، <bdi dir="ltr">alzubair.dev</bdi></p>
+      <p class="credits">الصور: <a href="https://commons.wikimedia.org/wiki/File:%D9%85%D9%86%D8%A7%D8%B1%D8%A9_%D8%B3%D9%8A%D8%AF%D9%8A_%D8%AE%D8%B1%D9%8A%D8%A8%D9%8A%D8%B4_-_panoramio.jpg">«منارة سيدي خريبيش»</a> للمجبري، <a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a>؛ <a href="https://commons.wikimedia.org/wiki/File:Benghazi._Omar_Mukhtar_Street.jpg">«Benghazi. Omar Mukhtar Street»</a> لـ Siculo73، <a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a> (الصورتان بالأبيض والأسود هنا، بنفس الرخصة)؛ <a href="https://commons.wikimedia.org/wiki/File:Bengasi_-_tribunale.jpg">«Bengasi - tribunale»</a>، <a href="https://commons.wikimedia.org/wiki/File:Libia-Bengasi-1935-via-del-Littorio.jpg">«Bengasi, via del Littorio»</a> لـ Albertomos، <a href="https://commons.wikimedia.org/wiki/File:Benghazi_Waterfront.JPG">«Benghazi Waterfront»</a> لـ Jaw101ie، و<a href="https://commons.wikimedia.org/wiki/File:Plan_Bengasi.png">«Plan Bengasi»</a>، <a href="https://creativecommons.org/publicdomain/mark/1.0/">ملكية عامة</a>. كلها عبر ويكيميديا كومنز.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- Prototype controls -->
+<div class="ctrl" role="group" aria-label="إعدادات العرض">
+  <span class="lbl">الوضع</span>
+  <button class="mode" type="button" data-mode>داكن</button>
+  <span class="lbl lbl-c">الألوان</span>
+  <button class="sw" type="button" data-pal="1" aria-label="غرافيت وبرتقالي"><i style="background:#18191b"></i><i style="background:#ff4a1f"></i></button>
+  <button class="sw" type="button" data-pal="2" aria-label="بحر وملح"><i style="background:#0d1d22"></i><i style="background:#38c9b2"></i></button>
+  <button class="sw" type="button" data-pal="3" aria-label="حديد"><i style="background:#1c1f23"></i><i style="background:#f2c200"></i></button>
+  <button class="sw" type="button" data-pal="4" aria-label="الجبل الأخضر"><i style="background:#121912"></i><i style="background:#8fd16a"></i></button>
+  <span class="pname" data-pname>غرافيت وبرتقالي</span>
+</div>
+
+<script>
+(function () {
+  var d = document.documentElement;
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  /* ── Theme and palette controls ── */
+  var names = { 1: 'غرافيت وبرتقالي', 2: 'بحر وملح', 3: 'حديد', 4: 'الجبل الأخضر' };
+  var modeBtn = $('[data-mode]');
+  function save(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function paint() {
+    modeBtn.textContent = d.dataset.theme === 'dark' ? 'داكن' : 'فاتح';
+    modeBtn.setAttribute('aria-label', 'الوضع الحالي: ' + modeBtn.textContent + '، اضغط للتبديل');
+    $$('[data-pal]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.pal === d.dataset.palette ? 'true' : 'false'); });
+    $('[data-pname]').textContent = names[d.dataset.palette] || names[1];
+  }
+  modeBtn.addEventListener('click', function () {
+    d.dataset.theme = d.dataset.theme === 'dark' ? 'light' : 'dark'; d.dataset.auto = '0'; save('az03-theme', d.dataset.theme); paint();
+  });
+  $$('[data-pal]').forEach(function (b) { b.addEventListener('click', function () { d.dataset.palette = b.dataset.pal; save('az03-palette', b.dataset.pal); paint(); }); });
+  matchMedia('(prefers-color-scheme: light)').addEventListener('change', function (e) { if (d.dataset.auto === '1') { d.dataset.theme = e.matches ? 'light' : 'dark'; paint(); } });
+  paint();
+
+  /* ── WhatsApp messages ── */
+  var WA = 'https://wa.me/218000000000?text=';
+  function waMsg(kind, company) {
+    var k = kind || '[نوع المشروع]';
+    if (company) k += ' لشركة ' + company;
+    return 'السلام عليكم، عندي مشروع: ' + k + ' — الميزانية التقريبية: — الموعد:';
+  }
+  $$('a.wa').forEach(function (a) { a.href = WA + encodeURIComponent(waMsg(a.dataset.kind, '')); });
+
+  /* ── Entrances: each part of a section, once ── */
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { rootMargin: '0px 0px -10% 0px', threshold: 0.12 });
+  $$('[data-r], .pmono, [data-band], [data-foot]').forEach(function (el) { io.observe(el); });
+
+  /* ── Services: names are tabs, one stage ── */
+  var tabs = $$('.svc .name');
+  function select(btn, focus) {
+    tabs.forEach(function (t) {
+      var on = t === btn; t.setAttribute('aria-selected', on ? 'true' : 'false'); t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+    });
+    if (focus) btn.focus();
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { select(t); });
+    t.addEventListener('keydown', function (e) {
+      var j = null;
+      if (e.key === 'ArrowDown' || e.key === 'ArrowLeft') j = (i + 1) % tabs.length;
+      if (e.key === 'ArrowUp' || e.key === 'ArrowRight') j = (i - 1 + tabs.length) % tabs.length;
+      if (j !== null) { e.preventDefault(); select(tabs[j], true); }
+    });
+  });
+  select($('#t-sys'));
+
+  /* ── The live thing: your company name, set as a monument ── */
+  var input = $('#co'), fname = $('[data-fname]'), fsub = $('[data-fsub]'), menu = $('[data-menu]'), logo = $('[data-logo]');
+  var waLive = $('#wa-live'), msg = $('[data-msg]');
+  var kinds = {
+    'منظومة': { menu: ['المخزون', 'المبيعات', 'التقارير', 'المستخدمون'], sub: 'منظومة المخازن والمبيعات', login: 'تسجيل دخول الموظفين' },
+    'موقع شركة': { menu: ['الرئيسية', 'من نحن', 'خدماتنا', 'تواصل معنا'], sub: 'الموقع الرسمي', login: 'English' },
+    'متجر إلكتروني': { menu: ['المنتجات', 'العروض', 'السلة (2)', 'طلباتي'], sub: 'اطلب الآن، والدفع عند الاستلام', login: 'حسابي' },
+    'أتمتة بالذكاء الاصطناعي': { menu: ['الرسائل', 'الطلبات', 'التقارير اليومية'], sub: 'ردود واتساب وتقارير تُكتب وحدها', login: 'لوحة التحكم' }
+  };
+  function fitName() {
+    var box = fname.parentNode.clientWidth - 36, max = window.innerWidth < 720 ? 96 : 220;
+    fname.style.fontSize = '100px';
+    var w = fname.scrollWidth - 36;
+    fname.style.fontSize = Math.max(32, Math.min(max, Math.floor(100 * box / Math.max(w, 1)))) + 'px';
+  }
+  function live() {
+    var name = input.value.trim().replace(/\s+/g, ' ');
+    var kind = ($('input[name="kind"]:checked') || {}).value || 'منظومة';
+    var k = kinds[kind];
+    fname.textContent = name || 'شركتك';
+    logo.textContent = (name || 'شركتك').replace(/^ال/, '').charAt(0);
+    menu.innerHTML = k.menu.map(function (m) { return '<span>' + m + '</span>'; }).join('');
+    fsub.textContent = k.sub;
+    $('.fut .login').textContent = k.login;
+    var text = waMsg(kind, name);
+    msg.textContent = text;
+    waLive.href = WA + encodeURIComponent(text);
+    fitName();
+    if (!reduce) { fname.classList.remove('fname-in'); void fname.offsetWidth; fname.classList.add('fname-in'); }
+  }
+  input.addEventListener('input', live);
+  $$('input[name="kind"]').forEach(function (r) { r.addEventListener('change', live); });
+  live();
+
+  /* ── Email copy ── */
+  $$('[data-copy]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var done = function () { b.classList.add('is-done'); setTimeout(function () { b.classList.remove('is-done'); }, 2200); };
+      if (navigator.clipboard) navigator.clipboard.writeText(b.dataset.copy).then(done, done); else done();
+    });
+  });
+
+  /* ── Scroll-linked: the hero name drifts apart, titles tear and mend, the alif fills ── */
+  var heroPcs = $$('.hero .monument .pc'), heroImg = $('.hero .alif img');
+  var tears = $$('[data-tear]'), lit = $('[data-lit]'), litG = lit && lit.firstElementChild, spineSec = $('#how');
+  var ticking = false;
+  function onScroll() {
+    ticking = false;
+    var vh = window.innerHeight, y = window.scrollY;
+    if (!reduce) {
+      var p = Math.min(1, y / vh);
+      heroPcs.forEach(function (el, i) { el.style.translate = (-(i + 1) * 46 * p) + 'px 0'; });
+      if (heroImg) heroImg.style.translate = '0 ' + (p * 7) + '%';
+      tears.forEach(function (h) {
+        var r = h.getBoundingClientRect(), c = (r.top + r.height / 2 - vh * 0.42) / vh;
+        var o = Math.max(-1, Math.min(1, c)) * r.height * 0.55;
+        h.style.translate = '0 ' + (-o) + 'px';
+        h.nextElementSibling.style.translate = '0 ' + o + 'px';
+      });
+    }
+    if (lit && spineSec) {
+      var s = spineSec.getBoundingClientRect();
+      var f = Math.max(0, Math.min(1, (vh * 0.7 - s.top) / (s.height - vh * 0.3)));
+      var off = (1 - f) * 100;
+      lit.style.transform = 'translateY(' + off + '%)';
+      litG.style.transform = 'translateY(' + (-off) + '%)';
+    }
+  }
+  window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+  /* the hero name takes exactly the room the first screen leaves it */
+  var mono = $('.hero .monument'), monoWrap = mono.parentNode;
+  function fitHero() {
+    mono.style.fontSize = '100px';
+    var nat = 0; Array.prototype.forEach.call(mono.children, function (c) { nat += c.getBoundingClientRect().width; });
+    var fw = 100 * monoWrap.clientWidth / (nat * 1.06);
+    var f = fw;
+    if (window.innerWidth >= 720) {
+      mono.style.fontSize = '10px';
+      var pad = parseFloat(getComputedStyle(monoWrap).paddingBottom) || 0;
+      var room = monoWrap.clientHeight - pad;
+      f = Math.min(fw, room / 1.2);
+    }
+    mono.style.fontSize = Math.max(60, Math.floor(f)) + 'px';
+  }
+  fitHero();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitHero);
+  window.addEventListener('resize', function () { fitHero(); onScroll(); fitName(); });
+  onScroll();
+
+  /* ── Interfaces that run (only while seen, never under reduced motion) ── */
+  if (reduce) return;
+  function whileSeen(el, fn, ms) {
+    var t = null;
+    new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting && !t) t = setInterval(fn, ms); else if (!e.isIntersecting && t) { clearInterval(t); t = null; } });
+    }, { threshold: 0.3 }).observe(el);
+  }
+  function fmt(n) { return n.toLocaleString('en-US'); }
+  function flash(el) { el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); }
+
+  // حجزلي: the chosen time moves to the next free slot
+  var times = $$('[data-times] span'), go = $('[data-go]');
+  whileSeen($('.book'), function () {
+    var free = times.filter(function (s) { return !s.classList.contains('off'); });
+    var cur = free.findIndex(function (s) { return s.classList.contains('on'); });
+    free[cur].classList.remove('on'); var nx = free[(cur + 1) % free.length]; nx.classList.add('on');
+    go.textContent = 'أكّد الحجز: الأحد 22، الساعة ' + nx.textContent;
+  }, 2200);
+
+  // مخزوني: a sale lowers the stock and adds to today
+  var shopRows = $$('[data-shop] tr'), totalEl = $('[data-total]'), saleEl = $('[data-sale]');
+  var items = [{ r: 1, n: 'سكر 1 كغ', p: 3.5 }, { r: 2, n: 'زيت عباد الشمس 1.8 لتر', p: 14 }, { r: 3, n: 'تن 160 غ', p: 4.25 }];
+  var total = 412.5, si = 0;
+  whileSeen($('.shop'), function () {
+    var it = items[si++ % items.length], q = 1 + (si % 2), cell = shopRows[it.r].querySelector('[data-q]');
+    var left = parseInt(cell.textContent, 10) - q; if (left < 6) left += 30;
+    cell.textContent = left; flash(cell);
+    total += it.p * q; totalEl.textContent = total.toFixed(2); flash(totalEl.parentNode);
+    saleEl.textContent = 'آخر بيع: ' + it.n + ' × ' + q + '، بـ ' + (it.p * q).toFixed(2) + ' د.ل';
+  }, 2600);
+
+  // Warehouses: transfers move stock between the two, the total never changes
+  var stockRows = $$('[data-stock] tr'), log = $('[data-log]');
+  var moves = [[1, 1, 40, 'كيس دقيق'], [0, 2, 25, 'كيس سكر'], [2, 1, 120, 'كرتونة زيت'], [3, 1, 60, 'كيس أرز'], [4, 2, 50, 'كرتونة معجون']];
+  var mi = 0;
+  whileSeen($('[data-stock]'), function () {
+    var m = moves[mi++ % moves.length], cells = stockRows[m[0]].querySelectorAll('td');
+    var a = parseInt(cells[1].textContent.replace(/,/g, ''), 10), b = parseInt(cells[2].textContent.replace(/,/g, ''), 10);
+    var fromK = m[1] === 1, qty = m[2];
+    if (fromK && a < qty) fromK = false; if (!fromK && b < qty) fromK = true;
+    if (fromK) { a -= qty; b += qty; } else { a += qty; b -= qty; }
+    cells[1].textContent = fmt(a); cells[2].textContent = fmt(b); cells[3].textContent = fmt(a + b);
+    flash(cells[1]); flash(cells[2]);
+    log.innerHTML = 'آخر حركة: <b>تحويل ' + qty + ' ' + m[3] + (fromK ? ' من الكيش إلى بنينا' : ' من بنينا إلى الكيش') + '</b>';
+  }, 2800);
+
+  // Clinic: a booking from the website lands in the empty slot
+  var slot = $('[data-slot]'), on = false;
+  whileSeen(slot, function () {
+    on = !on;
+    slot.innerHTML = on ? '<span class="appt new"><b>منى الشريف</b>حجز جديد من الموقع</span>' : '';
+  }, 2400);
+
+  // School: the teacher types a grade once
+  var typed = $('[data-type]'), seq = ['', '9', '92'], ti = 0;
+  whileSeen(typed, function () {
+    ti = (ti + 1) % 4;
+    if (ti === 3) { typed.classList.remove('typing'); typed.textContent = '92'; flash(typed); return; }
+    typed.classList.add('typing'); typed.textContent = seq[ti] || ' ';
+  }, 900);
+})();
+</script>
+</body>
+</html>

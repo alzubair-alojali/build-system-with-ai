@@ -1,0 +1,17 @@
+{
+  "disposition": "ship",
+  "scope": "Independent reviewer scored the original three fixes and the later legibility/reflow/overlap corrections resolved. This is a scored-fix verdict.",
+  "resolved": [
+    "Direction contract persisted with corroborated seed and four proposal treatments",
+    "Generated photographic portrait labels accurately describe generated assets",
+    "Client attribution appears after case headlines",
+    "Functional text legibility corrected without text-size suppression",
+    "Process annotation overlap fixed through normal-flow positioning"
+  ],
+  "requiredDocumentation": [
+    "DESIGN.md",
+    ".impeccable/design.json"
+  ],
+  "provenance": "14 shipping rasters, zero missing",
+  "intentionalException": "Only verified child-wrap padding false positives and the literal simulated typing indicator are scoped exceptions. No small-text or undersized-text suppression."
+}

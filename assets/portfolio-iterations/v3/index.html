@@ -1,0 +1,1271 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-palette="cream" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الزبير — أبني منظومات ومواقع للشركات</title>
+<meta name="description" content="الزبير، مطوّر من بنغازي. أبني منظومات ومواقع للشركات، وأبني منتجاتي الخاصة.">
+<meta name="theme-color" content="#F4EFE6">
+<script>
+(function(){var d=document.documentElement,ids=['cream','navy','forest','wine','mono'],p,t,q=new URLSearchParams(location.search);
+try{p=localStorage.getItem('az-pal');t=localStorage.getItem('az-theme')}catch(e){}
+var qp=q.get('palette');if(qp){p=isNaN(qp)?qp:ids[(+qp)-1]}var qt=q.get('theme');if(qt)t=qt;
+if(ids.indexOf(p)<0)p='cream';if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+d.setAttribute('data-palette',p);d.setAttribute('data-theme',t);d.classList.add('js')})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Noto+Kufi+Arabic:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ---------- palettes: each is a two-colour pair + one accent ---------- */
+html[data-palette="cream"]  { --a:#F4EFE6; --b:#151412; --accent:#E0552D; }
+html[data-palette="navy"]   { --a:#FFFFFF; --b:#0E1C3A; --accent:#F0A53A; }
+html[data-palette="forest"] { --a:#EEEADF; --b:#173029; --accent:#E37B4C; }
+html[data-palette="wine"]   { --a:#F7EDEA; --b:#3B1020; --accent:#D9A441; }
+html[data-palette="mono"]   { --a:#FAFAF8; --b:#0C0C0C; --accent:#2F6BFF; }
+
+html { --ground: var(--a); --ink: var(--b); }
+html[data-theme="dark"] { --ground: var(--b); --ink: var(--a); }
+.deep { --ground: var(--b); --ink: var(--a); }
+html[data-theme="dark"] .deep { --ground: color-mix(in oklab, var(--b) 86%, var(--a)); }
+
+html, .deep {
+  --surface:   color-mix(in oklab, var(--ink) 5%,  var(--ground));
+  --surface-2: color-mix(in oklab, var(--ink) 9%,  var(--ground));
+  --line:      color-mix(in oklab, var(--ink) 15%, var(--ground));
+  --faint:     color-mix(in oklab, var(--ink) 42%, var(--ground));
+  --muted:     color-mix(in oklab, var(--ink) 70%, var(--ground));
+  --accent-soft: color-mix(in oklab, var(--accent) 20%, var(--ground));
+}
+:root {
+  --f-body: "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --f-head: "Noto Kufi Arabic", "IBM Plex Sans Arabic", sans-serif;
+  --ease: cubic-bezier(.2,.8,.2,1);
+  --wrap: 1160px;
+}
+
+/* ---------- base ---------- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  background: var(--ground); color: var(--ink);
+  font: 400 18px/1.8 var(--f-body); letter-spacing: 0;
+  text-align: center; overflow-x: hidden;
+  transition: background-color .45s var(--ease), color .45s var(--ease);
+  -webkit-font-smoothing: antialiased;
+}
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+ul, ol { list-style: none; }
+h1, h2, h3 { font-family: var(--f-head); font-weight: 700; line-height: 1.35; letter-spacing: 0; text-wrap: balance; }
+p { text-wrap: pretty; }
+::selection { background: var(--accent); color: var(--b); }
+:focus-visible { outline: 2.5px solid var(--accent); outline-offset: 3px; border-radius: 12px; }
+.wrap { width: min(var(--wrap), 100% - 40px); margin-inline: auto; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.skip { position: absolute; inset-inline-start: 16px; top: -60px; z-index: 100; background: var(--ink); color: var(--ground); padding: 10px 18px; border-radius: 999px; text-decoration: none; }
+.skip:focus { top: 16px; }
+.w { display: inline-block; }
+
+/* ---------- buttons ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  height: 58px; padding-inline: 30px; border-radius: 999px;
+  font-weight: 600; font-size: 17px; line-height: 1; text-decoration: none; white-space: nowrap;
+  transition: transform .3s var(--ease), background-color .3s, color .3s, box-shadow .3s;
+}
+.btn svg { width: 20px; height: 20px; flex: none; transition: transform .35s var(--ease); }
+.btn:hover { transform: translateY(-2px); }
+.btn:active { transform: translateY(0) scale(.97); transition-duration: .1s; }
+.btn-primary { background: var(--ink); color: var(--ground); }
+.btn-primary:hover { background: color-mix(in oklab, var(--ink) 86%, var(--accent)); box-shadow: 0 14px 30px -16px color-mix(in oklab, var(--ink) 70%, transparent); }
+.btn-ghost { color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--line); }
+.btn-ghost:hover { background: var(--surface-2); box-shadow: inset 0 0 0 1.5px transparent; }
+.btn-ghost:hover .arr, .link-pill:hover .arr { transform: translateX(-4px); }
+.btn-sm { height: 46px; padding-inline: 20px; font-size: 15px; }
+.btn-sm svg { width: 18px; height: 18px; }
+.link-pill {
+  display: inline-flex; align-items: center; gap: 8px; height: 48px; padding-inline: 22px; border-radius: 999px;
+  font-weight: 600; font-size: 16px; text-decoration: none; box-shadow: inset 0 0 0 1.5px var(--line);
+  transition: background-color .3s, box-shadow .3s, transform .3s var(--ease);
+}
+.link-pill:hover { background: var(--ground); box-shadow: inset 0 0 0 1.5px var(--ink); }
+.link-pill .arr { width: 18px; height: 18px; transition: transform .35s var(--ease); }
+
+/* ---------- nav ---------- */
+.prog { position: fixed; top: 0; inset-inline: 0; height: 3px; z-index: 90; background: var(--accent); transform: scaleX(0); transform-origin: right; }
+.nav { position: fixed; top: 0; inset-inline: 0; z-index: 60; transition: transform .5s var(--ease), background-color .4s, box-shadow .4s; }
+.nav.scrolled { background: var(--ground); box-shadow: 0 1px 0 var(--line); }
+.nav.hide { transform: translateY(-100%); }
+.nav-in { height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.brand { font-family: var(--f-head); font-weight: 800; font-size: 24px; text-decoration: none; display: inline-flex; align-items: center; gap: 7px; }
+.brand i { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); }
+.nav-links { display: flex; gap: 4px; }
+.nav-links a { display: inline-block; padding: 10px 16px; border-radius: 999px; text-decoration: none; font-size: 16px; color: var(--muted); transition: color .2s, background-color .2s; }
+.nav-links a:hover { color: var(--ink); background: var(--surface-2); }
+.nav-end { display: flex; align-items: center; gap: 8px; }
+.circle-btn { width: 46px; height: 46px; border-radius: 50%; display: inline-grid; place-items: center; box-shadow: inset 0 0 0 1.5px var(--line); font-size: 14px; font-weight: 600; text-decoration: none; transition: background-color .25s; }
+.circle-btn:hover { background: var(--surface-2); }
+.menu-btn { display: none; }
+.menu-btn span { display: block; width: 18px; height: 2px; background: currentColor; border-radius: 2px; position: relative; transition: transform .3s var(--ease); }
+.menu-btn span + span { margin-top: 5px; }
+.menu-btn[aria-expanded="true"] span:first-child { transform: translateY(3.5px) rotate(45deg); }
+.menu-btn[aria-expanded="true"] span:last-child { transform: translateY(-3.5px) rotate(-45deg); }
+.mnav { position: fixed; inset: 76px 0 auto; z-index: 55; background: var(--ground); box-shadow: 0 1px 0 var(--line); padding: 16px 20px 28px; }
+.mnav ul { display: grid; gap: 4px; }
+.mnav a { display: block; padding: 14px; border-radius: 999px; font-size: 20px; font-weight: 600; text-decoration: none; }
+.mnav a:hover { background: var(--surface-2); }
+@media (max-width: 920px) {
+  .nav-links { display: none; }
+  .menu-btn { display: inline-grid; }
+}
+@media (max-width: 600px) {
+  .tw-btn { padding-inline: 12px; width: 52px; justify-content: center; }
+  .tw-btn .tw-lbl { display: none; }
+}
+@media (max-width: 480px) {
+  .nav .wa-long, .nav .lang-btn { display: none; }
+  .nav .btn-sm { padding-inline: 16px; }
+}
+
+/* ---------- section scaffolding ---------- */
+section { padding-block: clamp(96px, 12vw, 160px); }
+.sec-head { max-width: 720px; margin: 0 auto clamp(48px, 6vw, 80px); }
+.sec-head h2 { font-size: clamp(32px, 4.6vw, 56px); }
+.sec-head p { color: var(--muted); font-size: clamp(17px, 1.5vw, 20px); max-width: 52ch; margin: 16px auto 0; }
+
+/* ---------- art (svg) ---------- */
+.art-svg { width: 100%; height: auto; overflow: visible; }
+.art-svg text { font-family: var(--f-body); fill: var(--ink); }
+.art-svg .tb { font-weight: 600; }
+.art-svg .tk { font-family: var(--f-head); font-weight: 700; }
+.art-svg .tm { fill: var(--muted); }
+.art-svg .tg { fill: var(--ground); }
+.art-svg .c-ground { fill: var(--ground); }
+.art-svg .c-surface { fill: var(--surface); }
+.art-svg .c-s2 { fill: var(--surface-2); }
+.art-svg .c-line { fill: var(--line); }
+.art-svg .c-faint { fill: var(--faint); }
+.art-svg .c-ink { fill: var(--ink); }
+.art-svg .c-accent { fill: var(--accent); }
+.art-svg .c-asoft { fill: var(--accent-soft); }
+.art-svg .k-line { stroke: var(--line); stroke-width: 1.5; }
+.art-svg .k-ink { stroke: var(--ink); }
+.art-svg .k-ground { stroke: var(--ground); }
+.art-svg .k-accent { stroke: var(--accent); }
+.art-svg .nf { fill: none; }
+.art-svg .wire { fill: none; stroke: var(--ink); stroke-opacity: .45; stroke-width: 1.6; }
+.art-svg .dash { stroke-dasharray: 3 6; }
+.art-svg .comet { fill: none; stroke: var(--accent); stroke-width: 6; stroke-linecap: round; stroke-dasharray: 4 300; stroke-dashoffset: 6; }
+.art-svg * { transition: fill .45s, stroke .45s; }
+.ring { transform-box: fill-box; transform-origin: center; animation: ring 2.4s cubic-bezier(.2,.7,.3,1) infinite; }
+@keyframes ring { from { transform: scale(1); opacity: .75; } to { transform: scale(3); opacity: 0; } }
+
+/* ---------- hero ---------- */
+.hero { padding-block: clamp(140px, 19vh, 200px) clamp(80px, 10vw, 130px); }
+.hero h1 { font-size: clamp(40px, 6.4vw, 86px); line-height: 1.28; max-width: 15ch; margin-inline: auto; }
+.hero .lead { font-size: clamp(18px, 1.7vw, 22px); color: var(--muted); max-width: 48ch; margin: 26px auto 0; }
+.hero .lead strong { color: var(--ink); font-weight: 600; }
+.cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 40px; }
+.stage { margin: clamp(56px, 7vw, 96px) auto 0; max-width: 980px; }
+.steps-mini { display: flex; justify-content: center; gap: 6px; margin-top: 22px; flex-wrap: wrap; }
+.steps-mini span { font-size: 15px; color: var(--faint); padding: 8px 18px; border-radius: 999px; transition: color .4s, background-color .4s; }
+.steps-mini span.on { color: var(--ink); background: var(--surface-2); }
+.no-motion .steps-mini { display: none; }
+
+/* ---------- products ---------- */
+.prod-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; max-width: 1080px; margin-inline: auto; }
+.prod { background: var(--surface); border-radius: 36px; padding: clamp(24px, 3.6vw, 44px) clamp(22px, 3.6vw, 44px) clamp(32px, 4vw, 48px); display: flex; flex-direction: column; align-items: center; gap: 18px; transition: transform .5s var(--ease); }
+.prod:hover { transform: translateY(-4px); }
+.prod .art-svg { max-width: 440px; margin-bottom: 10px; }
+.status { display: inline-flex; align-items: center; gap: 10px; font-size: 15px; color: var(--muted); }
+.status i { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); animation: pulse 2s infinite; }
+@keyframes pulse { 0% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--accent) 55%, transparent); } 100% { box-shadow: 0 0 0 10px transparent; } }
+.prod h3 { font-size: clamp(30px, 3.2vw, 40px); }
+.prod p { color: var(--muted); max-width: 36ch; }
+.prod .link-pill { margin-top: 8px; }
+@media (max-width: 860px) { .prod-grid { grid-template-columns: 1fr; } }
+
+/* ---------- projects ---------- */
+.proj { max-width: 1080px; margin-inline: auto; }
+.proj + .proj { margin-top: clamp(96px, 12vw, 168px); }
+.proj-media { position: relative; border-radius: 32px; overflow: hidden; background: var(--surface); padding: clamp(18px, 4.5vw, 64px) clamp(18px, 5vw, 72px) 0; }
+.shot { background: #fff; border-radius: 14px 14px 0 0; overflow: hidden; box-shadow: 0 0 0 1px var(--line), 0 40px 80px -40px rgba(0,0,0,.45); }
+.shot .bar { height: 30px; display: flex; gap: 6px; align-items: center; padding-inline: 14px; background: var(--ground); border-bottom: 1px solid var(--line); direction: ltr; }
+.shot .bar i { width: 9px; height: 9px; border-radius: 50%; background: var(--line); }
+.shot img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; display: block; }
+.shot.float { position: absolute; width: 36%; inset-inline-start: 3%; bottom: 7%; border-radius: 14px; box-shadow: 0 0 0 1px var(--line), 0 30px 60px -20px rgba(0,0,0,.5); }
+.shot.float img { aspect-ratio: 4 / 3; }
+.clients { color: var(--muted); font-size: 16px; max-width: 64ch; margin: calc(-1 * clamp(24px, 3vw, 44px)) auto clamp(56px, 7vw, 88px); line-height: 2; }
+.clients b { color: var(--ink); font-weight: 600; }
+.more { margin-top: clamp(96px, 12vw, 160px); }
+.more-title { font-size: clamp(24px, 2.6vw, 32px); margin-bottom: 32px; }
+.more-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.card { display: block; height: 100%; text-decoration: none; border-radius: 26px; background: var(--surface); padding: 12px 12px 22px; transition: transform .45s var(--ease), background-color .3s; }
+.card:hover { transform: translateY(-5px); background: var(--surface-2); }
+.thumb { display: block; border-radius: 16px; overflow: hidden; aspect-ratio: 16 / 10; background: #fff; box-shadow: 0 0 0 1px var(--line); }
+.thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform .8s var(--ease); }
+.card:hover .thumb img { transform: scale(1.05); }
+.c-t { display: block; font-family: var(--f-head); font-weight: 700; font-size: 19px; margin-top: 16px; }
+.c-d { display: block; color: var(--muted); font-size: 15px; margin-top: 2px; padding-inline: 8px; }
+@media (max-width: 900px) { .more-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .more-grid { grid-template-columns: 1fr; } .shot.float { width: 46%; bottom: 5%; } }
+.proj-text { max-width: 780px; margin: 40px auto 0; }
+.proj-client { font-size: 16px; color: var(--muted); }
+.proj h3 { font-size: clamp(28px, 3.4vw, 44px); margin-top: 6px; }
+.pr { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 28px; }
+.pr div { background: var(--surface); border-radius: 26px; padding: 22px 28px 24px; }
+.pr dt { font-size: 14px; color: var(--muted); font-weight: 600; }
+.pr dd { margin-top: 6px; font-size: 17px; line-height: 1.7; }
+.proj .link-pill { margin-top: 28px; }
+.all { display: flex; justify-content: center; margin-top: clamp(80px, 10vw, 128px); }
+@media (max-width: 700px) { .pr { grid-template-columns: 1fr; } .proj-media { border-radius: 22px; } }
+
+/* ---------- services ---------- */
+.svc-tabs { display: none; }
+.svc { display: flex; flex-direction: column; align-items: center; gap: 28px; }
+.svc + .svc { margin-top: 96px; }
+.svc-copy h3 { font-size: clamp(26px, 3vw, 38px); }
+.svc-copy p { color: var(--muted); max-width: 46ch; margin: 10px auto 0; }
+.svc-art { width: 100%; max-width: 820px; }
+.pinmode { padding-block: 0; }
+.pinmode .svc-inner { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; padding-block: 84px 24px; }
+.pinmode .sec-head { margin-bottom: 26px; }
+.pinmode .svc-tabs { display: flex; justify-content: center; gap: 6px; margin-bottom: 26px; }
+.svc-tab { display: flex; flex-direction: column; align-items: stretch; gap: 10px; padding: 8px 10px; min-width: 120px; font-size: 15px; color: var(--faint); transition: color .3s; }
+.svc-tab .bar { display: block; height: 3px; border-radius: 3px; background: var(--line); overflow: hidden; }
+.svc-tab .bar i { display: block; height: 100%; background: var(--ink); transform: scaleX(0); transform-origin: right; }
+.svc-tab.on { color: var(--ink); }
+.pinmode .svc-stage { display: grid; }
+.pinmode .svc { grid-area: 1 / 1; margin: 0; visibility: hidden; opacity: 0; gap: 22px; }
+.pinmode .svc-art .art-svg { height: max(200px, min(440px, calc(100svh - 530px))); width: auto; max-width: 100%; margin-inline: auto; }
+@media (max-width: 600px) {
+  .svc-tab { min-width: 0; flex: 1; padding-inline: 4px; font-size: 14px; }
+  .svc-tabs { width: 100%; }
+  .svc-tab .long { display: none; }
+  .pinmode .sec-head p { display: none; }
+}
+@media (min-width: 601px) { .svc-tab .short { display: none; } }
+
+/* ---------- process ---------- */
+.steps-row { position: relative; display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; max-width: 1160px; margin-inline: auto; }
+.track { position: absolute; inset-inline: 10%; top: 45px; height: 2px; background: var(--line); }
+.track i { display: block; height: 100%; background: var(--ink); transform: scaleX(0); transform-origin: right; }
+.no-motion .track i, .no-motion .conn i { transform: none; }
+.step { display: flex; flex-direction: column; align-items: center; position: relative; }
+.node { width: 90px; height: 90px; border-radius: 50%; background: var(--ground); box-shadow: inset 0 0 0 1.5px var(--line); display: grid; place-items: center; position: relative; z-index: 1; transition: box-shadow .6s var(--ease), transform .6s var(--ease); }
+.step.on .node, .no-motion .node { box-shadow: inset 0 0 0 2px var(--ink); }
+.step.on .node { transform: scale(1.04); }
+.node svg { width: 46px; height: 46px; overflow: visible; }
+.node .ic { fill: none; stroke: var(--ink); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.node .ic-fill { fill: var(--accent); stroke: none; }
+.node .ic-soft { fill: var(--surface-2); }
+.step h3 { font-size: 20px; margin-top: 22px; line-height: 1.5; }
+.step p { font-size: 16px; color: var(--muted); max-width: 22ch; margin-top: 6px; line-height: 1.7; }
+.conn { display: none; }
+@media (max-width: 920px) {
+  .steps-row { grid-template-columns: 1fr; gap: 0; max-width: 420px; }
+  .track { display: none; }
+  .conn { display: block; width: 2px; height: 56px; background: var(--line); margin: 26px auto; overflow: hidden; border-radius: 2px; }
+  .conn i { display: block; width: 100%; height: 100%; background: var(--ink); transform: scaleY(0); transform-origin: top; }
+  .step p { max-width: 30ch; }
+}
+
+/* ---------- about ---------- */
+.about-in { max-width: 880px; margin-inline: auto; display: flex; flex-direction: column; align-items: center; }
+.mono { width: 128px; height: 128px; border-radius: 50%; background: var(--ink); color: var(--ground); display: grid; place-items: center; font-family: var(--f-head); font-size: 26px; font-weight: 800; line-height: 1; margin-bottom: 36px; position: relative; }
+.mono::after { content: ""; position: absolute; inset: -10px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--line); }
+.mono span { transform: translateY(4px); }
+.bio { font-size: clamp(18px, 1.6vw, 21px); max-width: 50ch; margin-top: 22px; }
+.quote { font-family: var(--f-head); font-weight: 700; font-size: clamp(26px, 3.6vw, 44px); line-height: 1.6; max-width: 20ch; margin: clamp(64px, 8vw, 104px) auto 0; }
+.quote .w { transition: none; }
+.map { width: min(500px, 100%); margin: clamp(64px, 8vw, 104px) auto 0; }
+.map-cap { font-family: var(--f-head); font-weight: 700; font-size: clamp(22px, 2.4vw, 28px); margin-top: 18px; }
+.follow { margin-top: clamp(64px, 8vw, 96px); }
+.follow p { color: var(--muted); font-size: 17px; max-width: 44ch; margin-inline: auto; }
+.follow .row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 20px; }
+
+/* ---------- contact ---------- */
+.contact-wrap { padding-inline: 12px; }
+.contact { background: var(--ground); color: var(--ink); border-radius: 44px; padding-block: clamp(88px, 11vw, 144px); transition: background-color .45s, color .45s; }
+.contact h2 { font-size: clamp(38px, 6vw, 78px); line-height: 1.3; }
+.contact .lead { color: var(--muted); font-size: clamp(18px, 1.6vw, 21px); max-width: 44ch; margin: 20px auto 0; }
+.chat { width: min(560px, 100%); margin: clamp(44px, 5vw, 64px) auto 0; }
+.contact .cta { margin-top: clamp(40px, 5vw, 56px); }
+.mail { margin-top: 26px; font-size: 16px; color: var(--muted); display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; }
+.copy { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; color: var(--ink); padding: 8px 16px; border-radius: 999px; box-shadow: inset 0 0 0 1.5px var(--line); transition: background-color .25s; font-size: 16px; }
+.copy:hover { background: var(--surface-2); }
+.copy svg { width: 16px; height: 16px; }
+.copy .ok { display: none; }
+.copy.done .ok { display: inline; }
+.copy.done .addr { display: none; }
+.meta { display: inline-flex; align-items: center; gap: 10px; margin-top: 18px; color: var(--muted); font-size: 15px; }
+.meta svg { width: 18px; height: 18px; }
+
+/* ---------- footer ---------- */
+.foot { padding-block: 64px 44px; font-size: 15px; color: var(--muted); }
+.foot .brand { color: var(--ink); }
+.soc { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 24px; }
+.soc a { padding: 9px 18px; border-radius: 999px; text-decoration: none; box-shadow: inset 0 0 0 1.5px var(--line); color: var(--ink); transition: background-color .25s; }
+.soc a:hover { background: var(--surface-2); }
+.foot small { display: block; margin-top: 28px; font-size: 14px; }
+
+/* ---------- tweak panel ---------- */
+.tw-btn { position: fixed; inset-block-end: 20px; inset-inline-end: 20px; z-index: 70; height: 52px; padding-inline: 12px 18px; border-radius: 999px; background: var(--ground); color: var(--ink); box-shadow: 0 0 0 1.5px var(--line), 0 16px 34px -18px rgba(0,0,0,.45); display: inline-flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 600; transition: transform .3s var(--ease), background-color .45s; }
+.tw-btn:hover { transform: translateY(-2px); }
+.sw { width: 28px; height: 28px; border-radius: 50%; flex: none; position: relative; background: linear-gradient(90deg, var(--sb) 50%, var(--sa) 50%); box-shadow: 0 0 0 1.5px color-mix(in oklab, var(--sb) 25%, transparent); }
+.sw::after { content: ""; position: absolute; width: 8px; height: 8px; border-radius: 50%; background: var(--sc); inset-block-end: -1px; inset-inline-start: -1px; box-shadow: 0 0 0 2px var(--ground); }
+.tw-btn .sw { --sa: var(--a); --sb: var(--b); --sc: var(--accent); }
+.tw-panel { position: fixed; inset-block-end: 84px; inset-inline-end: 20px; z-index: 70; width: min(300px, calc(100vw - 40px)); background: var(--ground); color: var(--ink); border-radius: 28px; padding: 18px; text-align: start; box-shadow: 0 0 0 1.5px var(--line), 0 30px 60px -24px rgba(0,0,0,.45); transform-origin: bottom left; }
+.tw-panel[hidden] { display: none; }
+.tw-title { font-size: 14px; font-weight: 600; color: var(--muted); padding-inline: 8px; margin-bottom: 8px; }
+.pal { display: flex; align-items: center; gap: 12px; width: 100%; padding: 9px 10px; border-radius: 999px; font-size: 16px; text-align: start; transition: background-color .2s; }
+.pal:hover { background: var(--surface); }
+.pal[aria-checked="true"] { background: var(--surface-2); font-weight: 600; }
+.mode { display: grid; grid-template-columns: 1fr 1fr; background: var(--surface-2); border-radius: 999px; padding: 4px; margin-top: 14px; }
+.mode button { height: 40px; border-radius: 999px; font-size: 15px; color: var(--muted); transition: background-color .25s, color .25s; }
+.mode button[aria-pressed="true"] { background: var(--ground); color: var(--ink); font-weight: 600; box-shadow: 0 1px 4px rgba(0,0,0,.12); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+<div class="prog" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top" aria-label="الزبير، الصفحة الرئيسية">الزبير<i></i></a>
+    <nav aria-label="الرئيسية">
+      <ul class="nav-links">
+        <li><a href="#work">المشاريع</a></li>
+        <li><a href="#services">إيش أبني</a></li>
+        <li><a href="#prompts">البرومبتات</a></li>
+        <li><a href="#tools">الأدوات</a></li>
+      </ul>
+    </nav>
+    <div class="nav-end">
+      <a class="circle-btn lang-btn" href="#" lang="en" aria-label="English version"><bdi>EN</bdi></a>
+      <a class="btn btn-primary btn-sm wa" href="https://wa.me/218911592831?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D9%86%D8%AF%D9%8A%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9%3A%20" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M12 3.2a8.8 8.8 0 0 0-7.6 13.3L3.2 20.8l4.4-1.2A8.8 8.8 0 1 0 12 3.2z"/><path fill="currentColor" d="M9.2 7.6c.3 0 .5 0 .7.5l.8 1.9c.1.3 0 .5-.1.7l-.6.7c-.1.2-.2.3 0 .6.6 1 1.4 1.8 2.4 2.4.3.2.4.1.6 0l.7-.8c.2-.2.4-.2.6-.1l1.9.9c.3.1.4.3.4.5 0 .8-.6 1.7-1.5 1.9-.9.2-2.8-.2-4.7-1.9-1.6-1.4-2.6-3.1-2.8-4.2-.2-1 .3-2.4 1.6-3.1z"/></svg>
+        <span><span class="wa-long">كلّمني على </span>واتساب</span>
+      </a>
+      <button class="circle-btn menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mnav" aria-label="القائمة"><span aria-hidden="true"><span></span><span></span></span></button>
+    </div>
+  </div>
+</header>
+<div class="mnav" id="mnav" hidden>
+  <ul>
+    <li><a href="#work">المشاريع</a></li>
+    <li><a href="#services">إيش أبني</a></li>
+    <li><a href="#prompts">البرومبتات</a></li>
+    <li><a href="#tools">الأدوات</a></li>
+    <li><a href="#" lang="en"><bdi>English</bdi></a></li>
+  </ul>
+</div>
+
+<main id="main">
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <div class="wrap">
+    <h1 id="heroTitle">أبني منظومات ومواقع للشركات</h1>
+    <p class="lead">أنا <strong>الزبير</strong>، مطوّر من بنغازي. أبني منظومات ومواقع على مقاس شغلك، وأبني منتجاتي الخاصة بنفس الطريقة.</p>
+    <div class="cta">
+      <a class="btn btn-primary wa" href="https://wa.me/218911592831?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D9%86%D8%AF%D9%8A%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9%3A%20" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M12 3.2a8.8 8.8 0 0 0-7.6 13.3L3.2 20.8l4.4-1.2A8.8 8.8 0 1 0 12 3.2z"/><path fill="currentColor" d="M9.2 7.6c.3 0 .5 0 .7.5l.8 1.9c.1.3 0 .5-.1.7l-.6.7c-.1.2-.2.3 0 .6.6 1 1.4 1.8 2.4 2.4.3.2.4.1.6 0l.7-.8c.2-.2.4-.2.6-.1l1.9.9c.3.1.4.3.4.5 0 .8-.6 1.7-1.5 1.9-.9.2-2.8-.2-4.7-1.9-1.6-1.4-2.6-3.1-2.8-4.2-.2-1 .3-2.4 1.6-3.1z"/></svg>
+        كلّمني على واتساب
+      </a>
+      <a class="btn btn-ghost" href="#work">شوف شغلي
+        <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M19 12H5m6-6-6 6 6 6"/></svg>
+      </a>
+    </div>
+
+    <div class="stage">
+      <svg class="art-svg" id="heroArt" viewBox="0 0 720 480" role="img" aria-label="رسم متحرك: رسالة من زبون على واتساب تتحول إلى منظومة مخازن شغّالة">
+        <defs><clipPath id="hTypeClip"><rect id="hType" x="150" y="190" width="420" height="100"/></clipPath></defs>
+        <rect class="c-surface k-line" x="1" y="1" width="718" height="478" rx="26"/>
+        <line class="k-line" x1="1" y1="46" x2="719" y2="46"/>
+        <circle class="c-line" cx="30" cy="24" r="5.5"/><circle class="c-line" cx="48" cy="24" r="5.5"/><circle class="c-line" cx="66" cy="24" r="5.5"/>
+        <rect class="c-s2" x="300" y="14" width="120" height="20" rx="10"/>
+
+        <g id="hWire" class="wire" opacity="0">
+          <rect x="560" y="62" width="144" height="402" rx="16"/>
+          <rect x="376" y="112" width="168" height="84" rx="14"/>
+          <rect x="196" y="112" width="168" height="84" rx="14"/>
+          <rect x="16" y="112" width="168" height="84" rx="14"/>
+          <rect x="216" y="212" width="328" height="252" rx="14"/>
+          <rect x="16" y="212" width="184" height="252" rx="14"/>
+          <rect x="16" y="64" width="180" height="34" rx="17"/>
+          <path d="M544 81 H384"/>
+        </g>
+
+        <g id="hUI">
+          <g data-p>
+            <rect class="c-ink" x="560" y="62" width="144" height="402" rx="16"/>
+            <circle class="c-accent" cx="676" cy="92" r="10"/>
+            <rect class="c-ground" opacity=".55" x="584" y="86" width="72" height="12" rx="6"/>
+            <rect class="c-ground" opacity=".14" x="572" y="124" width="120" height="34" rx="10"/>
+            <circle class="c-ground" cx="676" cy="141" r="5"/><rect class="c-ground" x="604" y="135" width="60" height="12" rx="6"/>
+            <circle class="c-ground" opacity=".45" cx="676" cy="185" r="5"/><rect class="c-ground" opacity=".45" x="616" y="179" width="48" height="12" rx="6"/>
+            <circle class="c-ground" opacity=".45" cx="676" cy="229" r="5"/><rect class="c-ground" opacity=".45" x="608" y="223" width="56" height="12" rx="6"/>
+            <circle class="c-ground" opacity=".45" cx="676" cy="273" r="5"/><rect class="c-ground" opacity=".45" x="624" y="267" width="40" height="12" rx="6"/>
+          </g>
+          <g data-p>
+            <text class="tk" x="544" y="90" font-size="21">المخزن الرئيسي</text>
+            <rect class="c-s2" x="16" y="64" width="180" height="34" rx="17"/>
+            <circle class="k-ink nf" cx="176" cy="80" r="6" stroke-width="1.8" opacity=".55"/>
+            <path class="k-ink" d="M171 85 l-4 4" stroke-width="1.8" stroke-linecap="round" opacity=".55"/>
+          </g>
+          <g data-p>
+            <rect class="c-ground k-line" x="376" y="112" width="168" height="84" rx="14"/>
+            <text class="tm" x="526" y="142" font-size="14">الأصناف</text>
+            <text class="tb" x="526" y="180" font-size="30" data-count="248">248</text>
+          </g>
+          <g data-p>
+            <rect class="c-ground k-line" x="196" y="112" width="168" height="84" rx="14"/>
+            <text class="tm" x="346" y="142" font-size="14">طلبات اليوم</text>
+            <text class="tb" x="346" y="180" font-size="30" data-count="36">36</text>
+          </g>
+          <g data-p>
+            <rect class="c-ground k-line" x="16" y="112" width="168" height="84" rx="14"/>
+            <text class="tm" x="166" y="142" font-size="14">قرب ينتهي</text>
+            <text class="tb" x="166" y="180" font-size="30" data-count="4" style="fill:var(--accent)">4</text>
+          </g>
+          <g data-p>
+            <rect class="c-ground k-line" x="216" y="212" width="328" height="252" rx="14"/>
+            <text class="tb" x="526" y="244" font-size="15">آخر الحركات</text>
+            <line class="k-line" x1="232" y1="301" x2="528" y2="301"/><line class="k-line" x1="232" y1="339" x2="528" y2="339"/><line class="k-line" x1="232" y1="377" x2="528" y2="377"/><line class="k-line" x1="232" y1="415" x2="528" y2="415"/>
+            <text x="526" y="287" font-size="15">سكر 50 كجم</text><text class="tm" x="372" y="287" font-size="15" text-anchor="middle">320</text>
+            <rect class="c-s2" x="232" y="269" width="72" height="26" rx="13"/><text x="268" y="287" font-size="13" text-anchor="middle">متوفر</text>
+            <text x="526" y="325" font-size="15">زيت ذرة 1 لتر</text><text class="tm" x="372" y="325" font-size="15" text-anchor="middle">145</text>
+            <rect class="c-s2" x="232" y="307" width="72" height="26" rx="13"/><text x="268" y="325" font-size="13" text-anchor="middle">متوفر</text>
+            <text x="526" y="363" font-size="15">دقيق 25 كجم</text><text class="tm" x="372" y="363" font-size="15" text-anchor="middle">88</text>
+            <rect class="c-s2" x="232" y="345" width="72" height="26" rx="13"/><text x="268" y="363" font-size="13" text-anchor="middle">متوفر</text>
+            <text x="526" y="401" font-size="15">أرز 5 كجم</text><text class="tm" x="372" y="401" font-size="15" text-anchor="middle">210</text>
+            <rect class="c-s2" x="232" y="383" width="72" height="26" rx="13"/><text x="268" y="401" font-size="13" text-anchor="middle">متوفر</text>
+            <text x="526" y="439" font-size="15">طماطم معلبة</text><text class="tm" x="372" y="439" font-size="15" text-anchor="middle">12</text>
+            <g id="hLow"><rect class="c-asoft" x="232" y="421" width="72" height="26" rx="13"/><text class="tb" x="268" y="439" font-size="13" text-anchor="middle">قليل</text></g>
+          </g>
+          <g data-p>
+            <rect class="c-ground k-line" x="16" y="212" width="184" height="252" rx="14"/>
+            <text class="tb" x="182" y="244" font-size="15">المبيعات</text>
+            <text class="tm" x="182" y="266" font-size="12">هذا الأسبوع</text>
+            <line class="k-line" x1="30" y1="445" x2="186" y2="445"/>
+            <rect class="c-ink hbar" x="36" y="374" width="16" height="70" rx="5"/>
+            <rect class="c-ink hbar" x="62" y="334" width="16" height="110" rx="5"/>
+            <rect class="c-ink hbar" x="88" y="359" width="16" height="85" rx="5"/>
+            <rect class="c-ink hbar" x="114" y="304" width="16" height="140" rx="5"/>
+            <rect class="c-ink hbar" x="140" y="324" width="16" height="120" rx="5"/>
+            <rect class="c-accent hbar" x="166" y="284" width="16" height="160" rx="5"/>
+          </g>
+        </g>
+
+        <g id="hToast">
+          <rect class="c-ink" x="200" y="396" width="320" height="54" rx="27"/>
+          <circle class="c-accent" cx="490" cy="423" r="14"/>
+          <path class="k-ground nf" d="M483.5 423.5l4.5 4.5 8.5-9" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <text class="tg tb" x="466" y="429" font-size="16">المنظومة جاهزة وشغّالة</text>
+        </g>
+
+        <g id="hChat" opacity="0">
+          <text class="tm" x="360" y="174" font-size="15" text-anchor="middle">رسالة من زبون على واتساب</text>
+          <rect class="c-ground k-line" x="150" y="190" width="420" height="88" rx="30"/>
+          <g clip-path="url(#hTypeClip)"><text class="tb" x="360" y="244" font-size="23" text-anchor="middle">عندي مخزن، وأبي منظومة تنظّمه</text></g>
+        </g>
+      </svg>
+      <div class="steps-mini" aria-hidden="true"><span data-s="0">الفكرة</span><span data-s="1">التخطيط</span><span data-s="2">التسليم</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRODUCTS ============ -->
+<section id="products">
+  <div class="wrap">
+    <header class="sec-head">
+      <h2>منتجاتي</h2>
+      <p>منتجات أبنيها وأملكها بنفسي. كل واحد له صفحته الخاصة.</p>
+    </header>
+    <div class="prod-grid">
+      <article class="prod" data-reveal>
+        <svg class="art-svg" id="artBook" viewBox="0 0 400 240" role="img" aria-label="رسم متحرك: مواعيد تنحجز في جدول اليوم">
+          <rect class="c-ground k-line" x="1" y="1" width="398" height="238" rx="22"/>
+          <text class="tb" x="372" y="46" font-size="16">الأحد</text>
+          <text class="tm" x="372" y="68" font-size="13">مواعيد اليوم</text>
+          <circle class="c-s2" cx="44" cy="50" r="15"/><circle class="c-s2" cx="80" cy="50" r="15"/>
+          <path class="k-ink nf" d="M41 44l6 6-6 6M83 44l-6 6 6 6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity=".6"/>
+          <g font-size="14">
+            <rect class="c-s2" x="268" y="88" width="104" height="38" rx="19"/><text class="tm" x="320" y="112" text-anchor="middle">9:00</text>
+            <rect class="c-s2" x="152" y="88" width="104" height="38" rx="19"/><text class="tm" x="204" y="112" text-anchor="middle">9:30</text>
+            <rect class="c-s2" x="36" y="88" width="104" height="38" rx="19"/><text class="tm" x="88" y="112" text-anchor="middle">10:00</text>
+            <rect class="c-s2" x="268" y="136" width="104" height="38" rx="19"/><text class="tm" x="320" y="160" text-anchor="middle">10:30</text>
+            <rect class="c-s2" x="152" y="136" width="104" height="38" rx="19"/><text class="tm" x="204" y="160" text-anchor="middle">11:00</text>
+            <rect class="c-s2" x="36" y="136" width="104" height="38" rx="19"/><text class="tm" x="88" y="160" text-anchor="middle">11:30</text>
+            <rect class="c-s2" x="268" y="184" width="104" height="38" rx="19"/><text class="tm" x="320" y="208" text-anchor="middle">12:00</text>
+            <rect class="c-s2" x="152" y="184" width="104" height="38" rx="19"/><text class="tm" x="204" y="208" text-anchor="middle">12:30</text>
+            <rect class="c-s2" x="36" y="184" width="104" height="38" rx="19"/><text class="tm" x="88" y="208" text-anchor="middle">1:00</text>
+          </g>
+          <g class="bk"><rect class="c-ink" x="152" y="88" width="104" height="38" rx="19"/><text class="tg tb" x="204" y="112" font-size="13" text-anchor="middle">محجوز</text></g>
+          <g class="bk"><rect class="c-ink" x="268" y="136" width="104" height="38" rx="19"/><text class="tg tb" x="320" y="160" font-size="13" text-anchor="middle">محجوز</text></g>
+          <g class="bk"><rect class="c-ink" x="36" y="136" width="104" height="38" rx="19"/><text class="tg tb" x="88" y="160" font-size="13" text-anchor="middle">محجوز</text></g>
+          <g class="bk"><rect class="c-accent" x="152" y="184" width="104" height="38" rx="19"/><text class="tb" x="204" y="208" font-size="13" text-anchor="middle">حجز جديد</text></g>
+        </svg>
+        <p class="status"><i></i>قيد الإطلاق — نوفمبر 2026</p>
+        <h3>حجزلي</h3>
+        <p>حجز مواعيد أونلاين للعيادات والصالونات. الزبون يحجز بنفسه، وأنت تشوف يومك مرتّب.</p>
+        <a class="link-pill" href="#">شوف صفحة المنتج <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M19 12H5m6-6-6 6 6 6"/></svg></a>
+      </article>
+
+      <article class="prod" data-reveal>
+        <svg class="art-svg" id="artStock" viewBox="0 0 400 240" role="img" aria-label="رسم متحرك: كمية صنف تنقص مع البيع حتى يظهر تنبيه">
+          <rect class="c-ground k-line" x="1" y="1" width="398" height="238" rx="22"/>
+          <text class="tb" x="372" y="46" font-size="16">سكر 50 كجم</text>
+          <text class="tm" x="372" y="68" font-size="13">المتبقي في المخزن</text>
+          <text class="tk mnum" x="372" y="128" font-size="46">18</text>
+          <g class="mwarn"><rect class="c-asoft" x="28" y="28" width="128" height="34" rx="17"/><circle class="c-accent" cx="138" cy="45" r="5"/><text class="tb" x="126" y="50" font-size="13">قرب ينتهي</text></g>
+          <line class="k-line dash" x1="28" y1="196" x2="372" y2="196"/>
+          <text class="tm" x="372" y="188" font-size="11">حد الطلب</text>
+          <path class="mline k-ink nf" d="M372 150 C 330 152, 300 158, 262 166 S 182 182, 140 192 S 62 206, 30 212" stroke-width="2.6" stroke-linecap="round"/>
+          <circle class="c-accent mdot" cx="30" cy="212" r="6"/>
+        </svg>
+        <p class="status"><i></i>قيد الإطلاق — نوفمبر 2026</p>
+        <h3>مخزوني</h3>
+        <p>المخزون والمبيعات للمحلات الصغيرة، من الجوال وبدون تعقيد. ينبّهك قبل ما يخلص الصنف.</p>
+        <a class="link-pill" href="#">شوف صفحة المنتج <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M19 12H5m6-6-6 6 6 6"/></svg></a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WORK ============ -->
+<section id="work">
+  <div class="wrap">
+    <header class="sec-head">
+      <h2>مشاريع مختارة</h2>
+      <p>أنظمة شغّالة اليوم عند شركات حقيقية. كل مشروع له صفحة فيها القصة كاملة.</p>
+    </header>
+    <p class="clients" data-reveal>اشتغلت مع <b>زين ليبيا</b> · <b>الشرشارة لزيت الزيتون</b> · <b>التضامن الأفريقي</b> · <b>الجامعة الليبية الدولية</b></p>
+
+    <article class="proj">
+      <div class="proj-media">
+        <div class="shot main"><div class="bar" aria-hidden="true"><i></i><i></i><i></i></div><img src="https://www.alzubair.dev/images/work/al-shirshara/01-hero-ai-conversation.webp" alt="منصّة الشرشارة: مساعد يرد على زبون بالعربي في صندوق الرسائل" loading="lazy"></div>
+        <div class="shot float"><img src="https://www.alzubair.dev/images/work/al-shirshara/03-extracted-order.webp" alt="طلب استخرجه النظام من محادثة، مع زر اعتماد أو رفض" loading="lazy"></div>
+      </div>
+      <div class="proj-text">
+        <p class="proj-client">الشرشارة لزيت الزيتون · منصّة أتمتة</p>
+        <h3>منصّة الشرشارة</h3>
+        <dl class="pr">
+          <div><dt>المشكلة</dt><dd>تعليقات ورسائل فيسبوك وإنستغرام أكثر من اللي يقدر الموظفين يردّوا عليه، والطلبات تضيع.</dd></div>
+          <div><dt>اللي تغيّر</dt><dd>خمس مساعدين بالذكاء الاصطناعي يردّوا في أي وقت، ويحوّلوا الرسالة لطلب جاهز، والموظف يتدخل بس لما يلزم.</dd></div>
+        </dl>
+        <a class="link-pill" href="https://www.alzubair.dev/ar/work/al-shirshara">القصة كاملة <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M19 12H5m6-6-6 6 6 6"/></svg></a>
+      </div>
+    </article>
+
+    <article class="proj">
+      <div class="proj-media">
+        <div class="shot main"><div class="bar" aria-hidden="true"><i></i><i></i><i></i></div><img src="https://www.alzubair.dev/images/work/nexus/01-hero-admin-dashboard.webp" alt="Nexus: لوحة الإدارة فيها الطلاب النشطين والشعب المفتوحة وتنبيهات السعة" loading="lazy"></div>
+        <div class="shot float"><img src="https://www.alzubair.dev/images/work/nexus/03-registration-worksheet.webp" alt="طالب يبني ورقة تسجيله مع ملخص الوحدات" loading="lazy"></div>
+      </div>
+      <div class="proj-text">
+        <p class="proj-client">الجامعة الليبية الدولية · نظام جامعي</p>
+        <h3><bdi>Nexus</bdi> — تسجيل المقررات</h3>
+        <dl class="pr">
+          <div><dt>المشكلة</dt><dd>المرشدين يشتغلوا على جداول <bdi>Excel</bdi>، والمتطلبات تتراجع باليد، وتعارض الجداول يتكشف متأخر.</dd></div>
+          <div><dt>اللي تغيّر</dt><dd>النظام يطبّق المتطلبات والتعارضات وحد الوحدات وسعة الشعب بنفسه، وكل قرار متسجّل باسم صاحبه.</dd></div>
+        </dl>
+        <a class="link-pill" href="https://www.alzubair.dev/ar/work/nexus">القصة كاملة <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M19 12H5m6-6-6 6 6 6"/></svg></a>
+      </div>
+    </article>
+
+    <article class="proj">
+      <div class="proj-media">
+        <div class="shot main"><div class="bar" aria-hidden="true"><i></i><i></i><i></i></div><img src="https://www.alzubair.dev/images/work/eltadamun-fleet/01-hero-conflict-prevention.webp" alt="نظام أسطول التضامن يرفض حجز سيارة متداخل" loading="lazy"></div>
+        <div class="shot float"><img src="https://www.alzubair.dev/images/work/eltadamun-fleet/03-prorated-expenses.webp" alt="تقسيم مصروف واحد على الإدارات حسب مدة استخدام السيارة" loading="lazy"></div>
+      </div>
+      <div class="proj-text">
+        <p class="proj-client">التضامن الأفريقي · نظام أسطول</p>
+        <h3>نظام أسطول التضامن</h3>
+        <dl class="pr">
+          <div><dt>المشكلة</dt><dd>جدولة السيارات على <bdi>Excel</bdi>، والحجز المتداخل يعدّي بدون ما ينتبه له حد، والمصاريف تتقسم بالحساب اليدوي.</dd></div>
+          <div><dt>اللي تغيّر</dt><dd>أي حجز متعارض يترفض قبل ما يتحفظ، والمصاريف تتقسم على الإدارات لحالها، وتصاريح الزيت تنبّه قبل ما تنتهي.</dd></div>
+        </dl>
+        <a class="link-pill" href="https://www.alzubair.dev/ar/work/eltadamun-fleet">القصة كاملة <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M19 12H5m6-6-6 6 6 6"/></svg></a>
+      </div>
+    </article>
+
+    <div class="more">
+      <h3 class="more-title">مشاريع أخرى</h3>
+      <ul class="more-grid">
+        <li><a class="card" href="https://www.alzubair.dev/ar/work/al-maaden"><span class="thumb"><img src="https://www.alzubair.dev/images/work/al-maaden/01-hero-storefront.webp" alt="" loading="lazy"></span><span class="c-t">المعادن</span><span class="c-d">سوق إلكتروني للمعدات الصناعية بلغتين</span></a></li>
+        <li><a class="card" href="https://www.alzubair.dev/ar/work/coretronic"><span class="thumb"><img src="https://www.alzubair.dev/images/work/coretronic/01-hero-admin-dashboard.webp" alt="" loading="lazy"></span><span class="c-t"><bdi>Coretronic</bdi></span><span class="c-d">متجر إلكترونيات فيه مساعدين أذكياء وواتساب</span></a></li>
+        <li><a class="card" href="https://www.alzubair.dev/ar/work/ocean-line"><span class="thumb"><img src="https://www.alzubair.dev/images/work/ocean-line/01-hero-dashboard.webp" alt="" loading="lazy"></span><span class="c-t"><bdi>The Ocean Line</bdi></span><span class="c-d">تتبّع شحنات بحرية وجوية، وفواتير بعملات مختلفة</span></a></li>
+        <li><a class="card" href="https://www.alzubair.dev/ar/work/archive-os"><span class="thumb"><img src="https://www.alzubair.dev/images/work/archive-os/01-hero-dashboard.webp" alt="" loading="lazy"></span><span class="c-t"><bdi>ARChive</bdi></span><span class="c-d">أرشيف ملفات الطلاب لحد الدرج، مع مسح ضوئي و <bdi>QR</bdi></span></a></li>
+        <li><a class="card" href="https://www.alzubair.dev/ar/work/decakila-coupons"><span class="thumb"><img src="https://www.alzubair.dev/images/work/decakila-coupons/01-hero-dashboard.webp" alt="" loading="lazy"></span><span class="c-t">كوبونات <bdi>Decakila</bdi></span><span class="c-d">مكافآت للفنيين في كل الفروع، مع سجل مراجعة</span></a></li>
+        <li><a class="card" href="https://www.alzubair.dev/ar/work/slinger-swap"><span class="thumb"><img src="https://www.alzubair.dev/images/work/slinger-swap/01-hero-game-detail.webp" alt="" loading="lazy"></span><span class="c-t"><bdi>Slinger Swap</bdi></span><span class="c-d">سوق لتبادل وبيع الألعاب</span></a></li>
+      </ul>
+    </div>
+
+    <div class="all"><a class="btn btn-ghost" href="https://www.alzubair.dev/ar">كل المشاريع (15) <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M19 12H5m6-6-6 6 6 6"/></svg></a></div>
+  </div>
+</section>
+
+<!-- ============ SERVICES ============ -->
+<section id="services" class="svc-sec">
+  <div class="wrap svc-inner">
+    <header class="sec-head">
+      <h2>إيش أبني لك</h2>
+      <p>أربع أنواع من الشغل، وكل واحد يُبنى على طريقة شغلك أنت.</p>
+    </header>
+    <div class="svc-tabs" aria-hidden="true">
+      <button class="svc-tab" tabindex="-1"><span class="bar"><i></i></span><span class="long">موقع شركة</span><span class="short">موقع</span></button>
+      <button class="svc-tab" tabindex="-1"><span class="bar"><i></i></span><span class="long">متجر إلكتروني</span><span class="short">متجر</span></button>
+      <button class="svc-tab" tabindex="-1"><span class="bar"><i></i></span><span class="long">منظومة</span><span class="short">منظومة</span></button>
+      <button class="svc-tab" tabindex="-1"><span class="bar"><i></i></span><span class="long">أتمتة بالذكاء الاصطناعي</span><span class="short">أتمتة</span></button>
+    </div>
+    <div class="svc-stage">
+      <!-- 1 website -->
+      <article class="svc">
+        <div class="svc-copy"><h3>موقع شركة</h3><p>موقع يعرّف بشركتك، والزبون يلقى اللي يبيه ويتواصل معاك بضغطة.</p></div>
+        <div class="svc-art">
+          <svg class="art-svg" id="artS1" viewBox="0 0 720 440" role="img" aria-label="رسم متحرك: موقع شركة يتبني، وزبون يضغط على زر التواصل فتوصل رسالة">
+            <rect class="c-surface k-line" x="1" y="1" width="718" height="438" rx="24"/>
+            <line class="k-line" x1="1" y1="40" x2="719" y2="40"/>
+            <circle class="c-line" cx="26" cy="21" r="4.5"/><circle class="c-line" cx="42" cy="21" r="4.5"/><circle class="c-line" cx="58" cy="21" r="4.5"/>
+            <rect class="c-s2" x="300" y="11" width="120" height="20" rx="10"/>
+            <g data-p><circle class="c-accent" cx="672" cy="76" r="11"/><text class="tk" x="652" y="83" font-size="18">النخيل</text>
+              <text class="tm" x="560" y="81" font-size="13">خدماتنا</text><text class="tm" x="494" y="81" font-size="13">من نحن</text><text class="tm" x="428" y="81" font-size="13">مشاريعنا</text>
+              <rect class="c-ink" x="40" y="60" width="104" height="34" rx="17"/><text class="tg tb" x="92" y="82" font-size="13" text-anchor="middle">تواصل معنا</text></g>
+            <g data-p><text class="tk" x="360" y="166" font-size="32" text-anchor="middle">توريد مواد البناء في بنغازي</text></g>
+            <g data-p><text class="tm" x="360" y="202" font-size="16" text-anchor="middle">نوصّل لموقعك، وفي الوقت اللي يناسبك</text></g>
+            <g data-p id="s1Btn"><rect class="c-accent" x="285" y="224" width="150" height="44" rx="22"/><text class="tb" x="360" y="252" font-size="15" text-anchor="middle">اطلب عرض سعر</text></g>
+            <g data-p>
+              <rect class="c-s2" x="40" y="298" width="196" height="116" rx="16"/><rect class="c-s2" x="262" y="298" width="196" height="116" rx="16"/><rect class="c-s2" x="484" y="298" width="196" height="116" rx="16"/>
+              <g class="c-faint" opacity=".55">
+                <path d="M74 396l44-46 30 30 20-18 42 34z"/><circle cx="194" cy="330" r="11"/>
+                <path d="M296 396l44-46 30 30 20-18 42 34z"/><circle cx="416" cy="330" r="11"/>
+                <path d="M518 396l44-46 30 30 20-18 42 34z"/><circle cx="638" cy="330" r="11"/>
+              </g>
+            </g>
+            <circle class="k-accent nf s1rip" cx="360" cy="246" r="24" stroke-width="2.5" opacity="0"/>
+            <g transform="translate(372 254)"><g class="s1cur" opacity="0"><path class="c-ink k-ground" d="M0 0v24l6.5-6.2 4.6 10.4 4.4-2-4.6-10.2H20z" stroke-width="1.6" stroke-linejoin="round"/></g></g>
+            <g class="s1note"><rect class="c-ink" x="210" y="366" width="300" height="50" rx="25"/><circle class="c-accent" cx="482" cy="391" r="13"/>
+              <path class="k-ink nf" d="M475 386h14v10h-14zM475 386l7 5.5 7-5.5" stroke-width="1.6" stroke-linejoin="round"/>
+              <text class="tg tb" x="460" y="397" font-size="15">رسالة جديدة من زبون</text></g>
+          </svg>
+        </div>
+      </article>
+      <!-- 2 store -->
+      <article class="svc">
+        <div class="svc-copy"><h3>متجر إلكتروني</h3><p>تعرض منتجاتك، والزبون يطلب من جواله، والطلب يوصلك مرتّب.</p></div>
+        <div class="svc-art">
+          <svg class="art-svg" id="artS2" viewBox="0 0 720 440" role="img" aria-label="رسم متحرك: زبون يضيف منتجات للسلة من الجوال، ويوصل طلب جديد لصاحب المتجر">
+            <rect class="c-surface k-line" x="1" y="1" width="718" height="438" rx="24"/>
+            <g class="s2phone">
+              <rect class="c-ground k-line" x="420" y="22" width="240" height="396" rx="36"/>
+              <rect class="c-s2" x="510" y="36" width="60" height="8" rx="4"/>
+              <text class="tk" x="636" y="80" font-size="16">متجر الوردة</text>
+              <path class="k-ink nf" d="M444 64h6l5 17h17l4-12h-23" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle class="c-ink" cx="458" cy="87" r="2.5"/><circle class="c-ink" cx="469" cy="87" r="2.5"/>
+              <g class="s2badge"><circle class="c-accent" cx="478" cy="58" r="10"/><text class="tb s2cnt" x="478" y="62.5" font-size="12" text-anchor="middle">2</text></g>
+              <g>
+                <rect class="c-surface" x="548" y="104" width="100" height="146" rx="16"/><rect class="c-s2" x="556" y="112" width="84" height="76" rx="10"/><circle class="c-faint" opacity=".5" cx="598" cy="150" r="18"/>
+                <rect class="c-faint" x="580" y="200" width="60" height="8" rx="4"/><rect class="c-line" x="600" y="216" width="40" height="8" rx="4"/>
+                <g class="s2p1"><circle class="c-ink" cx="572" cy="226" r="12"/><path class="k-ground" d="M567 226h10M572 221v10" stroke-width="2" stroke-linecap="round"/></g>
+              </g>
+              <g>
+                <rect class="c-surface" x="436" y="104" width="100" height="146" rx="16"/><rect class="c-s2" x="444" y="112" width="84" height="76" rx="10"/><rect class="c-faint" opacity=".5" x="470" y="134" width="32" height="34" rx="6"/>
+                <rect class="c-faint" x="468" y="200" width="60" height="8" rx="4"/><rect class="c-line" x="488" y="216" width="40" height="8" rx="4"/>
+                <circle class="c-ink" cx="460" cy="226" r="12"/><path class="k-ground" d="M455 226h10M460 221v10" stroke-width="2" stroke-linecap="round"/>
+              </g>
+              <g>
+                <rect class="c-surface" x="548" y="260" width="100" height="146" rx="16"/><rect class="c-s2" x="556" y="268" width="84" height="76" rx="10"/><path class="c-faint" opacity=".5" d="M580 330l18-34 18 34z"/>
+                <rect class="c-faint" x="580" y="356" width="60" height="8" rx="4"/><rect class="c-line" x="600" y="372" width="40" height="8" rx="4"/>
+                <circle class="c-ink" cx="572" cy="382" r="12"/><path class="k-ground" d="M567 382h10M572 377v10" stroke-width="2" stroke-linecap="round"/>
+              </g>
+              <g>
+                <rect class="c-surface" x="436" y="260" width="100" height="146" rx="16"/><rect class="c-s2" x="444" y="268" width="84" height="76" rx="10"/><circle class="c-faint" opacity=".5" cx="486" cy="306" r="14"/>
+                <rect class="c-faint" x="468" y="356" width="60" height="8" rx="4"/><rect class="c-line" x="488" y="372" width="40" height="8" rx="4"/>
+                <g class="s2p2"><circle class="c-ink" cx="460" cy="382" r="12"/><path class="k-ground" d="M455 382h10M460 377v10" stroke-width="2" stroke-linecap="round"/></g>
+              </g>
+            </g>
+            <circle class="k-accent nf s2r1" cx="572" cy="226" r="12" stroke-width="2.5" opacity="0"/>
+            <circle class="k-accent nf s2r2" cx="460" cy="382" r="12" stroke-width="2.5" opacity="0"/>
+            <path class="k-ink nf dash s2link" d="M416 220H350" stroke-width="2" opacity=".5"/>
+            <g class="s2order">
+              <rect class="c-ground k-line" x="60" y="110" width="286" height="220" rx="24"/>
+              <text class="tk" x="320" y="156" font-size="20">طلب جديد</text>
+              <rect class="c-asoft" x="80" y="134" width="66" height="30" rx="15"/><text class="tb" x="113" y="154" font-size="13" text-anchor="middle">جديد</text>
+              <text class="tm" x="320" y="200" font-size="15">منتجين من متجرك</text>
+              <text class="tm" x="320" y="230" font-size="15">الدفع عند الاستلام</text>
+              <text class="tm" x="320" y="260" font-size="15">التوصيل: بنغازي</text>
+              <rect class="c-ink" x="80" y="282" width="246" height="34" rx="17"/><text class="tg tb" x="203" y="304" font-size="14" text-anchor="middle">تأكيد الطلب</text>
+            </g>
+          </svg>
+        </div>
+      </article>
+      <!-- 3 systems -->
+      <article class="svc">
+        <div class="svc-copy"><h3>منظومة</h3><p>مخازن، حجوزات، نقاط بيع، مدارس وجامعات. مبنية على نفس الخطوات اللي يمشي عليها شغلك.</p></div>
+        <div class="svc-art">
+          <svg class="art-svg" id="artS3" viewBox="0 0 720 440" role="img" aria-label="رسم متحرك: أربع منظومات: مخازن وحجوزات ونقاط بيع ومدارس">
+            <rect class="c-surface k-line" x="1" y="1" width="718" height="438" rx="24"/>
+            <g class="s3t"><rect class="c-ground k-line" x="372" y="20" width="328" height="192" rx="22"/>
+              <text class="tk" x="676" y="62" font-size="19">مخازن</text><text class="tm" x="676" y="88" font-size="13">كل صنف وكميته</text>
+              <line class="k-ink" x1="396" y1="182" x2="676" y2="182" stroke-width="2.5" stroke-linecap="round"/>
+              <rect class="c-ink s3box" x="410" y="138" width="44" height="44" rx="7"/><rect class="c-accent s3box" x="460" y="138" width="44" height="44" rx="7"/><rect class="c-faint s3box" x="435" y="92" width="44" height="44" rx="7"/>
+            </g>
+            <g class="s3t"><rect class="c-ground k-line" x="20" y="20" width="328" height="192" rx="22"/>
+              <text class="tk" x="324" y="62" font-size="19">حجوزات</text><text class="tm" x="324" y="88" font-size="13">مواعيد بدون تداخل</text>
+              <g class="c-s2"><rect x="44" y="114" width="46" height="32" rx="9"/><rect x="100" y="114" width="46" height="32" rx="9"/><rect x="156" y="114" width="46" height="32" rx="9"/><rect x="212" y="114" width="46" height="32" rx="9"/><rect x="268" y="114" width="46" height="32" rx="9"/>
+                <rect x="44" y="156" width="46" height="32" rx="9"/><rect x="100" y="156" width="46" height="32" rx="9"/><rect x="156" y="156" width="46" height="32" rx="9"/><rect x="212" y="156" width="46" height="32" rx="9"/><rect x="268" y="156" width="46" height="32" rx="9"/></g>
+              <rect class="c-ink s3cal" x="268" y="114" width="46" height="32" rx="9"/><rect class="c-ink s3cal" x="156" y="114" width="46" height="32" rx="9"/><rect class="c-ink s3cal" x="212" y="156" width="46" height="32" rx="9"/><rect class="c-accent s3cal" x="44" y="156" width="46" height="32" rx="9"/>
+            </g>
+            <g class="s3t"><rect class="c-ground k-line" x="372" y="228" width="328" height="192" rx="22"/>
+              <text class="tk" x="676" y="270" font-size="19">نقاط بيع</text><text class="tm" x="676" y="296" font-size="13">بيع سريع وحساب واضح</text>
+              <g class="s3row"><rect class="c-faint" x="556" y="318" width="120" height="9" rx="4.5"/><rect class="c-line" x="396" y="318" width="40" height="9" rx="4.5"/></g>
+              <g class="s3row"><rect class="c-faint" x="586" y="340" width="90" height="9" rx="4.5"/><rect class="c-line" x="396" y="340" width="40" height="9" rx="4.5"/></g>
+              <g class="s3row"><rect class="c-faint" x="566" y="362" width="110" height="9" rx="4.5"/><rect class="c-line" x="396" y="362" width="40" height="9" rx="4.5"/></g>
+              <line class="k-line" x1="396" y1="380" x2="676" y2="380"/>
+              <text class="tb" x="676" y="404" font-size="15">الإجمالي</text><text class="tk s3tot" x="416" y="405" font-size="18" text-anchor="middle">45</text>
+            </g>
+            <g class="s3t"><rect class="c-ground k-line" x="20" y="228" width="328" height="192" rx="22"/>
+              <text class="tk" x="324" y="270" font-size="19">مدارس وجامعات</text><text class="tm" x="324" y="296" font-size="13">حضور ودرجات</text>
+              <g class="s3dots"></g>
+            </g>
+          </svg>
+        </div>
+      </article>
+      <!-- 4 automation -->
+      <article class="svc">
+        <div class="svc-copy"><h3>أتمتة بالذكاء الاصطناعي</h3><p>الرسائل والمهام اللي تتكرر كل يوم تخلص لحالها: ترد على الزبون وتسجّل الطلب بدالك.</p></div>
+        <div class="svc-art">
+          <svg class="art-svg" id="artS4" viewBox="0 0 720 440" role="img" aria-label="رسم متحرك: رسائل زبائن تدخل للأتمتة وتطلع ردود جاهزة">
+            <rect class="c-surface k-line" x="1" y="1" width="718" height="438" rx="24"/>
+            <text class="tm" x="586" y="48" font-size="13" text-anchor="middle">رسائل الزبائن</text>
+            <text class="tm" x="134" y="48" font-size="13" text-anchor="middle">ردود تلقائية</text>
+            <g class="k-line nf dash" stroke-width="1.6">
+              <path d="M474 96C440 96 446 220 420 220"/><path d="M474 220H420"/><path d="M474 344C440 344 446 220 420 220"/>
+              <path d="M300 220C274 220 280 96 246 96"/><path d="M300 220H246"/><path d="M300 220C274 220 280 344 246 344"/>
+            </g>
+            <path class="comet cin" pathLength="100" d="M474 96C440 96 446 220 420 220"/><path class="comet cin" pathLength="100" d="M474 220H420"/><path class="comet cin" pathLength="100" d="M474 344C440 344 446 220 420 220"/>
+            <path class="comet cout" pathLength="100" d="M300 220C274 220 280 96 246 96"/><path class="comet cout" pathLength="100" d="M300 220H246"/><path class="comet cout" pathLength="100" d="M300 220C274 220 280 344 246 344"/>
+            <g class="s4in"><rect class="c-ground k-line" x="478" y="70" width="220" height="52" rx="26"/><text x="674" y="102" font-size="15">متى تفتحوا؟</text></g>
+            <g class="s4in"><rect class="c-ground k-line" x="478" y="194" width="220" height="52" rx="26"/><text x="674" y="226" font-size="15">أبي أحجز موعد بكرة</text></g>
+            <g class="s4in"><rect class="c-ground k-line" x="478" y="318" width="220" height="52" rx="26"/><text x="674" y="350" font-size="15">التوصيل لبنغازي؟</text></g>
+            <circle class="k-accent nf ring" cx="360" cy="220" r="58" stroke-width="2" style="animation-duration:3s"/>
+            <g class="s4node"><circle class="c-ink" cx="360" cy="220" r="58"/><text class="tg tk" x="360" y="218" font-size="17" text-anchor="middle">أتمتة</text><text class="tg" opacity=".7" x="360" y="242" font-size="12" text-anchor="middle">ترد وتسجّل</text></g>
+            <g class="s4out"><rect class="c-s2" x="22" y="70" width="224" height="52" rx="26"/><text x="222" y="102" font-size="15">نفتح من 9 الصبح</text></g>
+            <g class="s4out"><rect class="c-s2" x="22" y="194" width="224" height="52" rx="26"/><text x="222" y="226" font-size="15">تم الحجز: الأحد 10:00</text></g>
+            <g class="s4out"><rect class="c-s2" x="22" y="318" width="224" height="52" rx="26"/><text x="222" y="350" font-size="15">إيه، نوصّل لبنغازي</text></g>
+          </svg>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROCESS ============ -->
+<section id="process">
+  <div class="wrap">
+    <header class="sec-head">
+      <h2>كيف نشتغل مع بعض</h2>
+      <p>خمس خطوات واضحة، من أول مكالمة لبعد الإطلاق.</p>
+    </header>
+    <ol class="steps-row">
+      <li class="track" aria-hidden="true"><i></i></li>
+      <li class="step">
+        <div class="node"><svg viewBox="0 0 48 48" aria-hidden="true">
+          <path class="ic st1h" d="M15 9c-2.6 0-5 2.2-5 5 0 13.8 11.2 25 25 25 2.8 0 5-2.4 5-5v-3.6l-7.4-3.2-3.3 3.1c-4.4-2.1-8.4-6.1-10.5-10.5l3.1-3.3L18.6 9z"/>
+          <path class="ic st1w" d="M29 8.5a11 11 0 0 1 10.5 10.5"/><path class="ic st1w" d="M28.5 14.5a5 5 0 0 1 5 5"/></svg></div>
+        <h3>مكالمة</h3><p>نتكلم، وأفهم فكرتك وطريقة شغلك.</p>
+        <span class="conn" aria-hidden="true"><i></i></span>
+      </li>
+      <li class="step">
+        <div class="node"><svg viewBox="0 0 48 48" aria-hidden="true">
+          <path class="ic" d="M12 6h17l8 8v28H12z"/><path class="ic st2l" d="M18 20h13M18 26h13M18 32h7"/>
+          <g class="st2c"><circle class="ic-fill" cx="35" cy="36" r="8.5"/><path class="ic" d="M31.2 36.2l2.6 2.6 5-5" stroke-width="2"/></g></svg></div>
+        <h3>عرض واتفاق</h3><p>أرسلك عرض واضح، ونتفق على كل شي قبل ما نبدأ.</p>
+        <span class="conn" aria-hidden="true"><i></i></span>
+      </li>
+      <li class="step">
+        <div class="node"><svg viewBox="0 0 48 48" aria-hidden="true">
+          <rect class="ic ic-soft st3b" x="10" y="31" width="28" height="10" rx="3"/><rect class="ic ic-soft st3b" x="10" y="19" width="28" height="10" rx="3"/><rect class="ic st3b" x="10" y="7" width="28" height="10" rx="3" style="fill:var(--accent)"/></svg></div>
+        <h3>أبني على أجزاء</h3><p>أبني جزء جزء، وأوريك بعد كل جزء.</p>
+        <span class="conn" aria-hidden="true"><i></i></span>
+      </li>
+      <li class="step">
+        <div class="node"><svg viewBox="0 0 48 48" aria-hidden="true">
+          <rect class="ic" x="5" y="15" width="38" height="20" rx="10"/><rect class="st4t" x="5" y="15" width="38" height="20" rx="10" style="fill:var(--accent)"/>
+          <circle class="st4k" cx="15" cy="25" r="6.5" style="fill:var(--ink)"/></svg></div>
+        <h3>الإطلاق</h3><p>نطلق المشروع، ونتأكد إنه شغّال عندك بدون مشاكل.</p>
+        <span class="conn" aria-hidden="true"><i></i></span>
+      </li>
+      <li class="step">
+        <div class="node"><svg viewBox="0 0 48 48" aria-hidden="true">
+          <path class="ic st5s" d="M24 5l15 5.5v11.8c0 9.4-6.3 16.6-15 20.7-8.7-4.1-15-11.3-15-20.7V10.5z"/><path class="ic st5c" d="M17.5 24l4.5 4.5 8.5-8.5" style="stroke:var(--accent);stroke-width:2.8"/></svg></div>
+        <h3>صيانة 3 شهور مجاناً</h3><p>أي خلل يظهر بعد الإطلاق، أصلحه بدون مقابل.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section id="about">
+  <div class="wrap about-in">
+    <div class="mono" data-reveal aria-hidden="true"><span>الزبير</span></div>
+    <header class="sec-head" style="margin-bottom:0">
+      <h2>مين أنا</h2>
+    </header>
+    <p class="bio" data-reveal>أنا الزبير، مطوّر من بنغازي. من أكثر من 3 سنين أبني أنظمة لشركات حقيقية، وغالباً أكون المطوّر الوحيد في المشروع. أدرس آخر فصل في هندسة البرمجيات، وأقدّم جلسات في <bdi>Google Developer Group</bdi> بالجامعة الليبية الدولية. وأنشر على السوشال ميديا برومبتات وأدوات مجانية.</p>
+    <p class="quote" id="quote">"أفضل منظومة هي اللي الموظف يفهمها من أول يوم."</p>
+
+    <div class="map">
+      <svg class="art-svg" id="artMap" viewBox="0 0 440 440" role="img" aria-label="خريطة ليبيا، وخطوط تطلع من بنغازي لباقي المدن">
+        <path class="c-s2 k-line" stroke-linejoin="round" d="M73.4 24.7 L92.6 34.1 L115.5 33.2 L136.8 38.5 L152.4 43.9 L168.0 49.5 L171.9 63.6 L182.3 76.9 L204.4 82.8 L230.4 93.1 L253.8 104.9 L273.3 110.2 L283.7 104.9 L294.1 90.2 L292.8 71.0 L294.6 55.7 L307.1 43.0 L326.6 34.1 L344.8 32.1 L361.7 36.5 L374.7 41.5 L395.5 57.7 L412.4 59.8 L426.7 69.5 L418.9 91.7 L421.5 118.2 L422.8 354.2 L422.8 413.2 L396.8 413.2 L396.8 428.0 L188.5 311.4 L162.3 324.7 L126.4 320.3 L84.5 309.4 L73.4 286.4 L52.8 278.7 L39.3 277.5 L31.5 255.4 L18.5 230.3 L30.2 206.7 L26.3 171.3 L22.4 138.9 L19.8 114.4 L32.8 104.9 L40.6 88.7 L54.9 66.6 L62.7 53.3 L71.8 41.5 Z"/>
+        <g class="k-accent nf" stroke-width="2" stroke-linecap="round">
+          <path class="arc" d="M294.6 55.7Q205 0 115.5 32.9"/>
+          <path class="arc" d="M294.6 55.7Q232 10 165.1 48"/>
+          <path class="arc" d="M294.6 55.7Q252 40 204.1 82.8"/>
+          <path class="arc" d="M294.6 55.7Q345 10 395.8 56.8"/>
+          <path class="arc" d="M294.6 55.7Q200 110 148 205.5"/>
+          <path class="arc" d="M294.6 55.7Q392 140 378.9 289.9"/>
+        </g>
+        <g class="cities" font-size="13" text-anchor="middle">
+          <g class="city"><circle class="c-ink" cx="115.5" cy="32.9" r="4.5"/><text class="tm" x="115.5" y="58">طرابلس</text></g>
+          <g class="city"><circle class="c-ink" cx="165.1" cy="48" r="4.5"/><text class="tm" x="172" y="74">مصراتة</text></g>
+          <g class="city"><circle class="c-ink" cx="204.1" cy="82.8" r="4.5"/><text class="tm" x="204.1" y="108">سرت</text></g>
+          <g class="city"><circle class="c-ink" cx="395.8" cy="56.8" r="4.5"/><text class="tm" x="390" y="82">طبرق</text></g>
+          <g class="city"><circle class="c-ink" cx="148" cy="205.5" r="4.5"/><text class="tm" x="148" y="231">سبها</text></g>
+          <g class="city"><circle class="c-ink" cx="378.9" cy="289.9" r="4.5"/><text class="tm" x="378.9" y="315">الكفرة</text></g>
+        </g>
+        <circle class="c-accent ring" cx="294.6" cy="55.7" r="7"/>
+        <circle class="c-accent" cx="294.6" cy="55.7" r="7"/>
+        <text class="tk" x="300" y="88" font-size="16" text-anchor="middle">بنغازي</text>
+      </svg>
+      <p class="map-cap" data-reveal>من بنغازي، لكل ليبيا.</p>
+    </div>
+
+    <div class="follow" data-reveal>
+      <p>وصلت من فيديو؟ البرومبتات والأدوات اللي أشاركها كلها هنا، ببلاش.</p>
+      <div class="row">
+        <a class="link-pill" id="prompts" href="#">البرومبتات <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M19 12H5m6-6-6 6 6 6"/></svg></a>
+        <a class="link-pill" id="tools" href="#">الأدوات <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M19 12H5m6-6-6 6 6 6"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<div class="contact-wrap" id="contact">
+  <section class="contact deep">
+    <div class="wrap">
+      <h2 id="contactTitle">عندك فكرة؟ خلّينا نتكلم</h2>
+      <p class="lead">احكيلي عن شغلك على واتساب، ونشوف مع بعض إيش اللي يناسبك.</p>
+      <div class="chat">
+        <svg class="art-svg" id="artChat" viewBox="0 0 560 230" role="img" aria-label="رسم متحرك: محادثة واتساب بين زبون والزبير">
+          <g class="cb1"><rect class="c-s2" x="230" y="12" width="310" height="52" rx="26"/><text x="516" y="44" font-size="17">السلام عليكم، عندي مشروع</text></g>
+          <g class="ctyping" opacity="0"><rect class="c-s2" x="20" y="88" width="88" height="46" rx="23"/><circle class="c-muted cdot" cx="46" cy="111" r="5" style="fill:var(--muted)"/><circle class="cdot" cx="64" cy="111" r="5" style="fill:var(--muted)"/><circle class="cdot" cx="82" cy="111" r="5" style="fill:var(--muted)"/></g>
+          <g class="cb2"><rect class="c-ink" x="20" y="88" width="320" height="52" rx="26"/><text class="tg tb" x="316" y="120" font-size="17">وعليكم السلام، احكيلي عليه</text></g>
+          <g class="cb3"><rect class="c-s2" x="190" y="164" width="350" height="52" rx="26"/><text x="516" y="196" font-size="17">محل ملابس، وأبي متجر إلكتروني</text></g>
+        </svg>
+      </div>
+      <div class="cta">
+        <a class="btn btn-primary wa" href="https://wa.me/218911592831?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D9%86%D8%AF%D9%8A%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9%3A%20" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M12 3.2a8.8 8.8 0 0 0-7.6 13.3L3.2 20.8l4.4-1.2A8.8 8.8 0 1 0 12 3.2z"/><path fill="currentColor" d="M9.2 7.6c.3 0 .5 0 .7.5l.8 1.9c.1.3 0 .5-.1.7l-.6.7c-.1.2-.2.3 0 .6.6 1 1.4 1.8 2.4 2.4.3.2.4.1.6 0l.7-.8c.2-.2.4-.2.6-.1l1.9.9c.3.1.4.3.4.5 0 .8-.6 1.7-1.5 1.9-.9.2-2.8-.2-4.7-1.9-1.6-1.4-2.6-3.1-2.8-4.2-.2-1 .3-2.4 1.6-3.1z"/></svg>
+          كلّمني على واتساب
+        </a>
+      </div>
+      <p class="mail">أو راسلني على الإيميل
+        <button class="copy" id="copyMail" type="button" data-mail="hello@alzubair.dev">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+          <bdi class="addr">hello@alzubair.dev</bdi><span class="ok">تم النسخ</span>
+        </button>
+      </p>
+      <p class="meta"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>أرد خلال 12 ساعة — العطلة الجمعة</p>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <a class="brand" href="#top">الزبير<i></i></a>
+    <div class="soc">
+      <a href="#" target="_blank" rel="noopener">تيك توك <bdi>@alzubair</bdi></a>
+      <a href="#" target="_blank" rel="noopener">فيسبوك <bdi>@alzubair</bdi></a>
+      <a href="#" target="_blank" rel="noopener">إنستغرام <bdi>@alzubair</bdi></a>
+    </div>
+    <div class="soc">
+      <a href="#">البرومبتات</a><a href="#">الأدوات</a><a href="#work">المشاريع</a>
+    </div>
+    <small><bdi>alzubair.dev</bdi> © 2026</small>
+  </div>
+</footer>
+
+<!-- tweak panel -->
+<button class="tw-btn" id="twBtn" aria-label="الألوان" aria-expanded="false" aria-controls="twPanel"><span class="sw" aria-hidden="true"></span><span class="tw-lbl" aria-hidden="true">الألوان</span></button>
+<div class="tw-panel" id="twPanel" hidden role="dialog" aria-label="الألوان والوضع">
+  <p class="tw-title">اختار الألوان</p>
+  <div role="radiogroup" aria-label="الألوان" id="palList"></div>
+  <div class="mode" role="group" aria-label="الوضع">
+    <button type="button" data-mode="light" aria-pressed="false">فاتح</button>
+    <button type="button" data-mode="dark" aria-pressed="false">داكن</button>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+(() => {
+  const html = document.documentElement;
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const NS = 'http://www.w3.org/2000/svg';
+
+  /* ---------------- palettes + mode (works without GSAP) ---------------- */
+  const PALS = [
+    { id: 'cream',  name: 'كريمي وحبر',  a: '#F4EFE6', b: '#151412', c: '#E0552D' },
+    { id: 'navy',   name: 'كحلي وأبيض',  a: '#FFFFFF', b: '#0E1C3A', c: '#F0A53A' },
+    { id: 'forest', name: 'أخضر ورملي',  a: '#EEEADF', b: '#173029', c: '#E37B4C' },
+    { id: 'wine',   name: 'عنابي ووردي', a: '#F7EDEA', b: '#3B1020', c: '#D9A441' },
+    { id: 'mono',   name: 'أسود وأبيض',  a: '#FAFAF8', b: '#0C0C0C', c: '#2F6BFF' },
+  ];
+  const list = $('#palList');
+  PALS.forEach(p => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'pal'; b.setAttribute('role', 'radio'); b.dataset.pal = p.id;
+    b.innerHTML = `<span class="sw" style="--sa:${p.a};--sb:${p.b};--sc:${p.c}"></span>${p.name}`;
+    list.append(b);
+  });
+  const metaTheme = $('meta[name="theme-color"]');
+  function sync() {
+    const pal = html.dataset.palette, mode = html.dataset.theme;
+    $$('.pal').forEach(b => b.setAttribute('aria-checked', String(b.dataset.pal === pal)));
+    $$('.mode button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === mode)));
+    const p = PALS.find(x => x.id === pal) || PALS[0];
+    metaTheme.setAttribute('content', mode === 'dark' ? p.b : p.a);
+  }
+  function save() { try { localStorage.setItem('az-pal', html.dataset.palette); localStorage.setItem('az-theme', html.dataset.theme); } catch (e) {} }
+  list.addEventListener('click', e => { const b = e.target.closest('.pal'); if (!b) return; html.dataset.palette = b.dataset.pal; save(); sync(); });
+  $$('.mode button').forEach(b => b.addEventListener('click', () => { html.dataset.theme = b.dataset.mode; save(); sync(); }));
+  const twBtn = $('#twBtn'), twPanel = $('#twPanel');
+  function setPanel(open) {
+    twPanel.hidden = !open; twBtn.setAttribute('aria-expanded', String(open));
+    if (open && window.gsap) gsap.fromTo(twPanel, { opacity: 0, y: 12, scale: .97 }, { opacity: 1, y: 0, scale: 1, duration: .35, ease: 'power3.out' });
+  }
+  twBtn.addEventListener('click', () => setPanel(twPanel.hidden));
+  document.addEventListener('click', e => { if (!twPanel.hidden && !twPanel.contains(e.target) && !twBtn.contains(e.target)) setPanel(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') { setPanel(false); setMenu(false); } });
+  sync();
+
+  /* ---------------- mobile menu ---------------- */
+  const menuBtn = $('#menuBtn'), mnav = $('#mnav');
+  let menuOpen = false;
+  function setMenu(open) { menuOpen = open; mnav.hidden = !open; menuBtn.setAttribute('aria-expanded', String(open)); if (open) $('#nav').classList.add('scrolled'); }
+  menuBtn.addEventListener('click', () => setMenu(!menuOpen));
+  $$('a', mnav).forEach(a => a.addEventListener('click', () => setMenu(false)));
+
+  /* ---------------- copy email ---------------- */
+  const copyBtn = $('#copyMail');
+  copyBtn.addEventListener('click', async () => {
+    const v = copyBtn.dataset.mail;
+    try { await navigator.clipboard.writeText(v); } catch (e) {
+      const t = document.createElement('textarea'); t.value = v; document.body.append(t); t.select(); try { document.execCommand('copy'); } catch (_) {} t.remove();
+    }
+    copyBtn.classList.add('done'); clearTimeout(copyBtn._t); copyBtn._t = setTimeout(() => copyBtn.classList.remove('done'), 2000);
+  });
+
+  /* ---------------- generated svg bits (final state = no-JS state) ---------------- */
+  function el(tag, attrs, parent) { const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); parent && parent.append(n); return n; }
+  // S3: school dots
+  (() => {
+    const g = $('#artS3 .s3dots');
+    for (let r = 0; r < 2; r++) for (let c = 0; c < 8; c++) {
+      const cx = 304 - c * 34, cy = 334 + r * 40;
+      el('circle', { class: 'c-s2', cx, cy, r: 11 }, g);
+      el('circle', { class: (r === 1 && c === 2) ? 'c-accent s3d' : 'c-ink s3d', cx, cy, r: 11 }, g);
+    }
+  })();
+
+  /* ---------------- motion ---------------- */
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!window.gsap || !window.ScrollTrigger || reduce) { html.classList.add('no-motion'); return; }
+  gsap.registerPlugin(ScrollTrigger);
+
+  function scrollToY(y) { window.scrollTo({ top: y, behavior: 'smooth' }); }
+  $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+    const id = a.getAttribute('href'); if (id.length < 2) return;
+    const t = $(id); if (!t) return; e.preventDefault();
+    scrollToY(id === '#top' ? 0 : t.getBoundingClientRect().top + window.scrollY - 60);
+  }));
+
+  // nav + progress
+  const nav = $('#nav');
+  ScrollTrigger.create({ start: 0, end: 'max', onUpdate: s => {
+    const y = s.scroll();
+    nav.classList.toggle('scrolled', y > 10 || menuOpen);
+    nav.classList.toggle('hide', s.direction === 1 && y > 500 && !menuOpen);
+  }});
+  gsap.to('.prog', { scaleX: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: .3 } });
+
+  // helpers
+  function splitWords(node) {
+    const out = [];
+    [...node.childNodes].forEach(n => {
+      if (n.nodeType === 3) {
+        const frag = document.createDocumentFragment();
+        n.textContent.split(/(\s+)/).forEach(p => {
+          if (!p) return;
+          if (/^\s+$/.test(p)) frag.append(p);
+          else { const s = document.createElement('span'); s.className = 'w'; s.textContent = p; frag.append(s); out.push(s); }
+        });
+        n.replaceWith(frag);
+      } else if (n.nodeType === 1 && n.tagName !== 'BR') { n.classList.add('w'); out.push(n); }
+    });
+    return out;
+  }
+  function rectLen(r) { return 2 * (+r.getAttribute('width') + +r.getAttribute('height')); }
+  function prepDraw(els) { els.forEach(e => { const L = e.tagName === 'rect' ? rectLen(e) : e.getTotalLength(); e.style.strokeDasharray = L + ' ' + L; e.style.strokeDashoffset = L; e._len = L; }); }
+  function count(tl, node, from, to, dur, pos, ease = 'power2.out') {
+    const o = { v: from };
+    tl.fromTo(o, { v: from }, { v: to, duration: dur, ease, onUpdate: () => { node.textContent = Math.round(o.v); } }, pos);
+  }
+  function whileVisible(trigger, tl) {
+    ScrollTrigger.create({ trigger, start: 'top 88%', end: 'bottom 8%',
+      onEnter: () => tl.play(), onEnterBack: () => tl.play(), onLeave: () => tl.pause(), onLeaveBack: () => tl.pause() });
+  }
+  const pop = (tl, t, pos, s = .88) => tl.fromTo(t, { autoAlpha: 0, scale: s, transformOrigin: '50% 50%' }, { autoAlpha: 1, scale: 1, duration: .45, ease: 'back.out(2)' }, pos);
+
+  /* hero intro + loop */
+  const heroTl = (() => {
+    const svg = $('#heroArt');
+    const chat = $('#hChat', svg), type = $('#hType', svg), wire = $('#hWire', svg), wires = [...wire.children];
+    const ui = $('#hUI', svg), parts = $$('[data-p]', ui), bars = $$('.hbar', svg), nums = $$('[data-count]', svg), toast = $('#hToast', svg), low = $('#hLow', svg);
+    const steps = $$('.steps-mini span');
+    const step = i => steps.forEach((s, k) => s.classList.toggle('on', k === i));
+    prepDraw(wires);
+    const tl = gsap.timeline({ paused: true, repeat: -1, repeatDelay: .2, defaults: { ease: 'power3.out' } });
+    tl.call(step, [0], 0)
+      .set([ui, toast, wire], { autoAlpha: 0 }, 0)
+      .fromTo(chat, { autoAlpha: 0, y: 18, scale: .96, transformOrigin: '50% 50%' }, { autoAlpha: 1, y: 0, scale: 1, duration: .6 }, .1)
+      .fromTo(type, { attr: { x: 570, width: 0 } }, { attr: { x: 150, width: 420 }, duration: 1.4, ease: 'none' }, .55)
+      .to(chat, { autoAlpha: 0, y: -18, scale: .95, duration: .45, ease: 'power2.in' }, 2.7)
+      .call(step, [1], 3.0)
+      .set(wire, { autoAlpha: 1 }, 3.0)
+      .fromTo(wires, { strokeDashoffset: (i, e) => e._len }, { strokeDashoffset: 0, duration: 1, stagger: .08, ease: 'power2.inOut' }, 3.0)
+      .call(step, [2], 4.6)
+      .set(ui, { autoAlpha: 1 }, 4.6)
+      .fromTo(parts, { autoAlpha: 0, y: 10 }, { autoAlpha: 1, y: 0, duration: .6, stagger: .06 }, 4.6)
+      .to(wire, { autoAlpha: 0, duration: .5 }, 5.0)
+      .fromTo(bars, { scaleY: 0, transformOrigin: '50% 100%' }, { scaleY: 1, duration: .8, stagger: .06 }, 5.0);
+    nums.forEach(n => count(tl, n, 0, +n.dataset.count, 1.2, 5.0));
+    tl.to(low, { scale: 1.1, transformOrigin: '50% 50%', duration: .22, yoyo: true, repeat: 3, ease: 'sine.inOut' }, 6.3)
+      .fromTo(toast, { autoAlpha: 0, y: 22 }, { autoAlpha: 1, y: 0, duration: .6, ease: 'back.out(1.6)' }, 6.7)
+      .to([ui, toast], { autoAlpha: 0, duration: .5, ease: 'power2.in' }, 10.2);
+    ScrollTrigger.create({ trigger: svg, start: 'top bottom', end: 'bottom top', onToggle: s => s.isActive ? (tl._started && tl.play()) : tl.pause() });
+    return tl;
+  })();
+
+  const heroWords = splitWords($('#heroTitle'));
+  gsap.set(heroWords, { autoAlpha: 0, y: 40 });
+  gsap.set(['.hero .lead', '.hero .cta > *'], { autoAlpha: 0, y: 18 });
+  gsap.set('.stage', { autoAlpha: 0, y: 50 });
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => {
+    gsap.timeline({ defaults: { ease: 'power4.out' } })
+      .to(heroWords, { autoAlpha: 1, y: 0, duration: 1.1, stagger: .09 }, .1)
+      .to('.hero .lead', { autoAlpha: 1, y: 0, duration: 1 }, .45)
+      .to('.hero .cta > *', { autoAlpha: 1, y: 0, duration: .9, stagger: .08 }, .6)
+      .to('.stage', { autoAlpha: 1, y: 0, duration: 1.3 }, .75)
+      .add(() => { heroTl._started = true; heroTl.play(); }, 1.1);
+  });
+
+  /* section heads + reveals */
+  $$('.sec-head h2, #contactTitle').forEach(h => {
+    const w = splitWords(h);
+    gsap.from(w, { autoAlpha: 0, y: 30, duration: .9, stagger: .07, ease: 'power3.out', scrollTrigger: { trigger: h, start: 'top 86%' } });
+  });
+  $$('.sec-head p, .contact .lead, .proj-text, [data-reveal], .contact .cta, .mail, .meta').forEach(e => {
+    gsap.from(e, { autoAlpha: 0, y: 30, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: e, start: 'top 90%' } });
+  });
+
+  /* products */
+  (() => {
+    const svg = $('#artBook'), bk = $$('.bk', svg);
+    const tl = gsap.timeline({ paused: true, repeat: -1, repeatDelay: .6 });
+    bk.forEach((b, i) => pop(tl, b, .4 + i * .75, .82));
+    tl.to(bk, { autoAlpha: 0, duration: .4, stagger: .06 }, '+=2.4');
+    whileVisible(svg, tl);
+  })();
+  (() => {
+    const svg = $('#artStock'), num = $('.mnum', svg), line = $('.mline', svg), warn = $('.mwarn', svg), dot = $('.mdot', svg);
+    prepDraw([line]);
+    const tl = gsap.timeline({ paused: true, repeat: -1, repeatDelay: .4 });
+    tl.set([warn, dot], { autoAlpha: 0 }, 0)
+      .fromTo(line, { strokeDashoffset: line._len }, { strokeDashoffset: 0, duration: 3.2, ease: 'none' }, .2);
+    count(tl, num, 120, 18, 3.2, .2, 'none');
+    pop(tl, dot, 3.3, .3);
+    pop(tl, warn, 3.0, .7);
+    tl.to([warn, dot, line], { autoAlpha: 0, duration: .4 }, 6.2).set(line, { autoAlpha: 1 }, 6.7);
+    whileVisible(svg, tl);
+  })();
+
+  /* projects: media reveal + floating second screenshot */
+  $$('.proj-media').forEach(m => {
+    const st = { trigger: m, start: 'top 96%', end: 'top 45%', scrub: true };
+    gsap.fromTo(m, { clipPath: 'inset(7% 7% 7% 7% round 48px)' }, { clipPath: 'inset(0% 0% 0% 0% round 32px)', ease: 'none', scrollTrigger: st });
+    gsap.fromTo($('.main', m), { y: 60 }, { y: 0, ease: 'none', scrollTrigger: { ...st } });
+    const f = $('.float', m);
+    if (f) gsap.fromTo(f, { y: 140, rotate: -2 }, { y: -30, rotate: 0, ease: 'none', scrollTrigger: { trigger: m, start: 'top 90%', end: 'bottom 30%', scrub: true } });
+  });
+  gsap.set('.more-grid li', { autoAlpha: 0, y: 40 });
+  ScrollTrigger.batch('.more-grid li', { start: 'top 92%', once: true,
+    onEnter: b => gsap.to(b, { autoAlpha: 1, y: 0, duration: .8, stagger: .08, ease: 'power3.out' }) });
+
+  /* services: pinned scroll story */
+  (() => {
+    const sec = $('#services'), svcs = $$('.svc', sec), tabs = $$('.svc-tab', sec), fills = tabs.map(t => $('.bar i', t));
+    const B = [];
+    B[0] = svg => {
+      const tl = gsap.timeline({ paused: true, defaults: { ease: 'power3.out' } });
+      const parts = $$('[data-p]', svg), cur = $('.s1cur', svg), rip = $('.s1rip', svg), btn = $('#s1Btn', svg), note = $('.s1note', svg);
+      tl.fromTo(parts, { autoAlpha: 0, y: -12 }, { autoAlpha: 1, y: 0, duration: .55, stagger: .09 }, 0)
+        .fromTo(cur, { autoAlpha: 0, x: 190, y: 120 }, { autoAlpha: 1, duration: .25 }, .8)
+        .to(cur, { x: 0, y: 0, duration: .9, ease: 'power2.inOut' }, .85)
+        .to(btn, { scale: .93, transformOrigin: '50% 50%', duration: .12, yoyo: true, repeat: 1 }, 1.8)
+        .fromTo(rip, { scale: .3, autoAlpha: .9, transformOrigin: '50% 50%' }, { scale: 2.6, autoAlpha: 0, duration: .8, ease: 'power2.out' }, 1.8)
+        .to(cur, { autoAlpha: 0, duration: .3 }, 2.6)
+        .fromTo(note, { autoAlpha: 0, y: 18 }, { autoAlpha: 1, y: 0, duration: .6, ease: 'back.out(1.6)' }, 2.2);
+      return tl;
+    };
+    B[1] = svg => {
+      const tl = gsap.timeline({ paused: true, defaults: { ease: 'power3.out' } });
+      const phone = $('.s2phone', svg), badge = $('.s2badge', svg), cnt = $('.s2cnt', svg), order = $('.s2order', svg), link = $('.s2link', svg);
+      const setC = v => { cnt.textContent = v; };
+      tl.call(setC, ['0'], 0)
+        .fromTo(phone, { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: .7 }, 0)
+        .set(badge, { autoAlpha: 0 }, 0)
+        .fromTo($('.s2r1', svg), { scale: .4, autoAlpha: .9, transformOrigin: '50% 50%' }, { scale: 2.8, autoAlpha: 0, duration: .7 }, .9)
+        .to($('.s2p1', svg), { scale: .82, transformOrigin: '50% 50%', duration: .12, yoyo: true, repeat: 1 }, .9)
+        .call(setC, ['1'], 1.1);
+      pop(tl, badge, 1.1, .3);
+      tl.fromTo($('.s2r2', svg), { scale: .4, autoAlpha: .9, transformOrigin: '50% 50%' }, { scale: 2.8, autoAlpha: 0, duration: .7 }, 1.8)
+        .to($('.s2p2', svg), { scale: .82, transformOrigin: '50% 50%', duration: .12, yoyo: true, repeat: 1 }, 1.8)
+        .call(setC, ['2'], 2.0)
+        .to(badge, { scale: 1.3, transformOrigin: '50% 50%', duration: .15, yoyo: true, repeat: 1 }, 2.0)
+        .fromTo(link, { scaleX: 0, transformOrigin: '100% 50%' }, { scaleX: 1, duration: .6, ease: 'power2.inOut' }, 2.4)
+        .fromTo(order, { autoAlpha: 0, x: -26 }, { autoAlpha: 1, x: 0, duration: .7 }, 2.8);
+      return tl;
+    };
+    B[2] = svg => {
+      const tl = gsap.timeline({ paused: true, defaults: { ease: 'power3.out' } });
+      tl.fromTo($$('.s3t', svg), { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: .6, stagger: .1 }, 0)
+        .fromTo($$('.s3box', svg), { autoAlpha: 0, y: -70 }, { autoAlpha: 1, y: 0, duration: .9, stagger: .28, ease: 'bounce.out' }, .5)
+        .fromTo($$('.s3cal', svg), { autoAlpha: 0, scale: .6, transformOrigin: '50% 50%' }, { autoAlpha: 1, scale: 1, duration: .4, stagger: .22, ease: 'back.out(2)' }, .6)
+        .fromTo($$('.s3row', svg), { autoAlpha: 0, x: 20 }, { autoAlpha: 1, x: 0, duration: .45, stagger: .2 }, .6)
+        .fromTo($$('.s3d', svg), { autoAlpha: 0, scale: .4, transformOrigin: '50% 50%' }, { autoAlpha: 1, scale: 1, duration: .3, stagger: .06, ease: 'back.out(2)' }, .6);
+      count(tl, $('.s3tot', svg), 0, 45, 1, 1.2);
+      return tl;
+    };
+    B[3] = svg => {
+      const tl = gsap.timeline({ paused: true, defaults: { ease: 'power3.out' } });
+      const ins = $$('.s4in', svg), outs = $$('.s4out', svg), cin = $$('.cin', svg), cout = $$('.cout', svg), node = $('.s4node', svg);
+      tl.fromTo(node, { autoAlpha: 0, scale: .6, transformOrigin: '50% 50%' }, { autoAlpha: 1, scale: 1, duration: .6, ease: 'back.out(1.7)' }, 0)
+        .set([...ins, ...outs], { autoAlpha: 0 }, 0);
+      [0, 1, 2].forEach(k => {
+        const t = .4 + k * 1.05;
+        tl.fromTo(ins[k], { autoAlpha: 0, x: 24 }, { autoAlpha: 1, x: 0, duration: .5 }, t)
+          .fromTo(cin[k], { strokeDashoffset: 6 }, { strokeDashoffset: -104, duration: .7, ease: 'power1.inOut' }, t + .3)
+          .to(node, { scale: 1.08, transformOrigin: '50% 50%', duration: .14, yoyo: true, repeat: 1, ease: 'sine.inOut' }, t + .95)
+          .fromTo(cout[k], { strokeDashoffset: 6 }, { strokeDashoffset: -104, duration: .7, ease: 'power1.inOut' }, t + 1.05)
+          .fromTo(outs[k], { autoAlpha: 0, x: -24 }, { autoAlpha: 1, x: 0, duration: .5 }, t + 1.5);
+      });
+      return tl;
+    };
+    const tls = svcs.map((s, i) => B[i]($('svg', s)));
+    sec.classList.add('pinmode');
+    $('.svc-tabs', sec).removeAttribute('aria-hidden');
+    tabs.forEach(t => t.removeAttribute('tabindex'));
+    let cur = -1;
+    function show(i, play = true) {
+      if (i === cur) return;
+      const prev = svcs[cur]; cur = i;
+      if (prev) gsap.to(prev, { autoAlpha: 0, y: -24, duration: .4, ease: 'power2.in', overwrite: true });
+      gsap.fromTo(svcs[i], { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: .7, delay: prev ? .25 : 0, ease: 'power3.out', overwrite: true });
+      tabs.forEach((t, k) => t.classList.toggle('on', k === i));
+      if (play) gsap.delayedCall(prev ? .3 : .1, () => tls[i].restart());
+    }
+    show(0, false);
+    const st = ScrollTrigger.create({
+      trigger: sec, start: 'top top', end: () => '+=' + Math.round(innerHeight * 2), pin: true, anticipatePin: 1,
+      onEnter: () => tls[cur].restart(),
+      onUpdate: s => {
+        const p = s.progress * 4;
+        fills.forEach((f, k) => gsap.set(f, { scaleX: Math.min(1, Math.max(0, p - k)) }));
+        show(Math.min(3, Math.floor(p)));
+      }
+    });
+    tabs.forEach((t, k) => t.addEventListener('click', () => scrollToY(st.start + (st.end - st.start) * ((k + .1) / 4) + 2)));
+  })();
+
+  /* process */
+  (() => {
+    const steps = $$('.step');
+    const I = [
+      svg => gsap.timeline({ paused: true }).fromTo($('.st1h', svg), { rotate: -18, transformOrigin: '50% 50%' }, { rotate: 0, duration: .9, ease: 'elastic.out(1,.35)' }).fromTo($$('.st1w', svg), { autoAlpha: 0, scale: .5, transformOrigin: '0% 100%' }, { autoAlpha: 1, scale: 1, duration: .4, stagger: .15 }, .1),
+      svg => { const t = gsap.timeline({ paused: true }); t.fromTo($('.st2l', svg), { autoAlpha: 0, x: 6 }, { autoAlpha: 1, x: 0, duration: .5 }); pop(t, $('.st2c', svg), .35, .3); return t; },
+      svg => gsap.timeline({ paused: true }).fromTo($$('.st3b', svg), { autoAlpha: 0, y: -14 }, { autoAlpha: 1, y: 0, duration: .55, stagger: .22, ease: 'bounce.out' }),
+      svg => gsap.timeline({ paused: true }).fromTo($('.st4k', svg), { x: 18 }, { x: 0, duration: .6, ease: 'back.out(1.8)' }, .1).fromTo($('.st4t', svg), { autoAlpha: 0 }, { autoAlpha: 1, duration: .3 }, .2),
+      svg => { const s = $('.st5s', svg), c = $('.st5c', svg); prepDraw([s, c]); return gsap.timeline({ paused: true }).to(s, { strokeDashoffset: 0, duration: .8, ease: 'power2.inOut' }).to(c, { strokeDashoffset: 0, duration: .4, ease: 'power2.out' }); },
+    ];
+    const tls = steps.map((s, i) => I[i]($('svg', s)));
+    const on = i => { if (!steps[i].classList.contains('on')) { steps[i].classList.add('on'); tls[i].play(); } };
+    const mm = gsap.matchMedia();
+    mm.add('(min-width: 921px)', () => {
+      gsap.fromTo('.track i', { scaleX: 0 }, { scaleX: 1, ease: 'none', scrollTrigger: { trigger: '.steps-row', start: 'top 70%', end: 'bottom 40%', scrub: .6,
+        onUpdate: s => { const p = s.progress * 4; steps.forEach((_, i) => { if (p >= i - .02) on(i); }); } } });
+    });
+    mm.add('(max-width: 920px)', () => {
+      steps.forEach((s, i) => {
+        ScrollTrigger.create({ trigger: $('.node', s), start: 'top 78%', onEnter: () => on(i) });
+        const c = $('.conn i', s);
+        if (c) gsap.fromTo(c, { scaleY: 0 }, { scaleY: 1, ease: 'none', scrollTrigger: { trigger: c.parentNode, start: 'top 82%', end: 'bottom 58%', scrub: .5 } });
+      });
+    });
+  })();
+
+  /* about: quote word light-up + map */
+  (() => {
+    const w = splitWords($('#quote'));
+    gsap.fromTo(w, { opacity: .14 }, { opacity: 1, stagger: .12, ease: 'none', scrollTrigger: { trigger: '#quote', start: 'top 82%', end: 'bottom 50%', scrub: true } });
+    const svg = $('#artMap'), arcs = $$('.arc', svg), cities = $$('.city', svg);
+    prepDraw(arcs);
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo(svg.firstElementChild, { autoAlpha: 0, scale: .96, transformOrigin: '50% 50%' }, { autoAlpha: 1, scale: 1, duration: .9, ease: 'power3.out' }, 0)
+      .fromTo(arcs, { strokeDashoffset: (i, e) => e._len }, { strokeDashoffset: 0, duration: 1.1, stagger: .14, ease: 'power2.inOut' }, .5)
+      .fromTo(cities, { autoAlpha: 0, scale: .4, transformOrigin: '50% 30%' }, { autoAlpha: 1, scale: 1, duration: .45, stagger: .14, ease: 'back.out(2.2)' }, 1.3);
+    ScrollTrigger.create({ trigger: svg, start: 'top 78%', once: true, onEnter: () => tl.play() });
+  })();
+
+  /* contact chat */
+  (() => {
+    const svg = $('#artChat'), b1 = $('.cb1', svg), b2 = $('.cb2', svg), b3 = $('.cb3', svg), ty = $('.ctyping', svg), dots = $$('.cdot', svg);
+    const tl = gsap.timeline({ paused: true, repeat: -1, repeatDelay: .4, defaults: { ease: 'back.out(1.6)' } });
+    tl.set([b2, b3, ty], { autoAlpha: 0 }, 0)
+      .fromTo(b1, { autoAlpha: 0, y: 14, scale: .96, transformOrigin: '100% 100%' }, { autoAlpha: 1, y: 0, scale: 1, duration: .55 }, .2)
+      .fromTo(ty, { autoAlpha: 0, scale: .8, transformOrigin: '0% 50%' }, { autoAlpha: 1, scale: 1, duration: .4 }, 1.0)
+      .fromTo(dots, { y: 0 }, { y: -5, duration: .28, stagger: .12, yoyo: true, repeat: 3, ease: 'sine.inOut' }, 1.1)
+      .to(ty, { autoAlpha: 0, duration: .2, ease: 'none' }, 2.4)
+      .fromTo(b2, { autoAlpha: 0, y: 14, scale: .96, transformOrigin: '0% 100%' }, { autoAlpha: 1, y: 0, scale: 1, duration: .55 }, 2.45)
+      .fromTo(b3, { autoAlpha: 0, y: 14, scale: .96, transformOrigin: '100% 100%' }, { autoAlpha: 1, y: 0, scale: 1, duration: .55 }, 3.6)
+      .to([b1, b2, b3], { autoAlpha: 0, duration: .4, ease: 'power2.in' }, 7.2);
+    whileVisible(svg, tl);
+  })();
+
+  window.addEventListener('load', () => ScrollTrigger.refresh());
+})();
+</script>
+</body>
+</html>

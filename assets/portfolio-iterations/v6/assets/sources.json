@@ -1,0 +1,8 @@
+{
+  "portrait": {"file":"portrait-mono.webp","source":"../v4/assets/portrait-mono.webp","status":"User-selected generated monochrome portrait; unchanged image pixels"},
+  "aboutPhoto": {"file":"profile-original.jpg","source":"../v3/profile.jpg","status":"User-provided photograph; grayscale presentation in CSS"},
+  "projectImages":"Original portfolio screenshots from https://www.alzubair.dev/images/work/; exact origin recorded in each image's adjacent JSON or metadata",
+  "fonts":{"provider":"Google Fonts, self-hosted WOFF2 files","families":["Noto Naskh Arabic","Alexandria","Tajawal","IBM Plex Sans Arabic"]},
+  "nativeArtwork":"Orbit cards, illustrative phone views, device frames and process/service diagrams are HTML/CSS/SVG/Canvas code, not raster mockups",
+  "socialLinks":{"verifiedSource":"https://www.alzubair.dev/ar","mockUrlsAuthorizedByUser":["https://example.com/tiktok","https://example.com/instagram","https://example.com/facebook"]}
+}

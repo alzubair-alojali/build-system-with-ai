@@ -1,0 +1,125 @@
+{
+  "version": "v5",
+  "javascriptSyntax": "app.js and data.js pass node --check",
+  "sectionsWithFourLayouts": [
+    "hero",
+    "products",
+    "featured",
+    "projects",
+    "services",
+    "process",
+    "about",
+    "cta",
+    "footer",
+    "buttons"
+  ],
+  "additionalFourWayControls": [
+    "type",
+    "theme",
+    "background"
+  ],
+  "individualVariantChecks": {
+    "count": 104,
+    "widths": [
+      320,
+      1440
+    ],
+    "overflow": 0,
+    "functionalContentClipping": 0
+  },
+  "presetChecks": {
+    "count": 16,
+    "widths": [
+      320,
+      390,
+      768,
+      1440
+    ],
+    "presets": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "overflow": 0,
+    "functionalContentClipping": 0
+  },
+  "motionProof": {
+    "orbitTransformChangesOver650ms": true,
+    "pauseHoldsTransformOver400ms": true,
+    "projectAutoPhaseAfter3400ms": "0 -> 1",
+    "manualPhaseHoldsAfter3300ms": 2
+  },
+  "mixProof": {
+    "shareURL": "?mix=1.1.1.3.2.1.1.1.1.1.3.1.1",
+    "restoredAfterReload": {
+      "hero": 1,
+      "projects": 3,
+      "services": 2,
+      "type": 3
+    }
+  },
+  "reducedMotion": {
+    "settledRunningAnimations": 0,
+    "projectPhases": [
+      2,
+      2,
+      2
+    ],
+    "manualControlsPreserved": true
+  },
+  "images": {
+    "decodeFailures": 0,
+    "shippingRasters": 14,
+    "missingProvenance": 0
+  },
+  "socialLinks": "TikTok, Instagram and Facebook use example.com mock URLs, explicitly requested by the user. GitHub, LinkedIn, WhatsApp and email are sourced from the current portfolio.",
+  "captureMethod": "Live motion paused, finite Web Animations settled and CSS loops disabled only for capture. Section captures use viewport gutters and capture-only hidden header/skip/launcher. Full page and hero show normal header.",
+  "finalReview": {
+    "disposition": "ship",
+    "scope": "Previously scored fix list only",
+    "resolved": [
+      "Arabic word spacing in CTA variant 2",
+      "Warm CTA emphasis contrast, 8.50:1",
+      "Surface-aware keyboard focus, four theme ratios 14.30 / 11.67 / 6.98 / 13.89"
+    ]
+  },
+  "finalAudit": {
+    "findings": 0,
+    "scopedException": "cramped-padding wrapper false positive only; existing root config ignore scoped to prototypes/v5/index.html, documented inset child gutters verified in browser"
+  },
+  "documentation": {
+    "yamlAndJson": "validated",
+    "sidecarNewer": true
+  },
+  "finalLiveCheck": {
+    "fileAndHTTP": true,
+    "decodedImagesPerPage": 14,
+    "imageFailures": 0,
+    "consoleErrors": 0,
+    "motionEnabled": true,
+    "orbitTransformsChange": true
+  },
+  "fontHookTriage": {
+    "cause": "Intentional font alternatives were described in prose but missing from normative YAML typography roles. Added observed alternative roles and refreshed sidecar.",
+    "result": {
+      "audit-sections-fonts.json": {
+        "fontWarnings": 0,
+        "otherWarnings": 0,
+        "advisories": 73
+      },
+      "audit-font-faces.json": {
+        "fontWarnings": 0,
+        "otherWarnings": 0,
+        "advisories": 0
+      },
+      "audit-final.json": {
+        "fontWarnings": 0,
+        "otherWarnings": 0,
+        "advisories": 0
+      }
+    },
+    "newIgnores": 0,
+    "uiChanges": 0
+  }
+}

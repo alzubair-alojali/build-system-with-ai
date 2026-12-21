@@ -1,0 +1,81 @@
+{
+  "artifact": "prototypes/v4/index.html",
+  "date": "2026-11-17",
+  "javascriptSyntax": "node --check app.js passed",
+  "staticHttp": 200,
+  "directFileProtocol": "passed, including direction switching and project/service rendering",
+  "overflowWidths": {
+    "320": false,
+    "375": false,
+    "390": false,
+    "768": false,
+    "1024": false,
+    "1440": false,
+    "1920": false
+  },
+  "directions": [
+    "studio",
+    "mono",
+    "clay",
+    "vinyl"
+  ],
+  "interactions": {
+    "directionSelection": "portrait, palette, URL and pressed states update",
+    "booking": "12:00 selection updates confirmation",
+    "inventory": "sale reduces stock from 18 to 17",
+    "filters": "3 stores, 3 systems, 6 total",
+    "projectExplanation": "manual phase 2 selected successfully",
+    "process": "manual step 5 updates title and document",
+    "menu": "opens; Escape closes",
+    "motionSwitch": "paused true; resumed false"
+  },
+  "reducedMotion": {
+    "paused": true,
+    "runningAnimations": 0,
+    "defaultPhases": [
+      2,
+      2,
+      2
+    ],
+    "manualPhase": 1
+  },
+  "assets": {
+    "imageDecodeFailures": 0,
+    "shippingRasters": 14,
+    "missingProvenance": 0,
+    "generatedCutouts": "all four RGBA, alpha extrema 0 and 255"
+  },
+  "console": {
+    "errors": 0,
+    "warnings": 0
+  },
+  "reviewFixes": [
+    "unobstructed mobile face",
+    "darkened clay secondary text",
+    "generated photo labels corrected",
+    "client attribution placed after case headings",
+    "12px minimum UI text with responsive reflow",
+    "Process cursor placed below sheet in normal flow"
+  ],
+  "intentionalException": "Only verified child-wrap padding false positives and the literal simulated typing indicator are scoped exceptions. No small-text or undersized-text suppression.",
+  "originalV3": {
+    "indexBytes": 100597,
+    "indexLastModified": "2026-11-15 22:12:46",
+    "profileBytes": 1331150,
+    "edited": false
+  },
+  "legibility": {
+    "minimumVisibleTextPixels": 12,
+    "undersizedUIFindings": 0,
+    "checkedWidths": [
+      320,
+      375,
+      390,
+      768,
+      1024,
+      1440,
+      1920
+    ],
+    "internalClipping": 0
+  }
+}

@@ -8,6 +8,15 @@ In the previous session the user and Claude agreed on all of the content. The pr
 
 **The agreed content, in order, is in [docs/workshop-outline.md](docs/workshop-outline.md).** That file is the source of truth. It is written in Arabic, the language of the slides. Read it in full before doing anything else.
 
+### Other files in this repo
+
+**Reference notes, in `docs/references/`:**
+- [portfolio-iterations.md](docs/references/portfolio-iterations.md): the AI-slop story, version by version, and how to view each version.
+- [matt-pocock-skills.md](docs/references/matt-pocock-skills.md): notes on the Matt Pocock skills.
+- [my-setup.md](docs/references/my-setup.md): the user's tools and skills on their main machine. Use it for the "my tools" slide. Don't assume these tools are installed on your device.
+
+**Design rounds, in [assets/portfolio-iterations/](assets/portfolio-iterations/):** the user's real portfolio design rounds, v1-rejected through v6. They are the material for stage 4.
+
 The user writes in Libyan Arabic. Reply in Arabic, and keep technical terms in English.
 
 ## What this repo is for
@@ -63,15 +72,15 @@ The folder is not a git repo yet.
 
 Leave out TDD, security reviews and secrets.
 
-**Real example for the AI-slop section:** the user's portfolio, `C:\myWork\my-portfolio`.
-- The design went through 6–7 iterations, in `prototypes/v1-rejected` and `prototypes/v2`…`prototypes/v6`.
-- Commit `d2e5da0` "Build the site from the v6 design" marks the final choice.
+**Real example for the AI-slop section:** the user's portfolio design rounds.
+- Copied into `assets/portfolio-iterations/` (v1-rejected through v6).
+- The story is in `docs/references/portfolio-iterations.md`.
 - The live site is alzubair.dev.
-- Use this folder for screenshots or a before/after.
+- Take screenshots from these files for the slides.
 
 ## How to build the deck
 
-- The user builds presentations and PDFs with the **ui-ux-pro-max** skill. Use it (or ask the user first) for the deck.
+- The user builds presentations and PDFs with the **ui-ux-pro-max** skill. It is not in this repo and may not be installed on your device. If it is missing, ask the user before you start.
 - The deck is Arabic and RTL, so check that the Arabic fonts and the bidi layout are correct.
 - The workflow map (slide 9) comes back at the start of each practical stage, with the current stage highlighted.
 - The repo QR code goes at the start and the end.
@@ -81,7 +90,8 @@ Leave out TDD, security reviews and secrets.
 1. **"Prompt before vs now" (slide 6):** no real example yet. Ask for one from the user's own work.
 2. **AI-slop skill:** earlier the user mentioned "a skill to remove the AI slop" without naming it. `taste-skill` (design-taste-frontend) is installed and describes itself as the anti-slop skill, while the user named impeccable for design work. Confirm which one to cite.
 3. **Handbook format:** confirm markdown, or another format.
-4. **Timing:** the time split in the outline is a draft. Two parts carry the most risk: the grill, and installing Git and Node.
+4. **Before the repo goes public:** `assets/portfolio-iterations/` holds the user's photos, contact details and client project names. Ask the user whether to keep all of it.
+5. **Timing:** the time split in the outline is a draft. Two parts carry the most risk: the grill, and installing Git and Node.
 
 ## What the previous session changed outside this repo
 

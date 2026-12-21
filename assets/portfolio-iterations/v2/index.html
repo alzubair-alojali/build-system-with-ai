@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اتجاهات التصميم v2 — alzubair.dev</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root { --ground:#f5f5f3; --ink:#141414; --soft:#ffffff; --muted:#5b5b5b; --accent:#1f3fe0; }
+  @media (prefers-color-scheme: dark) { :root { --ground:#111214; --ink:#f2f2f2; --soft:#1b1d21; --muted:#a8a8a8; --accent:#7f9bff; } }
+  * { box-sizing:border-box; margin:0; }
+  body { background:var(--ground); color:var(--ink); font:400 18px/1.7 "IBM Plex Sans Arabic", system-ui, sans-serif; text-align:center; }
+  main { max-width:760px; margin-inline:auto; padding:80px 20px 96px; }
+  h1 { font-size:clamp(30px,5vw,46px); line-height:1.2; font-weight:600; margin-block-end:12px; }
+  .lead { color:var(--muted); max-width:52ch; margin:0 auto 56px; }
+  h2 { font-size:20px; font-weight:600; margin-block:44px 16px; color:var(--muted); }
+  ul { list-style:none; padding:0; display:grid; gap:12px; }
+  a.item { display:block; padding:22px 28px; background:var(--soft); color:inherit; text-decoration:none; border-radius:999px; transition:transform .2s ease; }
+  a.item:hover, a.item:focus-visible { transform:translateY(-2px); }
+  a.item:focus-visible { outline:3px solid var(--accent); outline-offset:3px; }
+  .t { font-weight:600; }
+  .d { color:var(--muted); font-size:16px; }
+  @media (prefers-reduced-motion: reduce) { a.item { transition:none; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>الجولة الثانية: ستة اتجاهات</h1>
+  <p class="lead">افتح كل واحد على الجوال والكمبيوتر، وجرّب الفاتح والداكن والألوان من الأزرار فوق. بعدها قول لي أي واحد يعجبك.</p>
+
+  <h2>من Claude (Opus)</h2>
+  <ul>
+    <li><a class="item" href="claude/A-impeccable.html"><span class="t">A — دافئ بألوان غدامس</span><br><span class="d">أقواس، وألوان أحمر وأخضر وأزرق وزعفران. بقيادة impeccable.</span></a></li>
+    <li><a class="item" href="claude/B-taste.html"><span class="t">B — هادي ونظيف بمستوى Linear</span><br><span class="d">أزرق كوبالت وصور حقيقية من بنغازي. بقيادة taste-skill.</span></a></li>
+    <li><a class="item" href="claude/C-uiux.html"><span class="t">C — رسمي وموثوق</span><br><span class="d">كحلي مع كهرماني وخطوط فاصلة. بقيادة ui-ux-pro-max.</span></a></li>
+  </ul>
+
+  <h2>من GPT</h2>
+  <ul>
+    <li><a class="item" href="gpt/A-impeccable.html"><span class="t">A — أزرق ليلي هادي</span><br><span class="d">بقيادة impeccable.</span></a></li>
+    <li><a class="item" href="gpt/B-taste.html"><span class="t">B — رمادي وأزرق فاتح</span><br><span class="d">بقيادة taste-skill.</span></a></li>
+    <li><a class="item" href="gpt/C-uiux.html"><span class="t">C — بني دافئ مع خوخي</span><br><span class="d">بقيادة ui-ux-pro-max.</span></a></li>
+  </ul>
+</main>
+</body>
+</html>

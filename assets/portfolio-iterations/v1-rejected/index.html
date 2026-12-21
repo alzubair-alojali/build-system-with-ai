@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اتجاهات التصميم — alzubair.dev</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root { --ground:#f4f3ef; --ink:#161616; --soft:#e7e5de; --accent:#0b6b4f; }
+  @media (prefers-color-scheme: dark) { :root { --ground:#141414; --ink:#f1efe9; --soft:#222220; --accent:#5fd0a6; } }
+  * { box-sizing:border-box; margin:0; }
+  body { background:var(--ground); color:var(--ink); font:400 18px/1.7 "IBM Plex Sans Arabic", system-ui, sans-serif; }
+  main { max-width:880px; margin-inline:auto; padding:72px 24px 96px; }
+  h1 { font-size:clamp(32px,5vw,52px); line-height:1.15; font-weight:600; margin-block-end:12px; }
+  p.lead { max-width:56ch; margin-block-end:56px; }
+  h2 { font-size:22px; font-weight:600; margin-block:40px 16px; }
+  ol { list-style:none; padding:0; display:grid; gap:12px; }
+  a.item { display:grid; grid-template-columns:auto 1fr; gap:4px 20px; padding:20px 24px; background:var(--soft); color:inherit; text-decoration:none; transition:transform .2s ease; }
+  a.item:hover, a.item:focus-visible { transform:translateX(-6px); }
+  a.item:focus-visible { outline:3px solid var(--accent); outline-offset:3px; }
+  .n { grid-row:span 2; font-size:34px; font-weight:600; color:var(--accent); line-height:1.2; }
+  .t { font-weight:600; }
+  @media (prefers-reduced-motion: reduce) { a.item { transition:none; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>ستة اتجاهات لموقعك</h1>
+  <p class="lead">افتح كل واحد على الجوال وعلى الكمبيوتر، جرّب الوضع الفاتح والداكن وغيّر الألوان من اللوحة الصغيرة في الزاوية. بعدها قول لي أي واحد يعجبك، أو إيش تاخذ من كل واحد.</p>
+
+  <h2>من Claude</h2>
+  <ol>
+    <li><a class="item" href="claude/01-printed.html"><span class="n">1</span><span class="t">المطبوعات</span><span>كل مشروع يظهر كالورقة اللي تطلع من منظومته: فاتورة، ملصق، تذكرة، شهادة.</span></a></li>
+    <li><a class="item" href="claude/02-live-systems.html"><span class="n">2</span><span class="t">منظومات شغّالة</span><span>المنظومات تشتغل قدامك في الصفحة، وتقدر تجربها بنفسك.</span></a></li>
+    <li><a class="item" href="claude/03-name.html"><span class="n">3</span><span class="t">الاسم كمعلم</span><span>اسم «الزبير» بحروف ضخمة هو هيكل الصفحة.</span></a></li>
+  </ol>
+
+  <h2>من GPT</h2>
+  <ol>
+    <li><a class="item" href="gpt/04-chapters.html"><span class="n">4</span><span class="t">فصول ملوّنة</span><span>كل خدمة فصل بلونه الخاص.</span></a></li>
+    <li><a class="item" href="gpt/05-sentence.html"><span class="n">5</span><span class="t">الجملة هي الصفحة</span><span>جملتك الأولى تتحول لهيكل الصفحة كلها.</span></a></li>
+    <li><a class="item" href="gpt/06-dressed.html"><span class="n">6</span><span class="t">بلبس مختلف</span><span>موقع مطوّر بلبس فئة ثانية تماماً.</span></a></li>
+  </ol>
+</main>
+</body>
+</html>

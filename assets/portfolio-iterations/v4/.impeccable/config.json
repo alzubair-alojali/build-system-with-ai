@@ -1,0 +1,26 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-11-17T11:47:32.545Z",
+        "reason": "Agent browser verification at 320, 375, 390, 768, 1024, 1440, 1920px: colored sections have padded wrap children. Horizontal content insets are at least 18px mobile and 28px tablet, with 50-76px section block padding; the client strip has 22-25px child block padding. Static scan misses inherited logical insets."
+      },
+      {
+        "rule": "pulsing-dot",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-11-17T11:47:32.634Z",
+        "reason": "Agent verified the only instance is .typing-dots i, a literal typing indicator inside the AI reply project explanation. It conveys the current simulated response state; it pauses offscreen and obeys the global pause and reduced-motion controls. It is not decorative background activity."
+      }
+    ]
+  }
+}

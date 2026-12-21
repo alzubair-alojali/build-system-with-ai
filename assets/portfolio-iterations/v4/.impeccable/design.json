@@ -1,0 +1,1017 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-17T11:49:28.375991+00:00",
+  "title": "Design System: Alzubair Portfolio v4",
+  "extensions": {
+    "colorMeta": {
+      "studio-bg": {
+        "role": "neutral",
+        "displayName": "Studio Bg",
+        "tonalRamp": [
+          "oklch(15% 0.0023 106.52)",
+          "oklch(26% 0.0043 106.52)",
+          "oklch(38% 0.0056 106.52)",
+          "oklch(49% 0.0066 106.52)",
+          "oklch(61% 0.0066 106.52)",
+          "oklch(72% 0.0056 106.52)",
+          "oklch(84% 0.0036 106.52)",
+          "oklch(95% 0.0013 106.52)"
+        ]
+      },
+      "studio-surface": {
+        "role": "neutral",
+        "displayName": "Studio Surface",
+        "tonalRamp": [
+          "oklch(15% 0.0042 106.63)",
+          "oklch(26% 0.0078 106.63)",
+          "oklch(38% 0.0102 106.63)",
+          "oklch(49% 0.0119 106.63)",
+          "oklch(61% 0.0119 106.63)",
+          "oklch(72% 0.0102 106.63)",
+          "oklch(84% 0.0066 106.63)",
+          "oklch(95% 0.0024 106.63)"
+        ]
+      },
+      "studio-paper": {
+        "role": "neutral",
+        "displayName": "Studio Paper",
+        "tonalRamp": [
+          "oklch(15% 0.0019 95.10)",
+          "oklch(26% 0.0035 95.10)",
+          "oklch(38% 0.0046 95.10)",
+          "oklch(49% 0.0054 95.10)",
+          "oklch(61% 0.0054 95.10)",
+          "oklch(72% 0.0046 95.10)",
+          "oklch(84% 0.0030 95.10)",
+          "oklch(95% 0.0011 95.10)"
+        ]
+      },
+      "studio-ink": {
+        "role": "neutral",
+        "displayName": "Studio Ink",
+        "tonalRamp": [
+          "oklch(15% 0.0072 136.32)",
+          "oklch(26% 0.0134 136.32)",
+          "oklch(38% 0.0175 136.32)",
+          "oklch(49% 0.0206 136.32)",
+          "oklch(61% 0.0206 136.32)",
+          "oklch(72% 0.0175 136.32)",
+          "oklch(84% 0.0113 136.32)",
+          "oklch(95% 0.0041 136.32)"
+        ]
+      },
+      "studio-muted": {
+        "role": "neutral",
+        "displayName": "Studio Muted",
+        "tonalRamp": [
+          "oklch(15% 0.0063 127.08)",
+          "oklch(26% 0.0118 127.08)",
+          "oklch(38% 0.0154 127.08)",
+          "oklch(49% 0.0181 127.08)",
+          "oklch(61% 0.0181 127.08)",
+          "oklch(72% 0.0154 127.08)",
+          "oklch(84% 0.0100 127.08)",
+          "oklch(95% 0.0036 127.08)"
+        ]
+      },
+      "studio-line": {
+        "role": "neutral",
+        "displayName": "Studio Line",
+        "tonalRamp": [
+          "oklch(15% 0.0058 118.15)",
+          "oklch(26% 0.0107 118.15)",
+          "oklch(38% 0.0140 118.15)",
+          "oklch(49% 0.0165 118.15)",
+          "oklch(61% 0.0165 118.15)",
+          "oklch(72% 0.0140 118.15)",
+          "oklch(84% 0.0091 118.15)",
+          "oklch(95% 0.0033 118.15)"
+        ]
+      },
+      "studio-brand": {
+        "role": "primary",
+        "displayName": "Studio Brand",
+        "tonalRamp": [
+          "oklch(15% 0.0196 138.54)",
+          "oklch(26% 0.0365 138.54)",
+          "oklch(38% 0.0477 138.54)",
+          "oklch(49% 0.0561 138.54)",
+          "oklch(61% 0.0561 138.54)",
+          "oklch(72% 0.0477 138.54)",
+          "oklch(84% 0.0309 138.54)",
+          "oklch(95% 0.0112 138.54)"
+        ]
+      },
+      "studio-accent": {
+        "role": "primary",
+        "displayName": "Studio Accent",
+        "tonalRamp": [
+          "oklch(15% 0.0424 81.33)",
+          "oklch(26% 0.0788 81.33)",
+          "oklch(38% 0.1031 81.33)",
+          "oklch(49% 0.1213 81.33)",
+          "oklch(61% 0.1213 81.33)",
+          "oklch(72% 0.1031 81.33)",
+          "oklch(84% 0.0667 81.33)",
+          "oklch(95% 0.0243 81.33)"
+        ]
+      },
+      "studio-soft": {
+        "role": "neutral",
+        "displayName": "Studio Soft",
+        "tonalRamp": [
+          "oklch(15% 0.0067 119.76)",
+          "oklch(26% 0.0124 119.76)",
+          "oklch(38% 0.0162 119.76)",
+          "oklch(49% 0.0191 119.76)",
+          "oklch(61% 0.0191 119.76)",
+          "oklch(72% 0.0162 119.76)",
+          "oklch(84% 0.0105 119.76)",
+          "oklch(95% 0.0038 119.76)"
+        ]
+      },
+      "studio-dark": {
+        "role": "neutral",
+        "displayName": "Studio Dark",
+        "tonalRamp": [
+          "oklch(15% 0.0066 154.47)",
+          "oklch(26% 0.0123 154.47)",
+          "oklch(38% 0.0161 154.47)",
+          "oklch(49% 0.0190 154.47)",
+          "oklch(61% 0.0190 154.47)",
+          "oklch(72% 0.0161 154.47)",
+          "oklch(84% 0.0104 154.47)",
+          "oklch(95% 0.0038 154.47)"
+        ]
+      },
+      "studio-on-dark": {
+        "role": "neutral",
+        "displayName": "Studio On Dark",
+        "tonalRamp": [
+          "oklch(15% 0.0037 100.82)",
+          "oklch(26% 0.0069 100.82)",
+          "oklch(38% 0.0090 100.82)",
+          "oklch(49% 0.0106 100.82)",
+          "oklch(61% 0.0106 100.82)",
+          "oklch(72% 0.0090 100.82)",
+          "oklch(84% 0.0058 100.82)",
+          "oklch(95% 0.0021 100.82)"
+        ]
+      },
+      "mono-bg": {
+        "role": "neutral",
+        "displayName": "Mono Bg",
+        "tonalRamp": [
+          "oklch(15% 0.0009 106.45)",
+          "oklch(26% 0.0017 106.45)",
+          "oklch(38% 0.0022 106.45)",
+          "oklch(49% 0.0026 106.45)",
+          "oklch(61% 0.0026 106.45)",
+          "oklch(72% 0.0022 106.45)",
+          "oklch(84% 0.0015 106.45)",
+          "oklch(95% 0.0005 106.45)"
+        ]
+      },
+      "mono-surface": {
+        "role": "neutral",
+        "displayName": "Mono Surface",
+        "tonalRamp": [
+          "oklch(15% 0.0014 106.48)",
+          "oklch(26% 0.0026 106.48)",
+          "oklch(38% 0.0034 106.48)",
+          "oklch(49% 0.0040 106.48)",
+          "oklch(61% 0.0040 106.48)",
+          "oklch(72% 0.0034 106.48)",
+          "oklch(84% 0.0022 106.48)",
+          "oklch(95% 0.0008 106.48)"
+        ]
+      },
+      "mono-paper": {
+        "role": "neutral",
+        "displayName": "Mono Paper",
+        "tonalRamp": [
+          "oklch(15% 0.0000 89.88)",
+          "oklch(26% 0.0000 89.88)",
+          "oklch(38% 0.0000 89.88)",
+          "oklch(49% 0.0000 89.88)",
+          "oklch(61% 0.0000 89.88)",
+          "oklch(72% 0.0000 89.88)",
+          "oklch(84% 0.0000 89.88)",
+          "oklch(95% 0.0000 89.88)"
+        ]
+      },
+      "mono-ink": {
+        "role": "neutral",
+        "displayName": "Mono Ink",
+        "tonalRamp": [
+          "oklch(15% 0.0014 128.64)",
+          "oklch(26% 0.0026 128.64)",
+          "oklch(38% 0.0034 128.64)",
+          "oklch(49% 0.0040 128.64)",
+          "oklch(61% 0.0040 128.64)",
+          "oklch(72% 0.0034 128.64)",
+          "oklch(84% 0.0022 128.64)",
+          "oklch(95% 0.0008 128.64)"
+        ]
+      },
+      "mono-muted": {
+        "role": "neutral",
+        "displayName": "Mono Muted",
+        "tonalRamp": [
+          "oklch(15% 0.0022 118.05)",
+          "oklch(26% 0.0041 118.05)",
+          "oklch(38% 0.0054 118.05)",
+          "oklch(49% 0.0064 118.05)",
+          "oklch(61% 0.0064 118.05)",
+          "oklch(72% 0.0054 118.05)",
+          "oklch(84% 0.0035 118.05)",
+          "oklch(95% 0.0013 118.05)"
+        ]
+      },
+      "mono-line": {
+        "role": "neutral",
+        "displayName": "Mono Line",
+        "tonalRamp": [
+          "oklch(15% 0.0024 115.72)",
+          "oklch(26% 0.0044 115.72)",
+          "oklch(38% 0.0058 115.72)",
+          "oklch(49% 0.0068 115.72)",
+          "oklch(61% 0.0068 115.72)",
+          "oklch(72% 0.0058 115.72)",
+          "oklch(84% 0.0038 115.72)",
+          "oklch(95% 0.0014 115.72)"
+        ]
+      },
+      "mono-brand": {
+        "role": "primary",
+        "displayName": "Mono Brand",
+        "tonalRamp": [
+          "oklch(15% 0.0039 128.86)",
+          "oklch(26% 0.0073 128.86)",
+          "oklch(38% 0.0096 128.86)",
+          "oklch(49% 0.0112 128.86)",
+          "oklch(61% 0.0112 128.86)",
+          "oklch(72% 0.0096 128.86)",
+          "oklch(84% 0.0062 128.86)",
+          "oklch(95% 0.0022 128.86)"
+        ]
+      },
+      "mono-accent": {
+        "role": "primary",
+        "displayName": "Mono Accent",
+        "tonalRamp": [
+          "oklch(15% 0.0230 118.02)",
+          "oklch(26% 0.0427 118.02)",
+          "oklch(38% 0.0558 118.02)",
+          "oklch(49% 0.0656 118.02)",
+          "oklch(61% 0.0656 118.02)",
+          "oklch(72% 0.0558 118.02)",
+          "oklch(84% 0.0361 118.02)",
+          "oklch(95% 0.0131 118.02)"
+        ]
+      },
+      "mono-soft": {
+        "role": "neutral",
+        "displayName": "Mono Soft",
+        "tonalRamp": [
+          "oklch(15% 0.0057 118.13)",
+          "oklch(26% 0.0106 118.13)",
+          "oklch(38% 0.0138 118.13)",
+          "oklch(49% 0.0163 118.13)",
+          "oklch(61% 0.0163 118.13)",
+          "oklch(72% 0.0138 118.13)",
+          "oklch(84% 0.0089 118.13)",
+          "oklch(95% 0.0033 118.13)"
+        ]
+      },
+      "mono-dark": {
+        "role": "neutral",
+        "displayName": "Mono Dark",
+        "tonalRamp": [
+          "oklch(15% 0.0017 145.43)",
+          "oklch(26% 0.0031 145.43)",
+          "oklch(38% 0.0040 145.43)",
+          "oklch(49% 0.0047 145.43)",
+          "oklch(61% 0.0047 145.43)",
+          "oklch(72% 0.0040 145.43)",
+          "oklch(84% 0.0026 145.43)",
+          "oklch(95% 0.0009 145.43)"
+        ]
+      },
+      "clay-bg": {
+        "role": "neutral",
+        "displayName": "Clay Bg",
+        "tonalRamp": [
+          "oklch(15% 0.0050 84.58)",
+          "oklch(26% 0.0093 84.58)",
+          "oklch(38% 0.0122 84.58)",
+          "oklch(49% 0.0143 84.58)",
+          "oklch(61% 0.0143 84.58)",
+          "oklch(72% 0.0122 84.58)",
+          "oklch(84% 0.0079 84.58)",
+          "oklch(95% 0.0029 84.58)"
+        ]
+      },
+      "clay-surface": {
+        "role": "neutral",
+        "displayName": "Clay Surface",
+        "tonalRamp": [
+          "oklch(15% 0.0071 84.59)",
+          "oklch(26% 0.0131 84.59)",
+          "oklch(38% 0.0172 84.59)",
+          "oklch(49% 0.0202 84.59)",
+          "oklch(61% 0.0202 84.59)",
+          "oklch(72% 0.0172 84.59)",
+          "oklch(84% 0.0111 84.59)",
+          "oklch(95% 0.0040 84.59)"
+        ]
+      },
+      "clay-paper": {
+        "role": "neutral",
+        "displayName": "Clay Paper",
+        "tonalRamp": [
+          "oklch(15% 0.0044 86.83)",
+          "oklch(26% 0.0082 86.83)",
+          "oklch(38% 0.0107 86.83)",
+          "oklch(49% 0.0126 86.83)",
+          "oklch(61% 0.0126 86.83)",
+          "oklch(72% 0.0107 86.83)",
+          "oklch(84% 0.0069 86.83)",
+          "oklch(95% 0.0025 86.83)"
+        ]
+      },
+      "clay-ink": {
+        "role": "neutral",
+        "displayName": "Clay Ink",
+        "tonalRamp": [
+          "oklch(15% 0.0088 133.52)",
+          "oklch(26% 0.0163 133.52)",
+          "oklch(38% 0.0213 133.52)",
+          "oklch(49% 0.0250 133.52)",
+          "oklch(61% 0.0250 133.52)",
+          "oklch(72% 0.0213 133.52)",
+          "oklch(84% 0.0138 133.52)",
+          "oklch(95% 0.0050 133.52)"
+        ]
+      },
+      "clay-muted": {
+        "role": "neutral",
+        "displayName": "Clay Muted",
+        "tonalRamp": [
+          "oklch(15% 0.0120 116.06)",
+          "oklch(26% 0.0222 116.06)",
+          "oklch(38% 0.0290 116.06)",
+          "oklch(49% 0.0342 116.06)",
+          "oklch(61% 0.0342 116.06)",
+          "oklch(72% 0.0290 116.06)",
+          "oklch(84% 0.0188 116.06)",
+          "oklch(95% 0.0068 116.06)"
+        ]
+      },
+      "clay-line": {
+        "role": "neutral",
+        "displayName": "Clay Line",
+        "tonalRamp": [
+          "oklch(15% 0.0081 98.68)",
+          "oklch(26% 0.0151 98.68)",
+          "oklch(38% 0.0197 98.68)",
+          "oklch(49% 0.0232 98.68)",
+          "oklch(61% 0.0232 98.68)",
+          "oklch(72% 0.0197 98.68)",
+          "oklch(84% 0.0127 98.68)",
+          "oklch(95% 0.0046 98.68)"
+        ]
+      },
+      "clay-brand": {
+        "role": "primary",
+        "displayName": "Clay Brand",
+        "tonalRamp": [
+          "oklch(15% 0.0206 125.47)",
+          "oklch(26% 0.0383 125.47)",
+          "oklch(38% 0.0501 125.47)",
+          "oklch(49% 0.0589 125.47)",
+          "oklch(61% 0.0589 125.47)",
+          "oklch(72% 0.0501 125.47)",
+          "oklch(84% 0.0324 125.47)",
+          "oklch(95% 0.0118 125.47)"
+        ]
+      },
+      "clay-accent": {
+        "role": "primary",
+        "displayName": "Clay Accent",
+        "tonalRamp": [
+          "oklch(15% 0.0337 66.66)",
+          "oklch(26% 0.0626 66.66)",
+          "oklch(38% 0.0818 66.66)",
+          "oklch(49% 0.0962 66.66)",
+          "oklch(61% 0.0962 66.66)",
+          "oklch(72% 0.0818 66.66)",
+          "oklch(84% 0.0529 66.66)",
+          "oklch(95% 0.0192 66.66)"
+        ]
+      },
+      "clay-soft": {
+        "role": "neutral",
+        "displayName": "Clay Soft",
+        "tonalRamp": [
+          "oklch(15% 0.0088 106.88)",
+          "oklch(26% 0.0164 106.88)",
+          "oklch(38% 0.0214 106.88)",
+          "oklch(49% 0.0252 106.88)",
+          "oklch(61% 0.0252 106.88)",
+          "oklch(72% 0.0214 106.88)",
+          "oklch(84% 0.0139 106.88)",
+          "oklch(95% 0.0050 106.88)"
+        ]
+      },
+      "clay-dark": {
+        "role": "neutral",
+        "displayName": "Clay Dark",
+        "tonalRamp": [
+          "oklch(15% 0.0121 135.38)",
+          "oklch(26% 0.0224 135.38)",
+          "oklch(38% 0.0293 135.38)",
+          "oklch(49% 0.0345 135.38)",
+          "oklch(61% 0.0345 135.38)",
+          "oklch(72% 0.0293 135.38)",
+          "oklch(84% 0.0190 135.38)",
+          "oklch(95% 0.0069 135.38)"
+        ]
+      },
+      "vinyl-bg": {
+        "role": "neutral",
+        "displayName": "Vinyl Bg",
+        "tonalRamp": [
+          "oklch(15% 0.0016 145.44)",
+          "oklch(26% 0.0030 145.44)",
+          "oklch(38% 0.0040 145.44)",
+          "oklch(49% 0.0047 145.44)",
+          "oklch(61% 0.0047 145.44)",
+          "oklch(72% 0.0040 145.44)",
+          "oklch(84% 0.0026 145.44)",
+          "oklch(95% 0.0009 145.44)"
+        ]
+      },
+      "vinyl-surface": {
+        "role": "neutral",
+        "displayName": "Vinyl Surface",
+        "tonalRamp": [
+          "oklch(15% 0.0029 137.81)",
+          "oklch(26% 0.0053 137.81)",
+          "oklch(38% 0.0070 137.81)",
+          "oklch(49% 0.0082 137.81)",
+          "oklch(61% 0.0082 137.81)",
+          "oklch(72% 0.0070 137.81)",
+          "oklch(84% 0.0045 137.81)",
+          "oklch(95% 0.0016 137.81)"
+        ]
+      },
+      "vinyl-paper": {
+        "role": "neutral",
+        "displayName": "Vinyl Paper",
+        "tonalRamp": [
+          "oklch(15% 0.0046 131.61)",
+          "oklch(26% 0.0086 131.61)",
+          "oklch(38% 0.0112 131.61)",
+          "oklch(49% 0.0132 131.61)",
+          "oklch(61% 0.0132 131.61)",
+          "oklch(72% 0.0112 131.61)",
+          "oklch(84% 0.0073 131.61)",
+          "oklch(95% 0.0026 131.61)"
+        ]
+      },
+      "vinyl-ink": {
+        "role": "neutral",
+        "displayName": "Vinyl Ink",
+        "tonalRamp": [
+          "oklch(15% 0.0047 97.44)",
+          "oklch(26% 0.0087 97.44)",
+          "oklch(38% 0.0114 97.44)",
+          "oklch(49% 0.0134 97.44)",
+          "oklch(61% 0.0134 97.44)",
+          "oklch(72% 0.0114 97.44)",
+          "oklch(84% 0.0074 97.44)",
+          "oklch(95% 0.0027 97.44)"
+        ]
+      },
+      "vinyl-muted": {
+        "role": "neutral",
+        "displayName": "Vinyl Muted",
+        "tonalRamp": [
+          "oklch(15% 0.0069 119.83)",
+          "oklch(26% 0.0128 119.83)",
+          "oklch(38% 0.0168 119.83)",
+          "oklch(49% 0.0197 119.83)",
+          "oklch(61% 0.0197 119.83)",
+          "oklch(72% 0.0168 119.83)",
+          "oklch(84% 0.0109 119.83)",
+          "oklch(95% 0.0039 119.83)"
+        ]
+      },
+      "vinyl-line": {
+        "role": "neutral",
+        "displayName": "Vinyl Line",
+        "tonalRamp": [
+          "oklch(15% 0.0072 125.76)",
+          "oklch(26% 0.0134 125.76)",
+          "oklch(38% 0.0175 125.76)",
+          "oklch(49% 0.0206 125.76)",
+          "oklch(61% 0.0206 125.76)",
+          "oklch(72% 0.0175 125.76)",
+          "oklch(84% 0.0113 125.76)",
+          "oklch(95% 0.0041 125.76)"
+        ]
+      },
+      "vinyl-brand": {
+        "role": "primary",
+        "displayName": "Vinyl Brand",
+        "tonalRamp": [
+          "oklch(15% 0.0288 94.61)",
+          "oklch(26% 0.0535 94.61)",
+          "oklch(38% 0.0700 94.61)",
+          "oklch(49% 0.0823 94.61)",
+          "oklch(61% 0.0823 94.61)",
+          "oklch(72% 0.0700 94.61)",
+          "oklch(84% 0.0453 94.61)",
+          "oklch(95% 0.0165 94.61)"
+        ]
+      },
+      "vinyl-accent": {
+        "role": "primary",
+        "displayName": "Vinyl Accent",
+        "tonalRamp": [
+          "oklch(15% 0.0288 94.61)",
+          "oklch(26% 0.0535 94.61)",
+          "oklch(38% 0.0700 94.61)",
+          "oklch(49% 0.0823 94.61)",
+          "oklch(61% 0.0823 94.61)",
+          "oklch(72% 0.0700 94.61)",
+          "oklch(84% 0.0453 94.61)",
+          "oklch(95% 0.0165 94.61)"
+        ]
+      },
+      "vinyl-soft": {
+        "role": "neutral",
+        "displayName": "Vinyl Soft",
+        "tonalRamp": [
+          "oklch(15% 0.0089 129.29)",
+          "oklch(26% 0.0165 129.29)",
+          "oklch(38% 0.0215 129.29)",
+          "oklch(49% 0.0253 129.29)",
+          "oklch(61% 0.0253 129.29)",
+          "oklch(72% 0.0215 129.29)",
+          "oklch(84% 0.0139 129.29)",
+          "oklch(95% 0.0051 129.29)"
+        ]
+      },
+      "vinyl-dark": {
+        "role": "neutral",
+        "displayName": "Vinyl Dark",
+        "tonalRamp": [
+          "oklch(15% 0.0037 132.72)",
+          "oklch(26% 0.0068 132.72)",
+          "oklch(38% 0.0089 132.72)",
+          "oklch(49% 0.0105 132.72)",
+          "oklch(61% 0.0105 132.72)",
+          "oklch(72% 0.0089 132.72)",
+          "oklch(84% 0.0058 132.72)",
+          "oklch(95% 0.0021 132.72)"
+        ]
+      },
+      "vinyl-on-dark": {
+        "role": "neutral",
+        "displayName": "Vinyl On Dark",
+        "tonalRamp": [
+          "oklch(15% 0.0047 97.44)",
+          "oklch(26% 0.0087 97.44)",
+          "oklch(38% 0.0114 97.44)",
+          "oklch(49% 0.0134 97.44)",
+          "oklch(61% 0.0134 97.44)",
+          "oklch(72% 0.0114 97.44)",
+          "oklch(84% 0.0074 97.44)",
+          "oklch(95% 0.0027 97.44)"
+        ]
+      },
+      "case-olive-bg": {
+        "role": "neutral",
+        "displayName": "Case Olive Bg",
+        "tonalRamp": [
+          "oklch(15% 0.0071 118.95)",
+          "oklch(26% 0.0132 118.95)",
+          "oklch(38% 0.0173 118.95)",
+          "oklch(49% 0.0204 118.95)",
+          "oklch(61% 0.0204 118.95)",
+          "oklch(72% 0.0173 118.95)",
+          "oklch(84% 0.0112 118.95)",
+          "oklch(95% 0.0041 118.95)"
+        ]
+      },
+      "case-olive-brand": {
+        "role": "primary",
+        "displayName": "Case Olive Brand",
+        "tonalRamp": [
+          "oklch(15% 0.0223 133.44)",
+          "oklch(26% 0.0414 133.44)",
+          "oklch(38% 0.0541 133.44)",
+          "oklch(49% 0.0636 133.44)",
+          "oklch(61% 0.0636 133.44)",
+          "oklch(72% 0.0541 133.44)",
+          "oklch(84% 0.0350 133.44)",
+          "oklch(95% 0.0127 133.44)"
+        ]
+      },
+      "case-olive-soft": {
+        "role": "neutral",
+        "displayName": "Case Olive Soft",
+        "tonalRamp": [
+          "oklch(15% 0.0107 123.33)",
+          "oklch(26% 0.0200 123.33)",
+          "oklch(38% 0.0261 123.33)",
+          "oklch(49% 0.0307 123.33)",
+          "oklch(61% 0.0307 123.33)",
+          "oklch(72% 0.0261 123.33)",
+          "oklch(84% 0.0169 123.33)",
+          "oklch(95% 0.0061 123.33)"
+        ]
+      },
+      "case-olive-text": {
+        "role": "neutral",
+        "displayName": "Case Olive Text",
+        "tonalRamp": [
+          "oklch(15% 0.0126 137.19)",
+          "oklch(26% 0.0234 137.19)",
+          "oklch(38% 0.0306 137.19)",
+          "oklch(49% 0.0360 137.19)",
+          "oklch(61% 0.0360 137.19)",
+          "oklch(72% 0.0306 137.19)",
+          "oklch(84% 0.0198 137.19)",
+          "oklch(95% 0.0072 137.19)"
+        ]
+      },
+      "case-blue-bg": {
+        "role": "neutral",
+        "displayName": "Case Blue Bg",
+        "tonalRamp": [
+          "oklch(15% 0.0027 228.86)",
+          "oklch(26% 0.0049 228.86)",
+          "oklch(38% 0.0065 228.86)",
+          "oklch(49% 0.0076 228.86)",
+          "oklch(61% 0.0076 228.86)",
+          "oklch(72% 0.0065 228.86)",
+          "oklch(84% 0.0042 228.86)",
+          "oklch(95% 0.0015 228.86)"
+        ]
+      },
+      "case-blue-brand": {
+        "role": "primary",
+        "displayName": "Case Blue Brand",
+        "tonalRamp": [
+          "oklch(15% 0.0164 229.08)",
+          "oklch(26% 0.0305 229.08)",
+          "oklch(38% 0.0398 229.08)",
+          "oklch(49% 0.0469 229.08)",
+          "oklch(61% 0.0469 229.08)",
+          "oklch(72% 0.0398 229.08)",
+          "oklch(84% 0.0258 229.08)",
+          "oklch(95% 0.0094 229.08)"
+        ]
+      },
+      "case-blue-soft": {
+        "role": "neutral",
+        "displayName": "Case Blue Soft",
+        "tonalRamp": [
+          "oklch(15% 0.0059 230.93)",
+          "oklch(26% 0.0110 230.93)",
+          "oklch(38% 0.0144 230.93)",
+          "oklch(49% 0.0170 230.93)",
+          "oklch(61% 0.0170 230.93)",
+          "oklch(72% 0.0144 230.93)",
+          "oklch(84% 0.0093 230.93)",
+          "oklch(95% 0.0034 230.93)"
+        ]
+      },
+      "case-blue-text": {
+        "role": "neutral",
+        "displayName": "Case Blue Text",
+        "tonalRamp": [
+          "oklch(15% 0.0121 229.69)",
+          "oklch(26% 0.0225 229.69)",
+          "oklch(38% 0.0295 229.69)",
+          "oklch(49% 0.0347 229.69)",
+          "oklch(61% 0.0347 229.69)",
+          "oklch(72% 0.0295 229.69)",
+          "oklch(84% 0.0191 229.69)",
+          "oklch(95% 0.0069 229.69)"
+        ]
+      },
+      "case-sand-bg": {
+        "role": "neutral",
+        "displayName": "Case Sand Bg",
+        "tonalRamp": [
+          "oklch(15% 0.0066 83.06)",
+          "oklch(26% 0.0123 83.06)",
+          "oklch(38% 0.0161 83.06)",
+          "oklch(49% 0.0189 83.06)",
+          "oklch(61% 0.0189 83.06)",
+          "oklch(72% 0.0161 83.06)",
+          "oklch(84% 0.0104 83.06)",
+          "oklch(95% 0.0038 83.06)"
+        ]
+      },
+      "case-sand-brand": {
+        "role": "primary",
+        "displayName": "Case Sand Brand",
+        "tonalRamp": [
+          "oklch(15% 0.0201 76.62)",
+          "oklch(26% 0.0373 76.62)",
+          "oklch(38% 0.0488 76.62)",
+          "oklch(49% 0.0574 76.62)",
+          "oklch(61% 0.0574 76.62)",
+          "oklch(72% 0.0488 76.62)",
+          "oklch(84% 0.0316 76.62)",
+          "oklch(95% 0.0115 76.62)"
+        ]
+      },
+      "case-sand-soft": {
+        "role": "neutral",
+        "displayName": "Case Sand Soft",
+        "tonalRamp": [
+          "oklch(15% 0.0123 82.90)",
+          "oklch(26% 0.0229 82.90)",
+          "oklch(38% 0.0299 82.90)",
+          "oklch(49% 0.0352 82.90)",
+          "oklch(61% 0.0352 82.90)",
+          "oklch(72% 0.0299 82.90)",
+          "oklch(84% 0.0194 82.90)",
+          "oklch(95% 0.0070 82.90)"
+        ]
+      },
+      "case-sand-text": {
+        "role": "neutral",
+        "displayName": "Case Sand Text",
+        "tonalRamp": [
+          "oklch(15% 0.0098 73.34)",
+          "oklch(26% 0.0182 73.34)",
+          "oklch(38% 0.0238 73.34)",
+          "oklch(49% 0.0280 73.34)",
+          "oklch(61% 0.0280 73.34)",
+          "oklch(72% 0.0238 73.34)",
+          "oklch(84% 0.0154 73.34)",
+          "oklch(95% 0.0056 73.34)"
+        ]
+      },
+      "process-muted": {
+        "role": "neutral",
+        "displayName": "Process Muted",
+        "tonalRamp": [
+          "oklch(15% 0.0076 134.12)",
+          "oklch(26% 0.0142 134.12)",
+          "oklch(38% 0.0185 134.12)",
+          "oklch(49% 0.0218 134.12)",
+          "oklch(61% 0.0218 134.12)",
+          "oklch(72% 0.0185 134.12)",
+          "oklch(84% 0.0120 134.12)",
+          "oklch(95% 0.0044 134.12)"
+        ]
+      },
+      "process-line": {
+        "role": "neutral",
+        "displayName": "Process Line",
+        "tonalRamp": [
+          "oklch(15% 0.0100 133.74)",
+          "oklch(26% 0.0186 133.74)",
+          "oklch(38% 0.0243 133.74)",
+          "oklch(49% 0.0286 133.74)",
+          "oklch(61% 0.0286 133.74)",
+          "oklch(72% 0.0243 133.74)",
+          "oklch(84% 0.0157 133.74)",
+          "oklch(95% 0.0057 133.74)"
+        ]
+      },
+      "process-accent": {
+        "role": "primary",
+        "displayName": "Process Accent",
+        "tonalRamp": [
+          "oklch(15% 0.0250 113.88)",
+          "oklch(26% 0.0464 113.88)",
+          "oklch(38% 0.0606 113.88)",
+          "oklch(49% 0.0713 113.88)",
+          "oklch(61% 0.0713 113.88)",
+          "oklch(72% 0.0606 113.88)",
+          "oklch(84% 0.0392 113.88)",
+          "oklch(95% 0.0143 113.88)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Hero display",
+        "purpose": "Centered hero headline; responsive sizes are documented in DESIGN.md."
+      },
+      "body": {
+        "displayName": "Arabic reading text",
+        "purpose": "Base text; paragraphs adapt to their component and breakpoint."
+      },
+      "label-small": {
+        "displayName": "Supporting label",
+        "purpose": "12px minimum for supporting and illustrative labels; container reflow preserves this floor."
+      }
+    },
+    "shadows": [
+      {
+        "name": "floating-interface",
+        "value": "0 12px 35px -18px #18291945",
+        "purpose": "Floating interface only."
+      },
+      {
+        "name": "floating-vinyl",
+        "value": "0 15px 40px -20px #0009",
+        "purpose": "Floating vinyl only."
+      },
+      {
+        "name": "product-demo",
+        "value": "0 10px 30px -22px #1c261c60",
+        "purpose": "Product demo only."
+      },
+      {
+        "name": "device",
+        "value": "0 14px 24px -17px #15231e77",
+        "purpose": "Device only."
+      },
+      {
+        "name": "planning-sheet",
+        "value": "0 16px 32px -20px #000a",
+        "purpose": "Planning sheet only."
+      },
+      {
+        "name": "store-receipt",
+        "value": "0 12px 20px -15px #15251a55",
+        "purpose": "Store receipt only."
+      },
+      {
+        "name": "mobile-menu",
+        "value": "0 18px 22px -22px #0005",
+        "purpose": "Mobile menu only."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(.16,1,.3,1)",
+        "purpose": "Shared interface easing."
+      },
+      {
+        "name": "button-lift",
+        "value": "transform .3s cubic-bezier(.16,1,.3,1)",
+        "purpose": "Two-pixel hover lift."
+      },
+      {
+        "name": "scene-advance",
+        "value": "3600ms",
+        "purpose": "Visible automatic case phases; manual selection holds."
+      },
+      {
+        "name": "process-advance",
+        "value": "8000ms",
+        "purpose": "Visible automatic process steps; manual selection holds."
+      },
+      {
+        "name": "sheet-build",
+        "value": ".7s cubic-bezier(.16,1,.3,1)",
+        "purpose": "Authored planning-document reveal."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "wide-min",
+        "value": "1600px"
+      },
+      {
+        "name": "compact-max",
+        "value": "1150px"
+      },
+      {
+        "name": "tablet-max",
+        "value": "900px"
+      },
+      {
+        "name": "mobile-max",
+        "value": "680px"
+      },
+      {
+        "name": "narrow-max",
+        "value": "375px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Compact contact or primary action.",
+      "html": "<button class=\"ds-button-primary\" dir=\"rtl\">خلّينا نحكي</button>",
+      "css": ".ds-button-primary{font-family:var(--body,\"IBM Plex Sans Arabic\",sans-serif);display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:52px;padding:12px 23px;border:0;border-radius:8px;font-size:16px;font-weight:600;line-height:1.5;background:var(--brand,#3b5234);color:var(--bg,#f7f7f2);cursor:pointer;transition:background .25s,transform .3s cubic-bezier(.16,1,.3,1)}.ds-button-primary:hover{transform:translateY(-2px)}.ds-button-primary:active{transform:translateY(0)}.ds-button-primary:focus-visible{outline:3px solid var(--brand,#3b5234);outline-offset:5px;border-radius:4px}"
+    },
+    {
+      "name": "Accent button",
+      "kind": "button",
+      "refersTo": "button-accent",
+      "description": "Compact contact or primary action.",
+      "html": "<button class=\"ds-button-accent\" dir=\"rtl\">خلّينا نحكي</button>",
+      "css": ".ds-button-accent{font-family:var(--body,\"IBM Plex Sans Arabic\",sans-serif);display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:52px;padding:12px 23px;border:0;border-radius:8px;font-size:16px;font-weight:600;line-height:1.5;background:var(--accent,#e9b95f);color:#22291f;cursor:pointer;transition:background .25s,transform .3s cubic-bezier(.16,1,.3,1)}.ds-button-accent:hover{transform:translateY(-2px)}.ds-button-accent:active{transform:translateY(0)}.ds-button-accent:focus-visible{outline:3px solid var(--brand,#3b5234);outline-offset:5px;border-radius:4px}"
+    },
+    {
+      "name": "Work filter",
+      "kind": "chip",
+      "refersTo": "filter-selected",
+      "description": "Selected project-category control.",
+      "html": "<button class=\"ds-filter\" aria-pressed=\"true\" dir=\"rtl\">الكل</button>",
+      "css": ".ds-filter{font-family:var(--body,\"IBM Plex Sans Arabic\",sans-serif);font-size:13px;padding:7px 16px;border:0;border-radius:6px;min-height:38px;background:transparent;color:var(--ink,#22291f);cursor:pointer}.ds-filter[aria-pressed=true]{background:var(--soft,#e6eadc);color:var(--brand,#3b5234)}.ds-filter:focus-visible{outline:3px solid var(--brand,#3b5234);outline-offset:5px;border-radius:4px}"
+    },
+    {
+      "name": "Demo card",
+      "kind": "card",
+      "refersTo": "demo-card",
+      "description": "Paper surface for a small working example.",
+      "html": "<div class=\"ds-card\" dir=\"rtl\"><strong>مثال توضيحي</strong><p>موعدك، واضح ومرتب.</p></div>",
+      "css": ".ds-card{font-family:var(--body,\"IBM Plex Sans Arabic\",sans-serif);background:var(--paper,#fffefa);color:var(--ink,#22291f);padding:17px;border-radius:var(--radius,14px);min-height:240px;box-shadow:0 10px 30px -22px #1c261c60}.ds-card p{color:var(--muted,#61665b);font-size:14px;line-height:1.8}@media(max-width:680px){.ds-card{min-height:280px;padding:12px}}@media(max-width:375px){.ds-card{padding:10px}}"
+    },
+    {
+      "name": "Header links",
+      "kind": "nav",
+      "refersTo": "",
+      "description": "Fine underline navigation in Arabic RTL.",
+      "html": "<nav class=\"ds-nav\" dir=\"rtl\"><a href=\"#work\">شغلي</a><a href=\"#about\">عنّي</a></nav>",
+      "css": ".ds-nav{font-family:var(--body,\"IBM Plex Sans Arabic\",sans-serif);display:flex;gap:32px;font-size:14px;color:var(--ink,#22291f)}.ds-nav a{position:relative;padding:10px 0;text-decoration:none;color:inherit}.ds-nav a:after{content:\"\";position:absolute;bottom:3px;right:0;width:0;height:2px;background:var(--brand,#3b5234);transition:width .25s}.ds-nav a:hover:after{width:100%}.ds-nav a:focus-visible{outline:3px solid var(--brand,#3b5234);outline-offset:5px;border-radius:4px}"
+    },
+    {
+      "name": "Circular icon button",
+      "kind": "button",
+      "refersTo": "",
+      "description": "Motion or menu control with a fine border.",
+      "html": "<button class=\"ds-icon-button\" aria-label=\"إيقاف الحركة\"><svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\"><path d=\"M8 5v14M16 5v14\"/></svg></button>",
+      "css": ".ds-icon-button{width:42px;height:42px;display:grid;place-content:center;border:1px solid var(--line,#d9dcd0);border-radius:50%;background:transparent;color:var(--ink,#22291f);cursor:pointer;transition:background .2s}.ds-icon-button:hover{background:var(--surface,#eeeee5)}.ds-icon-button:focus-visible{outline:3px solid var(--brand,#3b5234);outline-offset:5px;border-radius:4px}"
+    },
+    {
+      "name": "Direction selector",
+      "kind": "custom",
+      "description": "Four comparison options become a two-row mobile grid.",
+      "html": "<div class=\"ds-directions\"><button aria-pressed=\"true\">Studio</button><button aria-pressed=\"false\">Mono</button><button aria-pressed=\"false\">Clay</button><button aria-pressed=\"false\">Vinyl</button></div>",
+      "css": ".ds-directions{display:flex;gap:5px;background:var(--ink,#22291f);color:var(--bg,#f7f7f2);padding:8px}.ds-directions button{display:flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;padding:5px 12px;border:0;border-radius:6px;font:400 12px/1.8 var(--body,\"IBM Plex Sans Arabic\",sans-serif);color:inherit;background:transparent;min-height:33px;cursor:pointer}.ds-directions button[aria-pressed=true]{background:var(--bg,#f7f7f2);color:var(--ink,#22291f)}.ds-directions button:hover{background:color-mix(in srgb,var(--bg,#f7f7f2) 15%,transparent)}.ds-directions button[aria-pressed=true]:hover{background:var(--bg,#f7f7f2)}.ds-directions button:focus-visible{outline:3px solid var(--brand,#3b5234);outline-offset:5px;border-radius:4px}@media(max-width:680px){.ds-directions{display:grid;grid-template-columns:1fr 1fr;gap:3px;max-width:420px}.ds-directions button{min-height:34px}}"
+    },
+    {
+      "name": "Process step selector",
+      "kind": "custom",
+      "description": "Five readable manual steps wrap into a three-column mobile grid.",
+      "html": "<div class=\"ds-process\" dir=\"rtl\"><button aria-pressed=\"true\"><span>01</span>Step 1</button><button aria-pressed=\"false\"><span>02</span>Step 2</button><button aria-pressed=\"false\"><span>03</span>Step 3</button><button aria-pressed=\"false\"><span>04</span>Step 4</button><button aria-pressed=\"false\"><span>05</span>Step 5</button></div>",
+      "css": ".ds-process{display:flex;gap:12px;background:var(--dark,#202a23);padding:15px 12px}.ds-process button{display:flex;gap:9px;align-items:center;padding:8px 6px;white-space:nowrap;border:0;background:transparent;color:var(--process-muted,#b7c0b2);font:400 14px/1.8 var(--body,\"IBM Plex Sans Arabic\",sans-serif);cursor:pointer;transition:color .3s}.ds-process button>span{font-family:var(--heading,\"Readex Pro\",sans-serif);font-size:12px;border:1px solid var(--process-line,#4c5646);width:30px;height:30px;border-radius:50%;display:grid;place-content:center}.ds-process button[aria-pressed=true]{color:var(--process-accent,#d7dea8)}.ds-process button[aria-pressed=true]>span{background:var(--process-accent,#d7dea8);color:var(--dark,#202a23);border-color:var(--process-accent,#d7dea8)}.ds-process button:focus-visible{outline:3px solid var(--brand,#3b5234);outline-offset:5px;border-radius:4px}@media(max-width:680px){.ds-process{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 6px;padding:16px 12px}.ds-process button{flex-direction:column;font-size:12px;min-width:0;padding:7px 3px;gap:7px;line-height:1.55}.ds-process button>span{width:27px;height:27px}.ds-process button:nth-of-type(4){grid-column:1}.ds-process button:nth-of-type(5){grid-column:2}}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Portrait and working interfaces",
+    "overview": "A centered portrait and working interfaces establish a personal, practical Arabic portfolio. Quiet paper surfaces, olive accents, restrained corners, and fine rules frame the live examples. Readex Pro headings pair with IBM Plex Sans Arabic body text in an RTL document.\n\nStudio, mono, clay, and vinyl are implemented comparison directions. Their shared geometry and behavior are the system recorded here; none is the user’s confirmed final identity. The descriptive north star below summarizes the shipped composition rather than declaring a selected catalog world.",
+    "keyCharacteristics": [
+      "Arabic RTL with proportioned heading and body faces.",
+      "Portrait cutouts paired with live HTML demonstrations.",
+      "Fine separators and compact rounded controls.",
+      "Four coordinated palette and portrait directions.",
+      "Visible-only explanatory motion with manual control."
+    ],
+    "rules": [
+      {
+        "name": "The Coordinated Direction Rule",
+        "body": "Switch portrait and shared semantic palette together; preserve component geometry across the four comparison directions.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two Arabic Voices Rule",
+        "body": "Use Readex Pro for display and headings, IBM Plex Sans Arabic for reading text and controls.",
+        "section": "typography"
+      },
+      {
+        "name": "The Local Lift Rule",
+        "body": "Reserve soft shadows for floating interface examples, physical previews, and the planning sheet; ordinary page sections use tonal changes and rules.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Readable Label Rule",
+        "body": "Keep labels at or above 12px, including illustrative interfaces; grow or reflow the container instead of shrinking text.",
+        "section": "typography"
+      }
+    ],
+    "dos": [
+      "Do preserve RTL reading order and logical spacing.",
+      "Do use the direction’s semantic colors for shared components.",
+      "Do retain visible focus, pressed states, manual scene steps, and the motion switch.",
+      "Do keep service content in normal document flow.",
+      "Do reflow comparison controls, process steps, and miniature art around readable labels."
+    ],
+    "donts": [
+      "Don’t treat an exploratory portrait direction as the user’s selected identity.",
+      "Don’t rasterize the live interface cards or cover the face with them on mobile.",
+      "Don’t shrink any interface or illustration label below 12px; reflow its container instead.",
+      "Don’t replace real project imagery or the documentary about photo with fabricated evidence."
+    ]
+  }
+}
