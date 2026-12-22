@@ -70,7 +70,7 @@ grill-with-docs → to-spec → to-tickets → implement → code-review → ret
 
 - **البرومبتات أمثلة.** مكتوبة على مشروع الورشة (دفتر الديون للمحلات). غيّر الوصف على مشروعك، وخلّي أسماء الـ skills والملفات كيف ما هي.
 - **البرومبتات بالإنجليزي** باش أسماء الـ skills والملفات تبقى واضحة. لو تحب تكتب بالعربي اكتب، الـ agent يفهم.
-- **اذكر اسم الـ skill صراحة.** أغلب الـ skills هذي ما تشتغلش بروحها، لازم إنت تطلبها باسمها. في Claude Code ابدا البرومبت بعلامة `/` وبعدها اسم الـ skill، كيف `/grill-with-docs`، وهكي مكتوبة كل الأمثلة هنا. لو الـ agent متاعك ما يعرفش العلامة هذي، اكتب له اسمها في جملة: `Use the grill-with-docs skill`.
+- **اذكر اسم الـ skill صراحة.** أغلب الـ skills هذي ما تشتغلش بروحها، لازم إنت تطلبها باسمها. في Claude Code ابدا البرومبت بعلامة `/` وبعدها اسم الـ skill، كيف `/grill-with-docs`، وهكي مكتوبة كل الأمثلة هنا. لو الـ agent متاعك ما يعرفش العلامة هذي، اكتب له اسم الـ skill داخل البرومبت.
 - **الـ agent هو اللي يشغّل الـ commands.** إنت تقرا شن حا يدير وتوافق. الـ commands القليلة اللي في هذا الملف مرجع بس، مش لازم تكتبها بيدك.
 
 ---
@@ -328,7 +328,7 @@ The design is approved. Save the final page as design/final.html, and write DESI
 برومبت طريقة الـ subagents:
 
 ```text
-Implement the tickets of this phase one at a time, blockers first. Give each ticket to a subagent with a fresh context, review its diff when it reports back, and make one commit per ticket.
+/implement the tickets of this phase one at a time, blockers first. Give each ticket to a subagent with a fresh context, review its diff when it reports back, and make one commit per ticket.
 ```
 
 **لو الـ AI خرّب حاجة:** ما تحاولش تصلّح فوق الخراب. ارجع لآخر commit وعاود الـ ticket.
@@ -674,6 +674,12 @@ I have a new Ubuntu VPS and SSH access. Walk me through deploying this app on it
 |---|---|---|
 | Context7 | تعطي الـ agent الـ docs المحدّثة للمكتبات، باش ما يخترعش APIs | [context7.com](https://context7.com) |
 | Playwright | تعطي الـ agent browser خاص به، يفتح التطبيق ويفحصه | [GitHub](https://github.com/microsoft/playwright-mcp) |
+
+### الكتابة بالصوت
+
+| الأداة | شن تدير | الرابط |
+|---|---|---|
+| Wispr Flow | تحكي البرومبت بالصوت، وهو يكتبه في أي برنامج مفتوح قدامك | [wisprflow.ai](https://wisprflow.ai) |
 
 ### الأساسيات والنشر
 

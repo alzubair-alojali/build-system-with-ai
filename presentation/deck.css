@@ -680,6 +680,10 @@ html[data-break] .foot { visibility: hidden; }
 .kit { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; width: 1728px; margin-top: 40px; text-align: start; }
 .kit > div { padding: 34px 36px 34px; border-radius: 36px; }
 .kit h3 { font-size: 32px; font-weight: 700; padding-bottom: 18px; margin-bottom: 20px; border-bottom: 1.5px solid var(--line); }
+.kit > .wide { grid-column: 1 / -1; display: flex; align-items: center; gap: 44px; padding: 14px 36px; }
+.kit .wide h3 { padding: 0 0 0 44px; margin: 0; border: 0; border-left: 1.5px solid var(--line); }
+.kit .wide .sq { overflow: hidden; }
+.kit .wide img { width: 100%; height: 100%; }
 .tool { display: flex; align-items: center; gap: 20px; padding: 14px 0; }
 .tool .sq { width: 88px; height: 88px; background: var(--bg); box-shadow: 0 0 0 1.5px var(--line); }
 .tool b { display: block; font-size: 34px; font-weight: 700; line-height: 1.35; }
