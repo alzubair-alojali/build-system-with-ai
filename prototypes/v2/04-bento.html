@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الاتجاه 4 · بلاطات</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@300;400;500;700;800&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="deck.css">
+<style>
+/* Direction 4 · بلاطات (Bento) — cool grey, white tiles, one coral.
+   Every slide is a grid of tiles and every tile carries one small loop. */
+:root {
+  --bg: #e6e9ee; --ink: #0f1216; --muted: #59606b; --faint: #8b929e; --line: #d5dae2; --tile: #ffffff; --dark: #0f1216;
+  --accent: #ff5a3c; --accent-soft: #ffe7e1; --on-accent: #2a0a03;
+  --f-b: "Noto Kufi Arabic", system-ui, sans-serif; --f-en: "Space Grotesk", system-ui, sans-serif;
+}
+.stage { font-family: var(--f-b); font-size: 29px; line-height: 1.6; }
+
+.foot { position: absolute; inset: auto 60px 34px; z-index: 5; display: flex; align-items: center; justify-content: space-between; font-size: 19px; color: var(--muted); }
+.foot .en b { color: var(--ink); }
+.foot .track-bar { flex: 1; height: 4px; margin: 0 28px; border-radius: 99px; background: var(--line); position: relative; overflow: hidden; }
+.foot .track-bar::after { content: ""; position: absolute; inset: 0; background: var(--accent); transform-origin: right; transform: scaleX(var(--deck-progress, 0)); transition: transform .4s var(--ease-io); }
+
+.bento { position: absolute; inset: 56px 56px 86px; display: grid; grid-template-columns: repeat(12, 1fr); grid-template-rows: repeat(6, 1fr); gap: 20px; }
+.tile { position: relative; overflow: hidden; border-radius: 38px; background: var(--tile); padding: 36px 42px; display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+.tile.dark { background: var(--dark); color: #fff; }
+.tile.hot { background: var(--accent); color: var(--on-accent); }
+.tile.mid { align-items: center; justify-content: center; text-align: center; }
+.is-active .tile.pop { animation-duration: .5s; }
+.kicker { font-size: 24px; font-weight: 500; color: var(--accent); }
+.h { font-weight: 800; font-size: 60px; line-height: 1.35; }
+.label { font-size: 22px; color: var(--muted); }
+.dark .label { color: #9aa1ad; }
+.big { font-weight: 700; font-size: 40px; line-height: 1.35; }
+.tile > .ico { width: 44px; height: 44px; color: var(--accent); margin-bottom: auto; }
+
+/* ---------- 1 · title ---------- */
+.s-title h1 { font-weight: 800; font-size: 90px; line-height: 1.42; margin-top: auto; }
+.s-title h1 em { font-style: normal; display: block; color: var(--accent); }
+.slots { position: relative; flex: 1; width: 100%; }
+.slot { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 26px;
+  font-family: var(--f-en); font-size: 34px; font-weight: 500; opacity: 0; animation: cyc 16.8s linear infinite; animation-delay: calc(var(--n) * 1.4s); }
+.slot .logo { width: 150px; height: 150px; }
+@keyframes cyc { 0% { opacity: 0; transform: translateY(46px) scale(.82); } 1.4% { opacity: 1; transform: none; } 7% { opacity: 1; transform: none; }
+  8.33% { opacity: 0; transform: translateY(-46px) scale(.82); } 100% { opacity: 0; } }
+.clock { width: 104px; height: 104px; border-radius: 50%; border: 6px solid currentColor; position: relative; margin-bottom: 20px; }
+.clock::before, .clock::after { content: ""; position: absolute; left: 50%; bottom: 50%; width: 6px; margin-left: -3px; border-radius: 99px; background: currentColor; transform-origin: 50% 100%; }
+.clock::before { height: 34px; animation: spin 3s linear infinite; }
+.clock::after { height: 22px; animation: spin 36s linear infinite; }
+.tile > .qrbox { width: 140px; height: 140px; color: var(--ink); margin-bottom: 12px; }
+
+/* ---------- 2 · the core idea ---------- */
+.q { font-weight: 300; font-size: 92px; line-height: 1.42; color: var(--muted); margin: auto 0; }
+.q strong { display: block; color: var(--ink); font-weight: 800; }
+.hl { position: relative; display: inline-block; padding: 0 .22em; z-index: 0; }
+.hl::before { content: ""; position: absolute; inset: .16em 0 .02em; border-radius: 22px; background: var(--accent); z-index: -1;
+  transform: scaleX(0); transform-origin: right; transition: transform .38s var(--ease-io) .12s; }
+.on .hl::before { transform: none; }
+.s-idea .tile.ask { flex-direction: row; align-items: center; gap: 28px; font-weight: 800; font-size: 54px; transition-timing-function: var(--spring); }
+.s-idea .ask .badge { width: 120px; height: 120px; border-radius: 30px; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; flex: none; }
+.s-idea .ask .ico { width: 62px; height: 62px; }
+
+/* ---------- 3 · tools ---------- */
+.cat { font-family: var(--f-en); font-weight: 700; font-size: 34px; direction: ltr; text-align: right; }
+.apps { display: flex; gap: 34px; margin: auto 0 0; }
+.app { text-align: center; font-family: var(--f-en); font-size: 24px; font-weight: 500; direction: ltr; }
+.app i.box { display: grid; place-items: center; width: 116px; height: 116px; border-radius: 30px; background: var(--bg); color: var(--ink); margin: 0 auto 12px;
+  animation: bob 4s ease-in-out infinite; animation-delay: calc(var(--n) * -.37s); transition: background .3s; }
+.app .logo { width: 62px; height: 62px; }
+.s-tools .tile { transition: opacity .3s, background .3s, color .3s; }
+.s-tools[data-at="1"] .tile:not(.agents):not(.head) { opacity: .4; }
+.s-tools[data-at="1"] .agents { background: var(--dark); color: #fff; }
+.s-tools[data-at="1"] .agents .box { background: #fff; }
+.note { position: absolute; inset: 34px auto auto 42px; display: inline-flex; align-items: center; height: 60px; padding: 0 28px; border-radius: 999px;
+  background: var(--accent); color: var(--on-accent); font-size: 26px; font-weight: 700; }
+
+/* ---------- 4 · the workflow map ---------- */
+.s-map .head { flex-direction: row; align-items: center; justify-content: space-between; padding: 0 42px; }
+.map { grid-area: 2 / 1 / 7 / 13; position: relative; display: grid; grid-template-rows: 1fr 1fr; gap: 20px; }
+.track { justify-content: center; padding: 26px 42px; }
+.tl { display: inline-flex; align-items: center; gap: 12px; font-size: 25px; font-weight: 500; color: var(--muted); margin-bottom: 18px; }
+.tl .ico { width: 26px; height: 26px; color: var(--accent); animation: spin 6s linear infinite; }
+.nodes { list-style: none; position: relative; display: grid; grid-template-columns: repeat(5, 1fr); text-align: center; }
+.nodes::before { content: ""; position: absolute; inset: 46px 172px auto; height: 3px; --flow: #bcc3ce;
+  background: repeating-linear-gradient(90deg, var(--flow) 0 12px, transparent 12px 24px); background-size: 24px 100%; animation: march .9s linear infinite; }
+.dot { position: relative; display: grid; place-items: center; width: 94px; height: 94px; margin: 0 auto 10px; border-radius: 26px; background: var(--bg); color: var(--muted);
+  transition: background .3s, color .3s; }
+.dot .ico { width: 42px; height: 42px; }
+.nodes b { display: block; font-family: var(--f-en); font-weight: 500; font-size: 28px; color: var(--muted); transition: color .3s; }
+.nodes b.ar { font-family: var(--f-b); font-weight: 700; font-size: 28px; }
+.nodes small { display: block; font-size: 19px; color: var(--faint); line-height: 1.3; }
+.nodes li.is-done .dot { background: var(--accent-soft); color: var(--accent); }
+.nodes li.is-done b { color: var(--ink); }
+.nodes li.is-here .dot { background: var(--accent); color: var(--on-accent); }
+.nodes li.is-here b { color: var(--ink); font-weight: 700; }
+.frame { border-radius: 34px; border: 3.5px solid var(--ink); z-index: 2; transition-timing-function: var(--spring), var(--ease-io), var(--ease-io), linear; }
+
+/* ---------- 5 · stage opener ---------- */
+.s-stage .num { font-family: var(--f-en); font-weight: 700; font-size: 46px; direction: ltr; text-align: right; opacity: .55; }
+.s-stage .num b { opacity: 1; }
+.s-stage h2 { font-weight: 800; font-size: 200px; line-height: 1.25; margin-top: auto; }
+.s-stage .hot .kicker { color: var(--on-accent); font-size: 30px; }
+.s-stage .sub { font-size: 44px; font-weight: 300; }
+.s-stage .sub .en { font-size: .85em; font-weight: 500; }
+.doc-head { display: flex; align-items: center; gap: 14px; font-family: var(--f-en); font-weight: 500; font-size: 30px; direction: ltr; margin-bottom: 34px; }
+.doc-head .ico { width: 36px; height: 36px; color: var(--accent); }
+.writing i { display: block; height: 16px; border-radius: 99px; margin-bottom: 28px; width: var(--w); background: var(--line);
+  transform-origin: right; animation: write 6s var(--ease-io) infinite; animation-delay: calc(var(--n) * .28s); }
+.writing i.hot-l { background: var(--accent); }
+@keyframes write { 0% { transform: scaleX(0); } 12%, 86% { transform: scaleX(1); } 96%, 100% { transform: scaleX(0); } }
+.mini { list-style: none; display: flex; align-items: center; justify-content: space-between; margin: auto 0; position: relative; }
+.mini::before { content: ""; position: absolute; inset: 50% 30px auto; height: 3px; margin-top: -1.5px; --flow: #4a515c;
+  background: repeating-linear-gradient(90deg, var(--flow) 0 12px, transparent 12px 24px); background-size: 24px 100%; animation: march .9s linear infinite; }
+.mini li { position: relative; display: grid; place-items: center; width: 76px; height: 76px; border-radius: 22px; background: #23282f; color: #8b929e; }
+.mini .ico { width: 34px; height: 34px; }
+.mini li.is-done { color: #fff; }
+.mini li.is-here { background: var(--accent); color: var(--on-accent); }
+.mini li.is-here::after { content: ""; position: absolute; inset: 0; border-radius: inherit; border: 2px solid var(--accent); animation: ripple 1.8s ease-out infinite; }
+</style>
+</head>
+<body>
+<main class="stage">
+  <footer class="foot">
+    <span>ورشة · بناء الأنظمة والتطبيقات بالذكاء الاصطناعي</span>
+    <span class="track-bar" aria-hidden="true"></span>
+    <span class="en"><b data-deck="index">01</b> / <span data-deck="total">05</span></span>
+  </footer>
+
+  <!-- 1 · title -->
+  <section class="slide s-title"><div class="bento">
+    <div class="tile pop" style="--i:0; grid-area: 1 / 1 / 5 / 9">
+      <p class="kicker">ورشة عملية</p>
+      <h1>بناء الأنظمة والتطبيقات<em>بالذكاء الاصطناعي</em></h1>
+    </div>
+    <div class="tile dark mid pop" style="--i:1; grid-area: 1 / 9 / 4 / 13" aria-hidden="true">
+      <div class="slots">
+        <span class="slot" style="--n:0"><i class="logo" data-logo="claudecode"></i>Claude Code</span><span class="slot" style="--n:1"><i class="logo" data-logo="cursor"></i>Cursor</span>
+        <span class="slot" style="--n:2"><i class="logo" data-logo="chatgpt"></i>ChatGPT</span><span class="slot" style="--n:3"><i class="logo" data-logo="lovable"></i>Lovable</span>
+        <span class="slot" style="--n:4"><i class="logo" data-logo="codex"></i>Codex</span><span class="slot" style="--n:5"><i class="logo" data-logo="antigravity"></i>Antigravity</span>
+        <span class="slot" style="--n:6"><i class="logo" data-logo="claude"></i>Claude</span><span class="slot" style="--n:7"><i class="logo" data-logo="v0"></i>v0</span>
+        <span class="slot" style="--n:8"><i class="logo" data-logo="geminicli"></i>Gemini CLI</span><span class="slot" style="--n:9"><i class="logo" data-logo="windsurf"></i>Windsurf</span>
+        <span class="slot" style="--n:10"><i class="logo" data-logo="opencode"></i>OpenCode</span><span class="slot" style="--n:11"><i class="logo" data-logo="bolt"></i>Bolt</span>
+      </div>
+    </div>
+    <div class="tile pop" style="--i:2; grid-area: 5 / 1 / 7 / 5"><i class="ico" data-icon="user"></i><p class="label">المقدّم</p><p class="big">الزبير الاوجلي</p></div>
+    <div class="tile pop" style="--i:3; grid-area: 5 / 5 / 7 / 9"><i class="ico" data-icon="calendar"></i><p class="label">التاريخ</p><p class="big">22 ديسمبر 2026</p></div>
+    <div class="tile hot mid pop" style="--i:4; grid-area: 4 / 9 / 7 / 11"><i class="clock"></i><p class="big">3 ساعات</p></div>
+    <div class="tile mid pop" style="--i:5; grid-area: 4 / 11 / 7 / 13"><i class="ico qrbox" data-icon="qr-code"></i><p class="big">الـ <span class="en">repo</span></p><p class="label">مكان الـ <span class="en">QR code</span></p></div>
+  </div></section>
+
+  <!-- 2 · the core idea -->
+  <section class="slide s-idea"><div class="bento">
+    <div class="tile pop" style="--i:0; grid-area: 1 / 1 / 5 / 13; padding: 44px 64px">
+      <p class="kicker">الفكرة الأساسية</p>
+      <blockquote class="q">كتابة الكود بالـ <span class="lat">AI</span> صارت رخيصة.
+        <strong data-step="1">الشي الغالي توّا هو <span class="hl">الوضوح</span></strong></blockquote>
+    </div>
+    <div class="tile ask" data-step="2" style="--i:0; grid-area: 5 / 1 / 7 / 5"><span class="badge"><i class="ico draw" data-icon="blocks"></i></span>شن نبنو</div>
+    <div class="tile ask" data-step="2" style="--i:1; grid-area: 5 / 5 / 7 / 9"><span class="badge"><i class="ico draw" data-icon="users"></i></span>ولمين</div>
+    <div class="tile ask" data-step="2" style="--i:2; grid-area: 5 / 9 / 7 / 13"><span class="badge"><i class="ico draw" data-icon="eye"></i></span>وكيف يبان</div>
+  </div></section>
+
+  <!-- 3 · tools -->
+  <section class="slide s-tools"><div class="bento">
+    <div class="tile head pop" style="--i:0; grid-area: 1 / 1 / 4 / 5">
+      <p class="kicker">الأساسيات</p>
+      <h2 class="h" style="margin-top:auto">أشهر أدوات الـ <span class="lat">AI</span> في كتابة الكود</h2>
+    </div>
+    <div class="tile pop" style="--i:1; grid-area: 1 / 5 / 4 / 9"><h3 class="cat">Chat</h3><div class="apps">
+      <p class="app"><i class="box" style="--n:0"><i class="logo" data-logo="chatgpt"></i></i>ChatGPT</p>
+      <p class="app"><i class="box" style="--n:1"><i class="logo" data-logo="claude"></i></i>Claude</p></div></div>
+    <div class="tile pop" style="--i:2; grid-area: 1 / 9 / 4 / 13"><h3 class="cat">App builders</h3><div class="apps">
+      <p class="app"><i class="box" style="--n:2"><i class="logo" data-logo="lovable"></i></i>Lovable</p>
+      <p class="app"><i class="box" style="--n:3"><i class="logo" data-logo="bolt"></i></i>Bolt</p>
+      <p class="app"><i class="box" style="--n:4"><i class="logo" data-logo="v0"></i></i>v0</p></div></div>
+    <div class="tile pop" style="--i:3; grid-area: 4 / 1 / 7 / 5"><h3 class="cat">IDE</h3><div class="apps">
+      <p class="app"><i class="box" style="--n:5"><i class="logo" data-logo="cursor"></i></i>Cursor</p>
+      <p class="app"><i class="box" style="--n:6"><i class="logo" data-logo="windsurf"></i></i>Windsurf</p></div></div>
+    <div class="tile agents pop" style="--i:4; grid-area: 4 / 5 / 7 / 13"><h3 class="cat">CLI / agents</h3>
+      <p class="note" data-step="1">اللي نستعملوه في الوركشوب</p>
+      <div class="apps" style="justify-content: space-between">
+        <p class="app"><i class="box" style="--n:7"><i class="logo" data-logo="claudecode"></i></i>Claude Code</p>
+        <p class="app"><i class="box" style="--n:8"><i class="logo" data-logo="codex"></i></i>Codex</p>
+        <p class="app"><i class="box" style="--n:9"><i class="logo" data-logo="geminicli"></i></i>Gemini CLI</p>
+        <p class="app"><i class="box" style="--n:10"><i class="logo" data-logo="opencode"></i></i>OpenCode</p>
+        <p class="app"><i class="box" style="--n:11"><i class="logo" data-logo="antigravity"></i></i>Antigravity</p></div></div>
+  </div></section>
+
+  <!-- 4 · the workflow map -->
+  <section class="slide s-map" data-steps="3"><div class="bento">
+    <div class="tile head pop" style="--i:0; grid-area: 1 / 1 / 2 / 13">
+      <h2 class="h" style="font-size:50px">طريقتي، مبنية على <span class="lat">Matt Pocock skills</span></h2>
+      <p class="kicker">خريطة الـ <span class="en">workflow</span></p>
+    </div>
+    <div class="map">
+      <div class="tile track pop" style="--i:1">
+        <p class="tl">مرة وحدة للمشروع</p>
+        <ol class="nodes">
+          <li data-node="setup"><i class="dot" data-anchor><i class="ico" data-icon="settings"></i></i><b class="en">setup</b><small class="en">matt-pocock-skills</small></li>
+          <li data-node="grill"><i class="dot" data-anchor><i class="ico" data-icon="message-circle-question-mark"></i></i><b class="en">grill-with-docs</b></li>
+          <li data-node="prd"><i class="dot" data-anchor><i class="ico" data-icon="file-text"></i></i><b class="en">PRD.md</b></li>
+          <li data-node="plan"><i class="dot" data-anchor><i class="ico" data-icon="list-checks"></i></i><b class="en">plan.md</b></li>
+          <li data-node="design"><i class="dot" data-anchor><i class="ico" data-icon="palette"></i></i><b class="ar">التصميم</b></li>
+        </ol>
+      </div>
+      <div class="tile track pop" style="--i:2">
+        <p class="tl"><i class="ico" data-icon="repeat"></i>لكل <span class="en">phase</span>، في <span class="en">session</span> جديدة</p>
+        <ol class="nodes">
+          <li data-node="grill2"><i class="dot" data-anchor><i class="ico" data-icon="message-circle-question-mark"></i></i><b class="en">grill-with-docs</b><small>اختياري</small></li>
+          <li data-node="spec"><i class="dot" data-anchor><i class="ico" data-icon="file-code"></i></i><b class="en">to-spec</b></li>
+          <li data-node="tickets"><i class="dot" data-anchor><i class="ico" data-icon="ticket"></i></i><b class="en">to-tickets</b></li>
+          <li data-node="implement"><i class="dot" data-anchor><i class="ico" data-icon="code-xml"></i></i><b class="en">implement</b></li>
+          <li data-node="review"><i class="dot" data-anchor><i class="ico" data-icon="search-check"></i></i><b class="en">review</b></li>
+        </ol>
+      </div>
+      <div class="frame" data-marker data-targets="setup|prd|implement" data-pad="9"></div>
+    </div>
+  </div></section>
+
+  <!-- 5 · stage opener -->
+  <section class="slide s-stage"><div class="bento">
+    <div class="tile hot pop" style="--i:0; grid-area: 1 / 1 / 7 / 8; padding: 48px 60px">
+      <p class="num"><b>02</b> / 08</p>
+      <h2>الـ <span class="lat">PRD</span></h2>
+      <p class="kicker">المرحلة الثانية</p>
+      <p class="sub"><span class="en">SRS</span> مقابل <span class="en">PRD</span></p>
+    </div>
+    <div class="tile pop" style="--i:1; grid-area: 1 / 8 / 5 / 13; padding: 44px 50px" aria-hidden="true">
+      <p class="doc-head"><i class="ico" data-icon="file-text"></i>PRD.md</p>
+      <div class="writing">
+        <i class="hot-l" style="--w:42%; --n:0"></i><i style="--w:100%; --n:1"></i><i style="--w:88%; --n:2"></i><i style="--w:95%; --n:3"></i>
+        <i class="hot-l" style="--w:34%; --n:4"></i><i style="--w:100%; --n:5"></i><i style="--w:70%; --n:6"></i><i style="--w:90%; --n:7"></i>
+      </div>
+    </div>
+    <div class="tile dark pop" style="--i:2; grid-area: 5 / 8 / 7 / 13; padding: 30px 50px">
+      <ol class="mini">
+        <li class="is-done"><i class="ico" data-icon="settings"></i></li>
+        <li class="is-done"><i class="ico" data-icon="message-circle-question-mark"></i></li>
+        <li class="is-here"><i class="ico" data-icon="file-text"></i></li>
+        <li><i class="ico" data-icon="list-checks"></i></li>
+        <li><i class="ico" data-icon="palette"></i></li>
+      </ol>
+    </div>
+  </div></section>
+
+</main>
+<script src="assets.js"></script>
+<script src="deck.js"></script>
+</body>
+</html>

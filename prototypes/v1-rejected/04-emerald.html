@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الاتجاه 4 · أخضر</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Noto+Kufi+Arabic:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="deck.css">
+<style>
+/* Direction 4 · أخضر (Emerald)
+   Two colours only: deep green on ivory. Kufi type, rings and arcs.
+   Signature motion: rings that draw, and a progress ring that shows where we are. */
+:root {
+  --bg: #f3f4ee; --ink: #0f3d2e; --muted: #557266; --faint: #8fa398; --line: #cfd7cb;
+  --f-b: "Noto Kufi Arabic", system-ui, sans-serif;
+  --f-en: "DM Mono", ui-monospace, monospace;
+  --ease-out: cubic-bezier(.23, 1, .32, 1);
+  --ease-io: cubic-bezier(.77, 0, .175, 1);
+}
+.stage { font-family: var(--f-b); font-size: 30px; line-height: 1.6; }
+.lat { direction: ltr; unicode-bidi: isolate; }
+
+/* ---------- frame ---------- */
+.frame-top { position: absolute; inset: 52px 80px auto; z-index: 5; display: flex; justify-content: space-between; align-items: center;
+  font-size: 21px; color: var(--muted); }
+.frame-top .name { transition: opacity .5s; }
+html[data-slide="1"] .frame-top .name { opacity: 0; }
+.meter { position: relative; width: 52px; height: 52px; display: grid; place-items: center; font-family: var(--f-en); font-size: 18px; color: var(--ink); }
+.meter svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg) scaleY(-1); }
+.meter circle { fill: none; stroke-width: 3; }
+.meter .bg { stroke: var(--line); }
+.meter .fg { stroke: var(--ink); stroke-dasharray: 1; stroke-dashoffset: calc(1 - (var(--deck-progress, 0) * .8 + .2));
+  transition: stroke-dashoffset .9s var(--ease-io); }
+
+/* ---------- background arcs ---------- */
+.arcs { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.arcs circle { fill: none; stroke: var(--line); stroke-width: 2; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.is-active .arcs circle { animation: draw 1.8s var(--ease-io) both; animation-delay: calc(var(--i) * 140ms); }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+
+/* ---------- layout ---------- */
+.slide { display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; padding: 120px 96px 100px;
+  transition: opacity .25s ease-in, visibility 0s .25s; }
+.slide.is-active { transition: opacity .3s ease-out; }
+.slide > * { position: relative; }
+
+/* ---------- motion vocabulary ---------- */
+.is-active .in { animation: rise .9s var(--ease-out) both; animation-delay: calc(var(--i, 0) * 110ms + 150ms); }
+@keyframes rise { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes grow-x { from { transform: scaleX(0); } to { transform: none; } }
+[data-step] { transform: translateY(24px); transition: opacity .7s var(--ease-out), transform .9s var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 130ms); }
+[data-step].on { transform: none; }
+
+/* ---------- shared type ---------- */
+.kicker { display: inline-flex; align-items: center; gap: 14px; font-size: 24px; font-weight: 500; color: var(--muted); }
+.kicker::before { content: ""; width: 14px; height: 14px; border-radius: 50%; border: 3px solid var(--ink); }
+.h { font-weight: 700; font-size: 70px; line-height: 1.4; margin-top: 8px; }
+
+/* ---------- 1 · title ---------- */
+.s-title h1 { font-weight: 800; font-size: 124px; line-height: 1.34; margin-top: 14px; }
+.meta { display: flex; align-items: center; gap: 30px; margin-top: 54px; font-size: 30px; color: var(--muted); }
+.meta b { font-weight: 700; color: var(--ink); }
+.meta i { width: 44px; height: 2px; background: var(--line); }
+.qr { position: absolute !important; inset: auto auto 96px 80px; display: flex; align-items: center; gap: 20px; }
+.qr-box { position: relative; width: 128px; height: 128px; border: 3px solid var(--ink); border-radius: 50%;
+  display: grid; place-items: center; font-family: var(--f-en); font-size: 21px; color: var(--muted); }
+.qr p { font-size: 21px; line-height: 1.6; color: var(--muted); text-align: start; }
+.qr p b { display: block; color: var(--ink); font-weight: 700; font-size: 23px; }
+
+/* ---------- 2 · the core idea ---------- */
+.s-idea .q { font-weight: 300; font-size: 86px; line-height: 1.5; margin-top: 26px; color: var(--muted); }
+.s-idea .q .l2 { display: block; font-weight: 800; color: var(--ink); }
+.inv { position: relative; display: inline-block; padding: 0 .3em; z-index: 0; transition: color .5s .45s; }
+.inv::before { content: ""; position: absolute; inset: .14em 0 .1em; border-radius: 18px; background: var(--ink); z-index: -1;
+  transform: scaleX(0); transform-origin: right; transition: transform .8s var(--ease-io) .35s; }
+.on .inv { color: var(--bg); }
+.on .inv::before { transform: none; }
+.three { list-style: none; display: grid; grid-template-columns: repeat(3, 380px); gap: 0; margin-top: 64px; }
+.three li { position: relative; padding-top: 86px; font-size: 48px; font-weight: 700; }
+.three li svg { position: absolute; top: 0; left: calc(50% - 30px); width: 60px; height: 60px; transform: rotate(-90deg); }
+.three li circle { fill: none; stroke: var(--ink); stroke-width: 4; stroke-dasharray: 1; stroke-dashoffset: 1;
+  transition: stroke-dashoffset .9s var(--ease-io); transition-delay: calc(var(--i, 0) * 130ms + 200ms); }
+.three li.on circle { stroke-dashoffset: 0; }
+
+/* ---------- 3 · tools ---------- */
+.rows { width: 1500px; margin-top: 44px; border-top: 4px solid var(--ink); }
+.row { position: relative; display: grid; grid-template-columns: 430px 1fr; align-items: center; min-height: 118px; padding: 0 36px;
+  border-bottom: 2px solid var(--line); z-index: 0; transition: filter .6s var(--ease-out), color .5s .2s; }
+.row::before { content: ""; position: absolute; inset: 0; background: var(--ink); z-index: -1;
+  transform: scaleX(0); transform-origin: right; transition: transform .8s var(--ease-io); }
+.row h3 { font-weight: 700; font-size: 38px; direction: ltr; text-align: right; }
+.row .ex { font-family: var(--f-en); font-size: 29px; color: var(--muted); text-align: right; transition: color .5s .2s; }
+.row .ex i { font-style: normal; margin: 0 14px; color: var(--faint); }
+.s-tools[data-at="1"] .row:not(.agents) { filter: opacity(.32); }
+.s-tools[data-at="1"] .agents { color: var(--bg); }
+.s-tools[data-at="1"] .agents .ex { color: var(--bg); }
+.s-tools[data-at="1"] .agents::before { transform: none; }
+.note { margin-top: 30px; font-size: 30px; font-weight: 700; }
+
+/* ---------- 4 · the workflow map ---------- */
+.map { position: relative; width: 1728px; margin-top: 40px; }
+.track + .track { margin-top: 50px; }
+.tl { font-size: 25px; font-weight: 500; color: var(--muted); margin-bottom: 20px; }
+.is-active .tl { animation: rise .9s var(--ease-out) both; animation-delay: calc(var(--t) * 450ms + 300ms); }
+.nodes { list-style: none; position: relative; display: grid; grid-template-columns: repeat(5, 1fr); }
+.nodes::before { content: ""; position: absolute; inset: 27px 172px auto; height: 2px; background: var(--ink); transform-origin: right; }
+.is-active .nodes::before { animation: grow-x 1.2s var(--ease-io) both; animation-delay: calc(var(--t, 0) * 450ms + 350ms); }
+.nodes li { position: relative; }
+.is-active .nodes li { animation: fade-in .6s ease-out both; animation-delay: calc(var(--t, 0) * 450ms + var(--k, 0) * 140ms + 550ms); }
+.dot { display: block; width: 56px; height: 56px; margin: 0 auto 14px; border-radius: 50%; border: 3px solid var(--ink); background: var(--bg);
+  transition: background .5s, box-shadow .5s; }
+.nodes b { display: block; font-family: var(--f-en); font-weight: 500; font-size: 28px; color: var(--muted); transition: color .5s; }
+.nodes b.ar { font-family: var(--f-b); font-weight: 700; font-size: 30px; }
+.nodes small { display: block; font-size: 20px; color: var(--faint); }
+.nodes li.is-done .dot { background: var(--ink); box-shadow: inset 0 0 0 9px var(--bg); }
+.nodes li.is-done b { color: var(--ink); }
+.nodes li.is-here .dot { background: var(--ink); }
+.nodes li.is-here b { color: var(--ink); font-weight: 500; }
+.halo { border-radius: 50%; border: 3px solid var(--ink);
+  transition: transform 1s var(--ease-io), width 1s var(--ease-io), height 1s var(--ease-io), opacity .4s; }
+
+/* ---------- 5 · stage opener ---------- */
+.gauge { position: relative; width: 250px; height: 250px; display: grid; place-items: center; }
+.gauge svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg) scaleY(-1); }
+.gauge circle { fill: none; stroke-width: 10; }
+.gauge .bg { stroke: var(--line); }
+.gauge .fg { stroke: var(--ink); stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.is-active .gauge .fg { animation: gauge 1.4s var(--ease-io) .5s both; }
+@keyframes gauge { to { stroke-dashoffset: .75; } }   /* stage 2 of 8 */
+.gauge b { font-weight: 800; font-size: 104px; line-height: 1; }
+.gauge small { position: absolute; bottom: 40px; font-family: var(--f-en); font-size: 20px; color: var(--muted); }
+.gauge b { transform: translateY(-12px); }
+.s-stage .kicker { margin-top: 26px; }
+.s-stage h2 { font-weight: 800; font-size: 170px; line-height: 1.3; }
+.s-stage .sub { font-size: 40px; font-weight: 300; color: var(--muted); }
+.s-stage .sub .en { font-size: .84em; color: var(--ink); }
+.s-stage .nodes { width: 1500px; margin-top: 46px; }
+.s-stage .nodes::before { inset: 17px 150px auto; }
+.s-stage .dot { width: 36px; height: 36px; margin-bottom: 12px; }
+.s-stage .nodes li.is-done .dot { box-shadow: inset 0 0 0 6px var(--bg); }
+.s-stage .nodes b { font-size: 23px; }
+.s-stage .nodes b.ar { font-size: 25px; }
+</style>
+</head>
+<body>
+<main class="stage">
+  <header class="frame-top">
+    <span class="name">ورشة · بناء الأنظمة والتطبيقات بالذكاء الاصطناعي</span>
+    <span class="meter"><svg viewBox="0 0 52 52" aria-hidden="true"><circle class="bg" cx="26" cy="26" r="23"/><circle class="fg" cx="26" cy="26" r="23" pathLength="1"/></svg><b data-deck="index">01</b></span>
+  </header>
+
+  <!-- 1 · title -->
+  <section class="slide s-title">
+    <svg class="arcs" viewBox="0 0 1920 1080" aria-hidden="true" style="position:absolute">
+      <circle cx="1920" cy="0" r="300" pathLength="1" style="--i:0"/>
+      <circle cx="1920" cy="0" r="460" pathLength="1" style="--i:1"/>
+      <circle cx="1920" cy="0" r="620" pathLength="1" style="--i:2"/>
+      <circle cx="0" cy="1080" r="300" pathLength="1" style="--i:1"/>
+      <circle cx="0" cy="1080" r="460" pathLength="1" style="--i:2"/>
+      <circle cx="0" cy="1080" r="620" pathLength="1" style="--i:3"/>
+    </svg>
+    <p class="kicker in" style="--i:0">ورشة عملية</p>
+    <h1>
+      <span class="in" style="--i:1; display:block">بناء الأنظمة والتطبيقات</span>
+      <span class="in" style="--i:2; display:block">بالذكاء الاصطناعي</span>
+    </h1>
+    <p class="meta in" style="--i:5"><b>الزبير الاوجلي</b><i></i><span>22 ديسمبر 2026</span><i></i><span>3 ساعات</span></p>
+    <div class="qr in" style="--i:7">
+      <div class="qr-box">QR</div>
+      <p><b>الـ <span class="en">repo</span></b>مكان الـ <span class="en">QR code</span></p>
+    </div>
+  </section>
+
+  <!-- 2 · the core idea -->
+  <section class="slide s-idea">
+    <p class="kicker in" style="--i:0">الفكرة الأساسية</p>
+    <blockquote class="q">
+      <span class="in" style="--i:1; display:block">كتابة الكود بالـ <span class="lat">AI</span> صارت رخيصة.</span>
+      <span class="l2" data-step="1">الشي الغالي توّا هو <span class="inv">الوضوح</span></span>
+    </blockquote>
+    <ul class="three">
+      <li data-step="2" style="--i:0"><svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="27" pathLength="1"/></svg>شن نبنو</li>
+      <li data-step="2" style="--i:1"><svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="27" pathLength="1"/></svg>ولمين</li>
+      <li data-step="2" style="--i:2"><svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="27" pathLength="1"/></svg>وكيف يبان</li>
+    </ul>
+  </section>
+
+  <!-- 3 · tools -->
+  <section class="slide s-tools">
+    <p class="kicker in" style="--i:0">الأساسيات</p>
+    <h2 class="h in" style="--i:1">أشهر أدوات الـ <span class="lat">AI</span> في كتابة الكود</h2>
+    <div class="rows in" style="--i:2">
+      <div class="row"><h3>Chat</h3><p class="ex en">ChatGPT<i>·</i>Claude</p></div>
+      <div class="row"><h3>App builders</h3><p class="ex en">Lovable<i>·</i>Bolt<i>·</i>v0</p></div>
+      <div class="row"><h3>IDE</h3><p class="ex en">Cursor<i>·</i>Windsurf</p></div>
+      <div class="row agents"><h3>CLI / agents</h3><p class="ex en">Claude Code<i>·</i>Codex<i>·</i>Gemini CLI<i>·</i>OpenCode<i>·</i>Antigravity</p></div>
+    </div>
+    <p class="note" data-step="1">اللي نستعملوه في الوركشوب</p>
+  </section>
+
+  <!-- 4 · the workflow map -->
+  <section class="slide s-map" data-steps="3">
+    <p class="kicker in" style="--i:0">خريطة الـ <span class="en">workflow</span></p>
+    <h2 class="h in" style="--i:1">طريقتي، مبنية على <span class="lat">Matt Pocock skills</span></h2>
+    <div class="map">
+      <div class="track" style="--t:0">
+        <p class="tl">مرة وحدة للمشروع</p>
+        <ol class="nodes">
+          <li data-node="setup" style="--k:0"><i class="dot" data-anchor></i><b class="en">setup</b><small class="en">matt-pocock-skills</small></li>
+          <li data-node="grill" style="--k:1"><i class="dot" data-anchor></i><b class="en">grill-with-docs</b></li>
+          <li data-node="prd" style="--k:2"><i class="dot" data-anchor></i><b class="en">PRD.md</b></li>
+          <li data-node="plan" style="--k:3"><i class="dot" data-anchor></i><b class="en">plan.md</b></li>
+          <li data-node="design" style="--k:4"><i class="dot" data-anchor></i><b class="ar">التصميم</b></li>
+        </ol>
+      </div>
+      <div class="track" style="--t:1">
+        <p class="tl">لكل <span class="en">phase</span>، في <span class="en">session</span> جديدة</p>
+        <ol class="nodes">
+          <li data-node="grill2" style="--k:0"><i class="dot" data-anchor></i><b class="en">grill-with-docs</b><small>اختياري</small></li>
+          <li data-node="spec" style="--k:1"><i class="dot" data-anchor></i><b class="en">to-spec</b></li>
+          <li data-node="tickets" style="--k:2"><i class="dot" data-anchor></i><b class="en">to-tickets</b></li>
+          <li data-node="implement" style="--k:3"><i class="dot" data-anchor></i><b class="en">implement</b></li>
+          <li data-node="review" style="--k:4"><i class="dot" data-anchor></i><b class="en">review</b></li>
+        </ol>
+      </div>
+      <div class="halo" data-marker data-targets="setup|prd|implement" data-pad="12"></div>
+    </div>
+  </section>
+
+  <!-- 5 · stage opener -->
+  <section class="slide s-stage">
+    <div class="gauge in" style="--i:0">
+      <svg viewBox="0 0 250 250" aria-hidden="true"><circle class="bg" cx="125" cy="125" r="118"/><circle class="fg" cx="125" cy="125" r="118" pathLength="1"/></svg>
+      <b>2</b><small class="en">2 / 8</small>
+    </div>
+    <p class="kicker in" style="--i:2">المرحلة الثانية</p>
+    <h2 class="in" style="--i:3">الـ <span class="lat">PRD</span></h2>
+    <p class="sub in" style="--i:5"><span class="en">SRS</span> مقابل <span class="en">PRD</span></p>
+    <ol class="nodes in" style="--i:7">
+      <li class="is-done"><i class="dot"></i><b class="en">setup</b></li>
+      <li class="is-done"><i class="dot"></i><b class="en">grill-with-docs</b></li>
+      <li class="is-here"><i class="dot"></i><b class="en">PRD.md</b></li>
+      <li><i class="dot"></i><b class="en">plan.md</b></li>
+      <li><i class="dot"></i><b class="ar">التصميم</b></li>
+    </ol>
+  </section>
+
+</main>
+<script src="deck.js"></script>
+</body>
+</html>

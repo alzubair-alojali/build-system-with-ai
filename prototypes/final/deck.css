@@ -1,0 +1,77 @@
+/* Shared scaffolding for the design directions (round 2).
+   A fixed 1920x1080 stage is scaled to the window by deck.js.
+   Timing rule for this round: nothing the presenter waits for takes longer than about half a second. */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; overflow: hidden; background: var(--bg, #000); }
+body { cursor: default; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+
+:root {
+  --ease-out: cubic-bezier(.22, 1, .36, 1);
+  --ease-io: cubic-bezier(.65, 0, .35, 1);
+  --spring: cubic-bezier(.34, 1.4, .64, 1);
+}
+
+.stage {
+  position: fixed; left: 50%; top: 50%;
+  width: 1920px; height: 1080px;
+  transform-origin: center; overflow: hidden;
+  background: var(--bg); color: var(--ink);
+}
+canvas[data-fx] { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+/* Slides swap almost instantly; the content does the moving. */
+.slide { position: absolute; inset: 0; visibility: hidden; opacity: 0; transition: opacity .12s linear, visibility 0s .12s; }
+.slide.is-active { visibility: visible; opacity: 1; transition: opacity .16s linear; }
+
+/* Entrance: a short rise, staggered by --i. Whole slide lands in well under a second.
+   Fill is 'backwards' only: once landed, an element is free to be dimmed or moved by a step. */
+.is-active .in { animation: in .42s var(--ease-out) backwards; animation-delay: calc(var(--i, 0) * 45ms + 40ms); }
+@keyframes in { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+.is-active .pop { animation: pop .46s var(--spring) backwards; animation-delay: calc(var(--i, 0) * 45ms + 40ms); }
+@keyframes pop { from { opacity: 0; transform: scale(.9); } to { opacity: 1; transform: none; } }
+
+/* Build steps: hidden until the presenter reaches them. */
+[data-step] { opacity: 0; transform: translateY(14px);
+  transition: opacity .28s var(--ease-out), transform .34s var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 50ms); }
+[data-step].on { opacity: 1; transform: none; }
+
+/* Latin terms inside Arabic text: isolated so punctuation and arrows stay put. */
+.en, .lat { direction: ltr; unicode-bidi: isolate; }
+.en { font-family: var(--f-en, inherit); }
+
+/* Real logos and icons, injected by assets.js. */
+.logo, .ico { display: inline-grid; place-items: center; flex: none; line-height: 0; }
+.logo svg, .ico svg { width: 100%; height: 100%; display: block; }
+
+/* Icons that draw themselves in (assets.js gives every stroke a length of 1). */
+.is-active .draw svg > * { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw .7s var(--ease-io) forwards;
+  animation-delay: calc(var(--i, 0) * 45ms + 180ms); }
+[data-step] .draw svg > *, .draw[data-step] svg > * { animation: none; stroke-dasharray: 1; stroke-dashoffset: 1;
+  transition: stroke-dashoffset .7s var(--ease-io) .12s; }
+[data-step].on .draw svg > *, .draw[data-step].on svg > * { stroke-dashoffset: 0; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+
+/* The travelling highlight on the workflow map. Positioned by deck.js. */
+[data-marker] { position: absolute; left: 0; top: 0; pointer-events: none; opacity: 0;
+  transition: transform .45s var(--ease-io), width .45s var(--ease-io), height .45s var(--ease-io), opacity .2s; }
+[data-marker].is-on { opacity: 1; }
+
+/* Loops that keep a slide alive while the presenter talks. */
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes bob { 0%, 100% { transform: translateY(-5px); } 50% { transform: translateY(5px); } }
+@keyframes ripple { from { transform: scale(1); opacity: .55; } to { transform: scale(2); opacity: 0; } }
+@keyframes march { to { background-position: -24px 0; } }
+@keyframes grow-x { from { transform: scaleX(0); } to { transform: none; } }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+
+/* A connector whose dashes travel in the reading direction (right to left). */
+.flowline { background: repeating-linear-gradient(90deg, var(--flow, currentColor) 0 12px, transparent 12px 24px);
+  background-size: 24px 100%; animation: march .9s linear infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important; transition-delay: 0s !important;
+  }
+}

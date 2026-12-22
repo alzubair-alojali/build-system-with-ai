@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اتجاهات تصميم البرزنتيشن · مزج 1 و 5</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root { --bg: #f5f4f0; --ink: #171614; --muted: #62605a; --line: #dcd9d0; --card: #fff; }
+body { background: var(--bg); color: var(--ink); font-family: "IBM Plex Sans Arabic", system-ui, sans-serif; line-height: 1.7; -webkit-font-smoothing: antialiased; }
+.en { font-family: "IBM Plex Mono", ui-monospace, monospace; direction: ltr; unicode-bidi: isolate; font-size: .9em; }
+main { max-width: 1440px; margin: 0 auto; padding: 56px 32px 80px; }
+h1 { font-size: clamp(28px, 3.2vw, 44px); font-weight: 600; line-height: 1.35; text-align: center; }
+.lead { max-width: 62ch; margin: 12px auto 0; text-align: center; color: var(--muted); font-size: 18px; }
+.keys { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 22px; margin-top: 22px; font-size: 15px; color: var(--muted); }
+kbd { display: inline-block; min-width: 30px; padding: 2px 9px; margin-inline-end: 6px; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 7px;
+  background: var(--card); font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 13px; color: var(--ink); text-align: center; direction: ltr; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 28px; margin-top: 48px; }
+.card { display: block; color: inherit; text-decoration: none; background: var(--card); border: 1px solid var(--line); border-radius: 20px; overflow: hidden;
+  transition: transform .35s cubic-bezier(.23, 1, .32, 1), box-shadow .35s; }
+.card:hover, .card:focus-visible { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(23, 22, 20, .1); }
+.card:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.shot { position: relative; aspect-ratio: 16 / 9; border-bottom: 1px solid var(--line); background: var(--bg); }
+.shot iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; pointer-events: none; }
+.body { padding: 22px 26px 26px; }
+.body h2 { display: flex; align-items: baseline; gap: 12px; font-size: 26px; font-weight: 600; }
+.body h2 span { font-size: 15px; font-weight: 400; color: var(--muted); }
+.body p { margin-top: 6px; color: var(--muted); font-size: 16.5px; }
+dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 15px; }
+dt { color: var(--muted); }
+.sw { display: flex; gap: 6px; margin-top: 16px; }
+.sw i { width: 26px; height: 26px; border-radius: 50%; border: 1px solid rgba(0, 0, 0, .12); }
+</style>
+</head>
+<body>
+<main>
+  <h1>ثلاث طرق لمزج «مدار» و«ألوان»</h1>
+  <p class="lead">نفس الخمس سلايدات في كل واحد. الفرق في شن خذينا من كل اتجاه: الشكل ولا الترتيب ولا الاثنين.</p>
+  <p class="keys">
+    <span><kbd>Space</kbd><kbd>←</kbd>التالي</span>
+    <span><kbd>→</kbd>السابق</span>
+    <span><kbd>R</kbd>إعادة الحركة</span>
+    <span><kbd>F</kbd>ملء الشاشة</span>
+  </p>
+
+  <div class="grid">
+    <a class="card" href="a-dark-dock.html">
+      <div class="shot"><iframe src="a-dark-dock.html" title="أ · شكل مدار، ترتيب ألوان" loading="lazy" tabindex="-1"></iframe></div>
+      <div class="body">
+        <h2>أ · شكل مدار، ترتيب ألوان <span>غامق</span></h2>
+        <p>الأسود الدافي والبرتقالي الواحد من «مدار»، على ترتيب «ألوان»: سلايدات في النص، والأدوات في <span class="en">dock</span> زي تطبيقات التليفون.</p>
+        <dl><dt>الخط</dt><dd><span class="en">IBM Plex Sans Arabic + IBM Plex Mono</span></dd>
+            <dt>الحركة</dt><dd>الشعارات تقفز في موجة، الأيقونات ترسم روحها، وحلقات تدور في الخلفية.</dd></dl>
+        <div class="sw"><i style="background:#0c0c0e"></i><i style="background:#f4f2ee"></i><i style="background:#ff7a45"></i></div>
+      </div>
+    </a>
+    <a class="card" href="b-light-orbit.html">
+      <div class="shot"><iframe src="b-light-orbit.html" title="ب · شكل ألوان، ترتيب مدار" loading="lazy" tabindex="-1"></iframe></div>
+      <div class="body">
+        <h2>ب · شكل ألوان، ترتيب مدار <span>فاتح</span></h2>
+        <p>الأبيض والأربعة ألوان من «ألوان»، على ترتيب «مدار»: الشعارات تدور، وكل حلقة نوع أدوات بلونه.</p>
+        <dl><dt>الخط</dt><dd><span class="en">Rubik</span></dd>
+            <dt>الحركة</dt><dd>أربع حلقات شعارات، وملف الـ <span class="en">PRD</span> يكتب في روحه.</dd></dl>
+        <div class="sw"><i style="background:#ffffff"></i><i style="background:#14151a"></i><i style="background:#2e6bff"></i><i style="background:#0fae6b"></i><i style="background:#f43f7f"></i><i style="background:#ff7a1a"></i></div>
+      </div>
+    </a>
+    <a class="card" href="c-horizon.html">
+      <div class="shot"><iframe src="c-horizon.html" title="ج · الاثنين مع بعض" loading="lazy" tabindex="-1"></iframe></div>
+      <div class="body">
+        <h2>ج · الاثنين مع بعض <span>غامق</span></h2>
+        <p>خلفية «مدار» الغامقة مع ألوان «ألوان» الأربعة. المدار قاعد على الحافة اللوطانية، والشعارات تطلع وتغيب زي الأفق.</p>
+        <dl><dt>الخط</dt><dd><span class="en">Rubik</span></dd>
+            <dt>الحركة</dt><dd>الشعارات تدور على الأفق، الأيقونات ترسم روحها، والمربع يقفز للمرحلة الحالية.</dd></dl>
+        <div class="sw"><i style="background:#0c0c0e"></i><i style="background:#f4f2ee"></i><i style="background:#5b8cff"></i><i style="background:#2fd08a"></i><i style="background:#ff5c93"></i><i style="background:#ff8a3d"></i></div>
+      </div>
+    </a>
+  </div>
+</main>
+</body>
+</html>

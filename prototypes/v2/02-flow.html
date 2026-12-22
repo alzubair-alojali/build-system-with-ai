@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الاتجاه 2 · تيار</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="deck.css">
+<style>
+/* Direction 2 · تيار (Flow) — light, cool, one cobalt.
+   Lines drift behind every slide, the tool logos stream past, and one blue circle
+   travels from slide to slide. */
+:root {
+  --bg: #f3f5f9; --ink: #0b1020; --muted: #56607a; --faint: #8b93a7; --line: #dde2ec; --card: #ffffff;
+  --blue: #1f49ff; --blue-soft: #e4e9ff; --fx: 31,73,255;
+  --f-b: "Alexandria", system-ui, sans-serif; --f-en: "JetBrains Mono", ui-monospace, monospace;
+  --shadow: 0 2px 4px rgba(11, 16, 32, .04), 0 16px 40px rgba(11, 16, 32, .07);
+}
+.stage { font-family: var(--f-b); font-size: 30px; line-height: 1.55; }
+
+/* the travelling circle */
+.orb { position: absolute; left: 0; top: 0; width: 1000px; height: 1000px; border-radius: 50%; background: var(--blue);
+  transform: translate(var(--x), var(--y)) scale(var(--s)); transform-origin: 0 0; transition: transform .6s var(--ease-io); }
+html[data-slide="1"] .orb { --x: 1650px; --y: -430px; --s: .62; }
+html[data-slide="2"] .orb { --x: -210px; --y: -210px; --s: .44; }
+html[data-slide="3"] .orb { --x: 1720px; --y: 860px;  --s: .4; }
+html[data-slide="4"] .orb { --x: -190px; --y: 870px;  --s: .4; }
+html[data-slide="5"] .orb { --x: 855px;  --y: 92px;   --s: .21; }
+
+.foot { position: absolute; inset: auto 72px 44px; z-index: 5; display: flex; justify-content: center; }
+.dots { display: flex; gap: 10px; }
+.dots i { width: 10px; height: 10px; border-radius: 999px; background: #cfd5e2; transition: width .35s var(--ease-io), background .35s; }
+html[data-slide="1"] .dots i:nth-child(1), html[data-slide="2"] .dots i:nth-child(2), html[data-slide="3"] .dots i:nth-child(3),
+html[data-slide="4"] .dots i:nth-child(4), html[data-slide="5"] .dots i:nth-child(5) { width: 44px; background: var(--blue); }
+
+.slide { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 90px 96px 110px; }
+.kicker { font-size: 25px; font-weight: 500; color: var(--blue); }
+.h { font-weight: 700; font-size: 70px; line-height: 1.3; margin-top: 6px; }
+.pill { display: inline-flex; align-items: center; gap: 12px; height: 64px; padding: 0 26px; border-radius: 999px; background: var(--card);
+  box-shadow: var(--shadow); font-size: 25px; font-weight: 500; white-space: nowrap; }
+.pill .logo { width: 32px; height: 32px; }
+.pill .ico { width: 26px; height: 26px; color: var(--blue); }
+.pill.tool { direction: ltr; font-size: 25px; }
+
+/* ---------- 1 · title ---------- */
+.s-title { justify-content: flex-start; padding-top: 170px; }
+.s-title h1 { font-weight: 800; font-size: 128px; line-height: 1.22; margin-top: 14px; }
+.meta { display: flex; gap: 14px; margin-top: 44px; }
+.streams { position: absolute; inset: auto 0 118px; display: grid; gap: 18px; }
+.marquee { position: relative; direction: ltr; overflow: hidden; padding: 14px 0 30px; margin-bottom: -30px; }
+.marquee::before, .marquee::after { content: ""; position: absolute; top: 0; bottom: 0; width: 280px; z-index: 1; }
+.marquee::before { left: 0; background: linear-gradient(90deg, var(--bg), transparent); }
+.marquee::after { right: 0; background: linear-gradient(270deg, var(--bg), transparent); }
+.mq { display: flex; gap: 16px; width: max-content; animation: mq var(--d, 40s) linear infinite; }
+.mq.rev { animation-direction: reverse; }
+@keyframes mq { to { transform: translateX(calc(-50% - 8px)); } }
+.qr { position: absolute; inset: 64px auto auto 72px; display: flex; align-items: center; gap: 16px; padding: 14px 22px 14px 16px;
+  background: var(--card); border-radius: 26px; box-shadow: var(--shadow); font-size: 19px; color: var(--muted); text-align: start; }
+.qr .ico { width: 62px; height: 62px; color: var(--ink); }
+.qr b { display: block; font-size: 22px; font-weight: 700; color: var(--ink); }
+
+/* ---------- 2 · the core idea ---------- */
+.q { font-weight: 300; font-size: 94px; line-height: 1.36; margin-top: 22px; color: var(--muted); }
+.q strong { display: block; color: var(--ink); font-weight: 700; }
+.hl { position: relative; display: inline-block; padding: 0 .28em; color: #fff; z-index: 0; }
+.hl::before { content: ""; position: absolute; inset: .08em 0 -.14em; border-radius: 999px; background: var(--blue); z-index: -1;
+  transform: scaleX(0); transform-origin: right; transition: transform .38s var(--ease-io) .12s; }
+.on .hl::before { transform: none; }
+.three { list-style: none; display: grid; grid-template-columns: repeat(3, 400px); gap: 24px; margin-top: 66px; }
+.three li { display: flex; flex-direction: column; align-items: center; gap: 18px; padding: 34px 0 32px; background: var(--card);
+  border-radius: 36px; box-shadow: var(--shadow); font-size: 46px; font-weight: 700; line-height: 1.3; transition-timing-function: var(--spring); }
+.three .badge { width: 92px; height: 92px; border-radius: 50%; background: var(--blue-soft); color: var(--blue); display: grid; place-items: center;
+  animation: bob 3.6s ease-in-out infinite; animation-delay: calc(var(--i) * -1.2s); }
+.three .ico { width: 46px; height: 46px; }
+
+/* ---------- 3 · tools ---------- */
+.panel { width: 1680px; margin-top: 40px; background: var(--card); border-radius: 40px; box-shadow: var(--shadow); padding: 8px 14px; }
+.row { display: grid; grid-template-columns: 300px 1fr; align-items: center; min-height: 122px; padding: 0 34px; border-radius: 30px;
+  transition: opacity .3s, background .3s; }
+.row + .row { box-shadow: 0 -1.5px 0 var(--line); }
+.row h3 { font-weight: 700; font-size: 36px; direction: ltr; text-align: right; }
+.row .ex { display: flex; flex-wrap: wrap; gap: 12px; }
+.row .pill { background: var(--bg); box-shadow: none; transition: background .3s, box-shadow .3s; }
+.row .pill .logo { animation: bob 4s ease-in-out infinite; animation-delay: calc(var(--n, 0) * -.8s); }
+.s-tools[data-at="1"] .row:not(.agents) { opacity: .38; }
+.s-tools[data-at="1"] .agents { background: var(--blue-soft); box-shadow: none; }
+.s-tools[data-at="1"] .agents .pill { background: #fff; box-shadow: 0 0 0 2.5px var(--blue); }
+.note { display: inline-flex; align-items: center; height: 70px; padding: 0 36px; margin-top: 28px; border-radius: 999px;
+  background: var(--blue); color: #fff; font-size: 28px; font-weight: 500; }
+
+/* ---------- 4 · the workflow map ---------- */
+.map { position: relative; width: 1728px; margin-top: 40px; }
+.track + .track { margin-top: 64px; }
+.tl { display: inline-flex; align-items: center; gap: 12px; font-size: 26px; font-weight: 500; color: var(--muted); margin-bottom: 20px; }
+.tl .ico { width: 26px; height: 26px; color: var(--blue); animation: spin 6s linear infinite; }
+.nodes { list-style: none; position: relative; display: grid; grid-template-columns: repeat(5, 1fr); text-align: center; }
+.nodes::before { content: ""; position: absolute; inset: 41px 172px auto; height: 2.5px; --flow: #b9c2d6;
+  background: repeating-linear-gradient(90deg, var(--flow) 0 12px, transparent 12px 24px); background-size: 24px 100%; animation: march .9s linear infinite; }
+.nodes::after { content: ""; position: absolute; top: 35px; right: 172px; width: 14px; height: 14px; border-radius: 50%; background: var(--blue);
+  animation: comet 3.4s linear infinite; }
+@keyframes comet { from { transform: translateX(0); } to { transform: translateX(-1384px); } }
+.nodes li { position: relative; z-index: 1; }
+.nodes .pill { height: 84px; padding: 0 26px; font-size: 26px; color: var(--muted); transition: color .3s, background .3s, box-shadow .3s; }
+.nodes .pill.en { font-family: var(--f-en); }
+.nodes .pill.ar { font-size: 29px; font-weight: 700; }
+.nodes .pill .ico { color: currentColor; transition: color .3s; }
+.nodes small { display: block; font-size: 20px; color: var(--faint); margin-top: 8px; }
+.nodes li.is-done .pill { color: var(--ink); background: var(--blue-soft); box-shadow: none; }
+.nodes li.is-here .pill { color: #fff; background: var(--blue); box-shadow: 0 14px 34px rgba(31, 73, 255, .32); }
+.glide { border-radius: 999px; border: 3px solid var(--blue); z-index: 2; transition-timing-function: var(--spring), var(--ease-io), var(--ease-io), linear; }
+
+/* ---------- 5 · stage opener ---------- */
+.s-stage { justify-content: flex-start; padding-top: 92px; }
+.s-stage .num { width: 210px; height: 210px; display: grid; place-items: center; color: #fff; font-weight: 800; font-size: 124px; line-height: 1; position: relative; z-index: 1; }
+.is-active.s-stage .num { animation: fade-in .25s linear .35s both; }
+.s-stage .kicker { margin-top: 26px; }
+.s-stage h2 { font-weight: 800; font-size: 196px; line-height: 1.2; }
+.s-stage .sub { font-size: 42px; font-weight: 300; color: var(--muted); }
+.s-stage .sub .en { font-size: .8em; font-weight: 500; color: var(--ink); }
+.s-stage .nodes { width: 1560px; margin-top: 58px; }
+.s-stage .nodes::before { inset: 31px 156px auto; }
+.s-stage .nodes::after { top: 25px; right: 156px; animation-name: comet-s; }
+@keyframes comet-s { from { transform: translateX(0); } to { transform: translateX(-1248px); } }
+.s-stage .nodes .pill { height: 64px; font-size: 22px; padding: 0 22px; }
+.s-stage .nodes .pill.ar { font-size: 25px; }
+</style>
+</head>
+<body>
+<main class="stage">
+  <canvas data-fx="flow"></canvas>
+  <div class="orb" aria-hidden="true"></div>
+  <footer class="foot"><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></footer>
+
+  <!-- 1 · title -->
+  <section class="slide s-title">
+    <p class="kicker in" style="--i:0">ورشة عملية</p>
+    <h1 class="in" style="--i:1">بناء الأنظمة والتطبيقات<br>بالذكاء الاصطناعي</h1>
+    <p class="meta in" style="--i:3">
+      <span class="pill"><i class="ico" data-icon="user"></i>الزبير الاوجلي</span>
+      <span class="pill"><i class="ico" data-icon="calendar"></i>22 ديسمبر 2026</span>
+      <span class="pill"><i class="ico" data-icon="clock"></i>3 ساعات</span>
+    </p>
+    <div class="streams in" style="--i:5" aria-hidden="true">
+      <div class="marquee"><div class="mq" style="--d:46s">
+        <span class="pill tool"><i class="logo" data-logo="claudecode"></i>Claude Code</span><span class="pill tool"><i class="logo" data-logo="cursor"></i>Cursor</span>
+        <span class="pill tool"><i class="logo" data-logo="chatgpt"></i>ChatGPT</span><span class="pill tool"><i class="logo" data-logo="lovable"></i>Lovable</span>
+        <span class="pill tool"><i class="logo" data-logo="antigravity"></i>Antigravity</span><span class="pill tool"><i class="logo" data-logo="v0"></i>v0</span>
+        <span class="pill tool"><i class="logo" data-logo="codex"></i>Codex</span><span class="pill tool"><i class="logo" data-logo="windsurf"></i>Windsurf</span>
+      </div></div>
+      <div class="marquee"><div class="mq rev" style="--d:54s">
+        <span class="pill tool"><i class="logo" data-logo="geminicli"></i>Gemini CLI</span><span class="pill tool"><i class="logo" data-logo="claude"></i>Claude</span>
+        <span class="pill tool"><i class="logo" data-logo="bolt"></i>Bolt</span><span class="pill tool"><i class="logo" data-logo="opencode"></i>OpenCode</span>
+        <span class="pill tool"><i class="logo" data-logo="claudecode"></i>Claude Code</span><span class="pill tool"><i class="logo" data-logo="antigravity"></i>Antigravity</span>
+        <span class="pill tool"><i class="logo" data-logo="codex"></i>Codex</span><span class="pill tool"><i class="logo" data-logo="cursor"></i>Cursor</span>
+      </div></div>
+    </div>
+    <div class="qr in" style="--i:6"><i class="ico" data-icon="qr-code"></i><p><b>الـ <span class="en">repo</span></b>مكان الـ <span class="en">QR code</span></p></div>
+  </section>
+
+  <!-- 2 · the core idea -->
+  <section class="slide s-idea">
+    <p class="kicker in" style="--i:0">الفكرة الأساسية</p>
+    <blockquote class="q">
+      <span class="in" style="--i:1; display:block">كتابة الكود بالـ <span class="lat">AI</span> صارت رخيصة.</span>
+      <strong data-step="1">الشي الغالي توّا هو <span class="hl">الوضوح</span></strong>
+    </blockquote>
+    <ul class="three">
+      <li data-step="2" style="--i:0"><span class="badge"><i class="ico" data-icon="blocks"></i></span>شن نبنو</li>
+      <li data-step="2" style="--i:1"><span class="badge"><i class="ico" data-icon="users"></i></span>ولمين</li>
+      <li data-step="2" style="--i:2"><span class="badge"><i class="ico" data-icon="eye"></i></span>وكيف يبان</li>
+    </ul>
+  </section>
+
+  <!-- 3 · tools -->
+  <section class="slide s-tools">
+    <p class="kicker in" style="--i:0">الأساسيات</p>
+    <h2 class="h in" style="--i:1">أشهر أدوات الـ <span class="lat">AI</span> في كتابة الكود</h2>
+    <div class="panel pop" style="--i:2">
+      <div class="row"><h3>Chat</h3><p class="ex"><span class="pill tool"><i class="logo" data-logo="chatgpt" style="--n:0"></i>ChatGPT</span><span class="pill tool"><i class="logo" data-logo="claude" style="--n:1"></i>Claude</span></p></div>
+      <div class="row"><h3>App builders</h3><p class="ex"><span class="pill tool"><i class="logo" data-logo="lovable" style="--n:2"></i>Lovable</span><span class="pill tool"><i class="logo" data-logo="bolt" style="--n:3"></i>Bolt</span><span class="pill tool"><i class="logo" data-logo="v0" style="--n:4"></i>v0</span></p></div>
+      <div class="row"><h3>IDE</h3><p class="ex"><span class="pill tool"><i class="logo" data-logo="cursor" style="--n:1"></i>Cursor</span><span class="pill tool"><i class="logo" data-logo="windsurf" style="--n:3"></i>Windsurf</span></p></div>
+      <div class="row agents"><h3>CLI / agents</h3><p class="ex"><span class="pill tool"><i class="logo" data-logo="claudecode" style="--n:0"></i>Claude Code</span><span class="pill tool"><i class="logo" data-logo="codex" style="--n:2"></i>Codex</span><span class="pill tool"><i class="logo" data-logo="geminicli" style="--n:4"></i>Gemini CLI</span><span class="pill tool"><i class="logo" data-logo="opencode" style="--n:1"></i>OpenCode</span><span class="pill tool"><i class="logo" data-logo="antigravity" style="--n:3"></i>Antigravity</span></p></div>
+    </div>
+    <p class="note" data-step="1">اللي نستعملوه في الوركشوب</p>
+  </section>
+
+  <!-- 4 · the workflow map -->
+  <section class="slide s-map" data-steps="3">
+    <p class="kicker in" style="--i:0">خريطة الـ <span class="en">workflow</span></p>
+    <h2 class="h in" style="--i:1">طريقتي، مبنية على <span class="lat">Matt Pocock skills</span></h2>
+    <div class="map">
+      <div class="track in" style="--i:2">
+        <p class="tl">مرة وحدة للمشروع</p>
+        <ol class="nodes">
+          <li data-node="setup"><span class="pill en" data-anchor><i class="ico" data-icon="settings"></i>setup</span><small class="en">matt-pocock-skills</small></li>
+          <li data-node="grill"><span class="pill en" data-anchor><i class="ico" data-icon="message-circle-question-mark"></i>grill-with-docs</span></li>
+          <li data-node="prd"><span class="pill en" data-anchor><i class="ico" data-icon="file-text"></i>PRD.md</span></li>
+          <li data-node="plan"><span class="pill en" data-anchor><i class="ico" data-icon="list-checks"></i>plan.md</span></li>
+          <li data-node="design"><span class="pill ar" data-anchor><i class="ico" data-icon="palette"></i>التصميم</span></li>
+        </ol>
+      </div>
+      <div class="track in" style="--i:4">
+        <p class="tl"><i class="ico" data-icon="repeat"></i>لكل <span class="en">phase</span>، في <span class="en">session</span> جديدة</p>
+        <ol class="nodes">
+          <li data-node="grill2"><span class="pill en" data-anchor><i class="ico" data-icon="message-circle-question-mark"></i>grill-with-docs</span><small>اختياري</small></li>
+          <li data-node="spec"><span class="pill en" data-anchor><i class="ico" data-icon="file-code"></i>to-spec</span></li>
+          <li data-node="tickets"><span class="pill en" data-anchor><i class="ico" data-icon="ticket"></i>to-tickets</span></li>
+          <li data-node="implement"><span class="pill en" data-anchor><i class="ico" data-icon="code-xml"></i>implement</span></li>
+          <li data-node="review"><span class="pill en" data-anchor><i class="ico" data-icon="search-check"></i>review</span></li>
+        </ol>
+      </div>
+      <div class="glide" data-marker data-targets="setup|prd|implement" data-pad="9"></div>
+    </div>
+  </section>
+
+  <!-- 5 · stage opener -->
+  <section class="slide s-stage">
+    <div class="num">2</div>
+    <p class="kicker in" style="--i:2">المرحلة الثانية</p>
+    <h2 class="in" style="--i:3">الـ <span class="lat">PRD</span></h2>
+    <p class="sub in" style="--i:4"><span class="en">SRS</span> مقابل <span class="en">PRD</span></p>
+    <ol class="nodes in" style="--i:6">
+      <li class="is-done"><span class="pill en"><i class="ico" data-icon="settings"></i>setup</span></li>
+      <li class="is-done"><span class="pill en"><i class="ico" data-icon="message-circle-question-mark"></i>grill-with-docs</span></li>
+      <li class="is-here"><span class="pill en"><i class="ico" data-icon="file-text"></i>PRD.md</span></li>
+      <li><span class="pill en"><i class="ico" data-icon="list-checks"></i>plan.md</span></li>
+      <li><span class="pill ar"><i class="ico" data-icon="palette"></i>التصميم</span></li>
+    </ol>
+  </section>
+
+</main>
+<script>document.querySelectorAll('.mq').forEach(function (m) { m.innerHTML += m.innerHTML; });</script>
+<script src="assets.js"></script>
+<script src="fx.js"></script>
+<script src="deck.js"></script>
+</body>
+</html>

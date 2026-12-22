@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>بناء الأنظمة والتطبيقات بالذكاء الاصطناعي</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="deck.css?v=7">
+</head>
+<body>
+<!-- Keys: Space / Enter / ArrowLeft / ArrowDown / PageDown / click = next · ArrowRight / ArrowUp / PageUp / Backspace = back
+     Home / End · F = fullscreen · R = replay the slide · type a number then Enter = jump to that slide
+     B = show or hide the break slide
+     P = presenter window (what is on now, and what comes next) -->
+<main class="stage">
+  <canvas data-fx="orbits"></canvas>
+  <div class="bar"></div>
+  <footer class="foot">
+    <span>ورشة · بناء الأنظمة والتطبيقات بالذكاء الاصطناعي</span>
+    <span class="en"><b data-deck="index">01</b> / <span data-deck="total">45</span></span>
+  </footer>
+
+  <!-- ====================== الافتتاح ====================== -->
+
+  <!-- 1 · title. Rings from the centre out, in the order of the tools slide: Chat, App builders, IDE, CLI / agents. -->
+  <section class="slide s-title" data-kind="quiet">
+    <div class="sys pop" style="--i:0" aria-hidden="true">
+      <div class="ring" style="--r:150px; --d:38s">
+        <span class="sat" style="--a:30deg"><i class="sq"><i class="logo" data-logo="chatgpt"></i></i></span>
+        <span class="sat" style="--a:210deg"><i class="sq"><i class="logo" data-logo="claude"></i></i></span>
+      </div>
+      <div class="ring rev" style="--r:228px; --d:52s">
+        <span class="sat" style="--a:80deg"><i class="sq"><i class="logo" data-logo="lovable"></i></i></span>
+        <span class="sat" style="--a:200deg"><i class="sq"><i class="logo" data-logo="bolt"></i></i></span>
+        <span class="sat" style="--a:320deg"><i class="sq"><i class="logo" data-logo="v0"></i></i></span>
+      </div>
+      <div class="ring" style="--r:306px; --d:68s">
+        <span class="sat" style="--a:130deg"><i class="sq"><i class="logo" data-logo="cursor"></i></i></span>
+        <span class="sat" style="--a:310deg"><i class="sq"><i class="logo" data-logo="windsurf"></i></i></span>
+      </div>
+      <div class="ring rev" style="--r:384px; --d:86s">
+        <span class="sat" style="--a:10deg"><i class="sq"><i class="logo" data-logo="claudecode"></i></i></span>
+        <span class="sat" style="--a:82deg"><i class="sq"><i class="logo" data-logo="codex"></i></i></span>
+        <span class="sat" style="--a:154deg"><i class="sq"><i class="logo" data-logo="geminicli"></i></i></span>
+        <span class="sat" style="--a:226deg"><i class="sq"><i class="logo" data-logo="opencode"></i></i></span>
+        <span class="sat" style="--a:298deg"><i class="sq"><i class="logo" data-logo="antigravity"></i></i></span>
+      </div>
+      <div class="core"><i class="ico" data-icon="sparkles"></i></div>
+    </div>
+    <div class="col">
+      <p class="kicker in" style="--i:1">ورشة عملية</p>
+      <h1 class="in" style="--i:2">بناء الأنظمة والتطبيقات<em>بالذكاء الاصطناعي</em></h1>
+      <ul class="meta in" style="--i:4">
+        <li class="surface"><i class="ico" data-icon="user"></i>الزبير الاوجلي</li>
+        <li class="surface"><i class="ico" data-icon="calendar"></i>22 ديسمبر 2026</li>
+        <li class="surface"><i class="ico" data-icon="clock"></i>3 ساعات</li>
+      </ul>
+      <div class="qr in" style="--i:6">
+        <i class="sq"><i class="logo" data-logo="qr"></i></i>
+        <p><b>الـ <span class="en">repo</span></b>البرزنتيشن والـ <span class="en">handbook</span><span class="en url">github.com/alzubair-alojali/build-system-with-ai</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 · the customer's request (full text: customer/customer-request.pdf) -->
+  <section class="slide s-teaser s-client">
+    <div class="letter surface pop" style="--i:0">
+      <p class="letter-head"><i class="sq p"><i class="ico" data-icon="user-round"></i></i><span><b>الحاج فتحي</b><small>صاحب محل مواد غذائية</small></span></p>
+      <p class="say">«نكتب ديون الزباين في كراسة، ونبي برنامج يعوّضها»</p>
+      <ul>
+        <li class="in" style="--i:4"><i class="ico" data-icon="user-round"></i>نضيف الزبون ورقم تليفونه</li>
+        <li class="in" style="--i:5"><i class="ico" data-icon="notebook-pen"></i>نسجّل عليه الدين</li>
+        <li class="in" style="--i:6"><i class="ico" data-icon="hand-coins"></i>نسجّل اللي دفعه، حتى لو جزء</li>
+        <li class="in" style="--i:7"><i class="ico" data-icon="wallet"></i>نشوف قداش باقي عليه</li>
+        <li class="in" style="--i:8"><i class="ico" data-icon="smile"></i>ساهل، وبالعربي، ومن التليفون</li>
+      </ul>
+    </div>
+    <div class="col">
+      <p class="kicker in" style="--i:1"><i class="ico" data-icon="message-square-text"></i>طلب الزبون</p>
+      <h2 class="in" style="--i:2">جانا زبون يبي منظومة</h2>
+      <p class="sub in" style="--i:3">هذا كلامه هو، بدون أي تفاصيل تقنية</p>
+      <p class="note" data-step="1"><i class="ico" data-icon="circle-question-mark"></i>من وين نبدو؟</p>
+    </div>
+  </section>
+
+  <!-- 3 · teaser: the demo project -->
+  <section class="slide s-teaser">
+    <div class="app surface pop" style="--i:0" aria-hidden="true">
+      <div class="app-bar"><b>دفتر الديون</b><span><i></i><i></i><i></i></span></div>
+      <div class="app-sum"><div><small>إجمالي الديون</small><b>1,240 <span>د.ل</span></b></div><span class="chip p"><i class="ico" data-icon="plus"></i>دين جديد</span></div>
+      <ul class="app-rows">
+        <li><i class="sq flat"><i class="ico" data-icon="user-round"></i></i><b>محمد علي</b><span>450 د.ل</span></li>
+        <li><i class="sq flat"><i class="ico" data-icon="user-round"></i></i><b>سالم فرج</b><span>320 د.ل</span></li>
+        <li><i class="sq flat"><i class="ico" data-icon="user-round"></i></i><b>خالد عمر</b><span>285 د.ل</span></li>
+        <li><i class="sq flat"><i class="ico" data-icon="user-round"></i></i><b>أحمد يوسف</b><span>185 د.ل</span></li>
+      </ul>
+    </div>
+    <div class="col">
+      <p class="kicker in" style="--i:1"><i class="ico" data-icon="store"></i>مشروع الديمو</p>
+      <h2 class="in" style="--i:2">دفتر الديون للمحلات</h2>
+      <p class="sub in" style="--i:3">هذا نوع الشي اللي حا نتعلمو نبنوه</p>
+      <p class="note in" style="--i:5"><i class="ico" data-icon="timer"></i>نشوفوه شغّال في 30 ثانية</p>
+    </div>
+  </section>
+
+  <!-- 4 · the opening question -->
+  <section class="slide s-ask">
+    <i class="ico qm a" data-icon="circle-question-mark" aria-hidden="true"></i><i class="ico qm b" data-icon="circle-question-mark" aria-hidden="true"></i>
+    <i class="ico qm c" data-icon="circle-question-mark" aria-hidden="true"></i><i class="ico qm d" data-icon="circle-question-mark" aria-hidden="true"></i>
+    <p class="kicker in" style="--i:0">سؤال قبل ما نبدو</p>
+    <h2 class="ask in" style="--i:1">شن أهم سبب في نجاح أي مشروع أو تطبيق؟</h2>
+    <div class="guesses">
+      <span class="chip guess" data-step="1" style="--i:0">الكود النظيف</span>
+      <span class="chip guess" data-step="1" style="--i:1">التصميم الجميل</span>
+    </div>
+    <div class="answer" data-step="2">
+      <b>إنه يحل <em>مشكلة حقيقية</em></b>
+      <small>مش إن شكله جميل والكود نظيف</small>
+    </div>
+  </section>
+
+  <!-- 5 · the core idea -->
+  <section class="slide s-idea">
+    <p class="kicker in" style="--i:0">الفكرة الأساسية</p>
+    <blockquote class="q">
+      <span class="in" style="--i:1; display:block">كتابة الكود بالـ <span class="lat">AI</span> صارت رخيصة.</span>
+      <strong data-step="1">الشي الغالي توّا هو <em>الوضوح</em></strong>
+    </blockquote>
+    <ul class="three">
+      <li class="surface" data-step="2" style="--i:0"><i class="sq p float" style="--n:0"><i class="ico draw" data-icon="blocks"></i></i>شن نبنو</li>
+      <li class="surface" data-step="2" style="--i:1"><i class="sq p float" style="--n:1"><i class="ico draw" data-icon="users"></i></i>ولمين</li>
+      <li class="surface" data-step="2" style="--i:2"><i class="sq p float" style="--n:2"><i class="ico draw" data-icon="eye"></i></i>وكيف يبان</li>
+    </ul>
+  </section>
+
+  <!-- 6 · every part of the workshop serves that idea -->
+  <section class="slide s-threads">
+    <p class="kicker in" style="--i:0">الفكرة الأساسية</p>
+    <h2 class="h in" style="--i:1">كل جزء في الوركشوب يخدم <em>الوضوح</em></h2>
+    <ul class="threads">
+      <li class="surface in" style="--i:2"><i class="sq p float" style="--n:0"><i class="ico" data-icon="message-circle-question-mark"></i></i><small>الـ <span class="en">PRD</span> والـ <span class="en">grilling</span></small><i class="ico go" data-icon="arrow-down" style="--n:0"></i><b>وضوح المشكلة</b></li>
+      <li class="surface in" style="--i:3"><i class="sq p float" style="--n:1"><i class="ico" data-icon="list-checks"></i></i><small>الـ <span class="en">phases</span> والـ <span class="en">tickets</span></small><i class="ico go" data-icon="arrow-down" style="--n:1"></i><b>وضوح الخطوات</b></li>
+      <li class="surface in" style="--i:4"><i class="sq p float" style="--n:2"><i class="ico" data-icon="palette"></i></i><small>التصميم بالـ <span class="en">directions</span> والـ <span class="en">iterations</span></small><i class="ico go" data-icon="arrow-down" style="--n:2"></i><b>وضوح الشكل</b></li>
+      <li class="surface in" style="--i:5"><i class="sq p float" style="--n:3"><i class="ico" data-icon="search-check"></i></i><small>المراجعة</small><i class="ico go" data-icon="arrow-down" style="--n:3"></i><b>وضوح إن الكود صح</b></li>
+    </ul>
+  </section>
+
+  <!-- ====================== الجزء الأول: الأساسيات ====================== -->
+
+  <!-- 7 · tools -->
+  <section class="slide s-tools">
+    <p class="kicker in" style="--i:0">الأساسيات</p>
+    <h2 class="h in" style="--i:1">أشهر أدوات الـ <span class="lat">AI</span> في كتابة الكود</h2>
+    <div class="cols">
+      <div class="colm surface in" style="--i:2"><h3>Chat</h3>
+        <p class="item"><i class="sq float" style="--n:0"><i class="logo" data-logo="chatgpt"></i></i>ChatGPT</p>
+        <p class="item"><i class="sq float" style="--n:1"><i class="logo" data-logo="claude"></i></i>Claude</p></div>
+      <div class="colm surface in" style="--i:3"><h3>App builders</h3>
+        <p class="item"><i class="sq float" style="--n:2"><i class="logo" data-logo="lovable"></i></i>Lovable</p>
+        <p class="item"><i class="sq float" style="--n:3"><i class="logo" data-logo="bolt"></i></i>Bolt</p>
+        <p class="item"><i class="sq float" style="--n:4"><i class="logo" data-logo="v0"></i></i>v0</p></div>
+      <div class="colm surface in" style="--i:4"><h3>IDE</h3>
+        <p class="item"><i class="sq float" style="--n:1"><i class="logo" data-logo="cursor"></i></i>Cursor</p>
+        <p class="item"><i class="sq float" style="--n:3"><i class="logo" data-logo="windsurf"></i></i>Windsurf</p></div>
+      <div class="colm surface agents in" style="--i:5"><h3>CLI / agents</h3>
+        <p class="item"><i class="sq float" style="--n:0"><i class="logo" data-logo="claudecode"></i></i>Claude Code</p>
+        <p class="item"><i class="sq float" style="--n:2"><i class="logo" data-logo="codex"></i></i>Codex</p>
+        <p class="item"><i class="sq float" style="--n:4"><i class="logo" data-logo="geminicli"></i></i>Gemini CLI</p>
+        <p class="item"><i class="sq float" style="--n:1"><i class="logo" data-logo="opencode"></i></i>OpenCode</p>
+        <p class="item"><i class="sq float" style="--n:3"><i class="logo" data-logo="antigravity"></i></i>Antigravity</p></div>
+    </div>
+    <p class="note" data-step="1">اللي نستعملوه في الوركشوب</p>
+  </section>
+
+  <!-- 8 · why agents -->
+  <section class="slide s-agent">
+    <p class="kicker in" style="--i:0">الأساسيات</p>
+    <h2 class="h in" style="--i:1">ليش نستعملو الـ <span class="lat">agents</span>؟</h2>
+    <div class="split">
+      <ul class="caps">
+        <li class="surface in" style="--i:2"><i class="sq p"><i class="ico" data-icon="folder"></i></i><span>يقرا ملفات المشروع كلها</span></li>
+        <li class="surface in" style="--i:3"><i class="sq p"><i class="ico" data-icon="square-terminal"></i></i><span>يشغّل الـ <span class="en">commands</span> بروحه</span></li>
+        <li class="surface in" style="--i:4"><i class="sq p"><i class="ico" data-icon="refresh-cw"></i></i><span>يجرّب، يشوف الغلط، ويصلّحه</span></li>
+        <li class="surface in" style="--i:5"><i class="sq p"><i class="ico" data-icon="puzzle"></i></i><span>يخدم بالـ <span class="en">skills</span> والـ <span class="en">MCP</span> والـ <span class="en">subagents</span></span></li>
+      </ul>
+      <div class="sys pop" style="--i:3" aria-hidden="true">
+        <div class="ring" style="--r:240px; --d:44s">
+          <span class="sat" style="--a:18deg"><i class="sq"><i class="logo" data-logo="claudecode"></i></i></span>
+          <span class="sat" style="--a:90deg"><i class="sq"><i class="logo" data-logo="codex"></i></i></span>
+          <span class="sat" style="--a:162deg"><i class="sq"><i class="logo" data-logo="geminicli"></i></i></span>
+          <span class="sat" style="--a:234deg"><i class="sq"><i class="logo" data-logo="opencode"></i></i></span>
+          <span class="sat" style="--a:306deg"><i class="sq"><i class="logo" data-logo="antigravity"></i></i></span>
+        </div>
+        <div class="core"><i class="ico" data-icon="bot"></i></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9 · the prompt, before and now -->
+  <section class="slide s-prompt">
+    <p class="kicker in" style="--i:0">الأساسيات</p>
+    <h2 class="h in" style="--i:1">شكل البرومبت: قبل وتوّا</h2>
+    <div class="pp">
+      <div class="pp-card surface in" style="--i:2">
+        <span class="chip flat">قبل</span>
+        <div class="pp-box">You are an expert… build me X with A, B, C
+          <i style="--w:100%; --n:0"></i><i style="--w:92%; --n:1"></i><i style="--w:97%; --n:2"></i><i style="--w:64%; --n:3"></i></div>
+        <p class="pp-cap">برومبت واحد طويل فيه كل شي، والـ <span class="en">AI</span> يخمّن الباقي.</p>
+      </div>
+      <div class="pp-card now" data-step="1">
+        <span class="chip">توّا</span>
+        <div class="pp-box">to-spec for phase 1 from plan.md</div>
+        <p class="pp-label">والسياق موجود في ملفات وفي الـ <span class="en">skills</span></p>
+        <div class="pp-files">
+          <span class="chip en"><i class="ico" data-icon="file-text"></i>PRD.md</span>
+          <span class="chip en"><i class="ico" data-icon="list-checks"></i>plan.md</span>
+          <span class="chip en"><i class="ico" data-icon="palette"></i>DESIGN.md</span>
+          <span class="chip en"><i class="ico" data-icon="book-open"></i>skills</span>
+        </div>
+        <p class="pp-cap">برومبت قصير، والـ <span class="en">AI</span> يلقى الباقي بروحه.</p>
+      </div>
+    </div>
+    <p class="note" data-step="2"><i class="ico" data-icon="message-circle-question-mark"></i><span>النقلة الأهم: الـ <span class="en">AI</span> هو اللي يسألك ويستجوبك (<span class="en">grilling</span>)</span></p>
+  </section>
+
+  <!-- 10 · why phases and tasks -->
+  <section class="slide s-why">
+    <p class="kicker in" style="--i:0">الأساسيات</p>
+    <h2 class="h in" style="--i:1">ليش نقسّمو المشروع لـ <span class="lat">phases</span> و <span class="lat">tasks</span>؟</h2>
+    <div class="lanes in" style="--i:2" aria-hidden="true">
+      <div class="lane surface"><span>برومبت واحد</span>
+        <div class="cells rot"><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i><i style="--k:3"></i><i style="--k:4"></i><i style="--k:5"></i><i style="--k:6"></i><i style="--k:7"></i><i style="--k:8"></i><i style="--k:9"></i><i style="--k:10"></i><i style="--k:11"></i><i style="--k:12"></i><i style="--k:13"></i></div>
+        <small>يضعف كل ما يطوّل</small></div>
+      <div class="lane surface"><span class="en">phases</span>
+        <div class="blocks">
+          <span class="blk"><i></i><i></i><i></i><b style="--k:0"><i class="ico" data-icon="check"></i></b></span>
+          <span class="blk"><i></i><i></i><i></i><b style="--k:1"><i class="ico" data-icon="check"></i></b></span>
+          <span class="blk"><i></i><i></i><i></i><b style="--k:2"><i class="ico" data-icon="check"></i></b></span>
+          <span class="blk"><i></i><i></i><i></i><b style="--k:3"><i class="ico" data-icon="check"></i></b></span>
+        </div>
+        <small>كل وحدة تتراجع بروحها</small></div>
+    </div>
+    <ul class="why">
+      <li class="surface" data-step="1"><i class="sq p"><i class="ico" data-icon="brain"></i></i>الموديل يضعف في المحادثات الطويلة<small class="en">context rot</small></li>
+      <li class="surface" data-step="2"><i class="sq p"><i class="ico" data-icon="layers"></i></i>الغلطة في الأول تتراكم على كل اللي بعدها</li>
+      <li class="surface" data-step="3"><i class="sq p"><i class="ico" data-icon="file-diff"></i></i><span>الـ <span class="en">diff</span> الصغير تقدر تراجعه، والكبير ما تقدرش</span></li>
+      <li class="surface" data-step="4"><i class="sq p"><i class="ico" data-icon="undo-2"></i></i><span>كل <span class="en">phase</span> تختبرها وترجع لها لو صار مشكل</span></li>
+      <li class="surface" data-step="5"><i class="sq p"><i class="ico" data-icon="split"></i></i><span>الـ <span class="en">tasks</span> المستقلة تخدم بالتوازي</span><small class="en">subagents</small></li>
+    </ul>
+  </section>
+
+  <!-- 11 · Skill, MCP, Subagent -->
+  <section class="slide s-three">
+    <p class="kicker in" style="--i:0">الأساسيات</p>
+    <h2 class="h in" style="--i:1">شن هي الـ <span class="lat">Skill</span> والـ <span class="lat">MCP</span> والـ <span class="lat">Subagent</span>؟</h2>
+    <ul class="trio">
+      <li class="surface" data-step="1">
+        <div class="viz" aria-hidden="true"><i class="sq p"><i class="ico" data-icon="book-open"></i></i><i class="flowline"></i><i class="sq"><i class="ico" data-icon="bot"></i></i></div>
+        <h3 class="en">Skill</h3>
+        <p>تعليمات جاهزة، الـ <span class="en">agent</span> يقراها وقت ما يحتاجها</p>
+        <div class="eg"><small>مثال من الوركشوب</small><div><span class="chip flat en">grill-with-docs</span></div></div>
+      </li>
+      <li class="surface" data-step="2">
+        <div class="viz" aria-hidden="true"><i class="sq"><i class="ico" data-icon="bot"></i></i><i class="flowline"></i><i class="sq p"><i class="logo" data-logo="mcp"></i></i><i class="flowline"></i><i class="sq"><i class="ico" data-icon="globe"></i></i></div>
+        <h3 class="en">MCP</h3>
+        <p>يوصل الـ <span class="en">agent</span> بأداة أو مصدر برّا</p>
+        <div class="eg"><small>مثال من الوركشوب</small><div><span class="chip flat en"><i class="logo"><img src="img/context7.png" alt=""></i>Context7</span><span class="chip flat en"><i class="logo" data-logo="playwright"></i>Playwright</span></div></div>
+      </li>
+      <li class="surface" data-step="3">
+        <div class="viz" aria-hidden="true"><i class="sq p"><i class="ico" data-icon="bot"></i></i><i class="flowline back"></i><i class="sq sm"><i class="ico" data-icon="bot"></i></i><i class="pkt"></i></div>
+        <h3 class="en">Subagent</h3>
+        <p><span class="en">agent</span> ثاني يخدم في سياق منفصل ويرجعلك النتيجة</p>
+        <div class="eg"><small>مثال من الوركشوب</small><div><span class="chip flat en">implement</span></div></div>
+      </li>
+    </ul>
+  </section>
+
+  <!-- 12 · the workflow map -->
+  <section class="slide s-map" data-steps="2">
+    <p class="kicker in" style="--i:0">خريطة الـ <span class="en">workflow</span></p>
+    <h2 class="h in" style="--i:1">الطريقة كاملة في خريطة وحدة</h2>
+    <div class="map">
+      <div class="track in" style="--i:2">
+        <p class="tl surface">مرة وحدة للمشروع</p>
+        <ol class="nodes">
+          <li><i class="dot"><i class="ico" data-icon="settings"></i></i><b class="en">setup</b><small class="en">matt-pocock-skills</small></li>
+          <li><i class="dot"><i class="ico" data-icon="message-circle-question-mark"></i></i><b class="en">grill-with-docs</b><small>الهدف <span class="en">PRD.md</span></small></li>
+          <li><i class="dot"><i class="ico" data-icon="file-text"></i></i><b class="en">PRD.md</b></li>
+          <li><i class="dot"><i class="ico" data-icon="list-checks"></i></i><b class="en">plan.md</b><small>مقسّم لـ <span class="en">phases</span></small></li>
+          <li><i class="dot"><i class="ico" data-icon="palette"></i></i><b class="ar">التصميم</b><small><span class="en">directions</span> ثم <span class="en">iterations</span></small></li>
+        </ol>
+      </div>
+      <div class="track in" style="--i:4">
+        <p class="tl surface"><i class="ico" data-icon="repeat"></i><span>لكل <span class="en">phase</span>، في <span class="en">session</span> جديدة</span></p>
+        <ol class="nodes">
+          <li><i class="dot"><i class="ico" data-icon="message-circle-question-mark"></i></i><b class="en">grill-with-docs</b><small>اختياري</small></li>
+          <li><i class="dot"><i class="ico" data-icon="file-code"></i></i><b class="en">to-spec</b></li>
+          <li><i class="dot"><i class="ico" data-icon="ticket"></i></i><b class="en">to-tickets</b></li>
+          <li><i class="dot"><i class="ico" data-icon="code-xml"></i></i><b class="en">implement</b></li>
+          <li><i class="dot"><i class="ico" data-icon="search-check"></i></i><b class="en">review</b></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- 13 · my way, built on Matt's -->
+  <section class="slide s-matt">
+    <p class="kicker in" style="--i:0">خريطة الـ <span class="en">workflow</span></p>
+    <h2 class="h in" style="--i:1">طريقتي أنا، مبنية على <span class="lat">Matt Pocock skills</span></h2>
+    <div class="chains">
+      <div class="chain surface in" style="--i:2">
+        <h3>السلسلة الرسمية عند <span class="en">Matt</span></h3>
+        <div class="links">
+          <span class="chip en">grill-with-docs</span><i class="ico go" data-icon="arrow-left"></i>
+          <span class="chip en">to-spec</span><i class="ico go" data-icon="arrow-left"></i>
+          <span class="chip en">to-tickets</span><i class="ico go" data-icon="arrow-left"></i>
+          <span class="chip en">implement</span><i class="ico go" data-icon="arrow-left"></i>
+          <span class="chip en">code-review</span><i class="ico go" data-icon="arrow-left"></i>
+          <span class="chip en">retro</span>
+        </div>
+      </div>
+      <div class="chain surface" data-step="1">
+        <h3>طريقتي <small>نفس الـ <span class="en">skills</span>، وزدت عليها ثلاثة حاجات قبل الكود</small></h3>
+        <div class="links">
+          <span class="lbl">مرة وحدة</span>
+          <span class="chip en">grill-with-docs</span><i class="ico go" data-icon="arrow-left"></i>
+          <span class="chip mine en">PRD.md</span><i class="ico go" data-icon="arrow-left"></i>
+          <span class="chip mine en">plan.md</span><i class="ico go" data-icon="arrow-left"></i>
+          <span class="chip mine">التصميم</span>
+        </div>
+        <div class="links">
+          <span class="lbl">لكل <span class="en">phase</span></span>
+          <span class="chip en">to-spec</span><i class="ico go" data-icon="arrow-left"></i>
+          <span class="chip en">to-tickets</span><i class="ico go" data-icon="arrow-left"></i>
+          <span class="chip en">implement</span><i class="ico go" data-icon="arrow-left"></i>
+          <span class="chip en">review</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================== الجزء الثاني: العملي ====================== -->
+
+  <!-- 14 · part two: the eight stages -->
+  <section class="slide s-part">
+    <p class="kicker in" style="--i:0">الجزء الثاني</p>
+    <h2 class="big in" style="--i:1">العملي</h2>
+    <p class="sub in" style="--i:2">في كل مرحلة: <b>المفهوم أول</b>، وبعدها <b>التطبيق</b></p>
+    <ol class="eight">
+      <li class="in" style="--i:3"><i class="sq"><i class="ico" data-icon="settings"></i></i>تجهيز المشروع</li>
+      <li class="in" style="--i:4"><i class="sq"><i class="ico" data-icon="file-text"></i></i><span>الـ <span class="en">PRD</span></span></li>
+      <li class="in" style="--i:5"><i class="sq"><i class="ico" data-icon="list-checks"></i></i><span class="en">plan.md</span></li>
+      <li class="in" style="--i:6"><i class="sq"><i class="ico" data-icon="palette"></i></i>التصميم</li>
+      <li class="in" style="--i:7"><i class="sq"><i class="ico" data-icon="ticket"></i></i><span><span class="en">spec</span> و <span class="en">tickets</span></span></li>
+      <li class="in" style="--i:8"><i class="sq"><i class="ico" data-icon="code-xml"></i></i><span class="en">implement</span></li>
+      <li class="in" style="--i:9"><i class="sq"><i class="ico" data-icon="search-check"></i></i>التأكد من الكود</li>
+      <li class="in" style="--i:10"><i class="sq"><i class="ico" data-icon="rocket"></i></i>النشر<small>نظري</small></li>
+    </ol>
+    <p class="note" data-step="1"><i class="ico" data-icon="hammer"></i><span>نطبقو مع بعض لين دورة وحدة على <span class="en">Phase 1</span>، والباقي تكملوه من الـ <span class="en">handbook</span></span></p>
+  </section>
+
+  <!-- ---------- المرحلة 1: تجهيز المشروع ---------- -->
+
+  <!-- 15 · stage 1 opener -->
+  <section class="slide s-stage" data-kind="quiet" style="--hs:138px">
+    <div class="scene pop" style="--i:0" aria-hidden="true">
+      <div class="doc surface">
+        <p class="doc-head"><i class="logo" data-logo="git"></i>commits</p>
+        <div class="rowl"><b style="--n:0"><i class="ico" data-icon="check"></i></b><i class="l" style="--w:78%; --n:0"></i></div>
+        <div class="rowl"><b style="--n:1"><i class="ico" data-icon="check"></i></b><i class="l" style="--w:62%; --n:1"></i></div>
+        <div class="rowl"><b style="--n:2"><i class="ico" data-icon="check"></i></b><i class="l" style="--w:84%; --n:2"></i></div>
+        <div class="rowl"><b style="--n:3"><i class="ico" data-icon="check"></i></b><i class="l" style="--w:54%; --n:3"></i></div>
+        <div class="rowl"><b style="--n:4"><i class="ico" data-icon="check"></i></b><i class="l" style="--w:72%; --n:4"></i></div>
+        <div class="rowl"><b style="--n:5"><i class="ico" data-icon="check"></i></b><i class="l" style="--w:66%; --n:5"></i></div>
+        <div class="rowl"><b style="--n:6"><i class="ico" data-icon="check"></i></b><i class="l" style="--w:80%; --n:6"></i></div>
+      </div>
+      <i class="sq bubble b1"><i class="logo" data-logo="node"></i></i>
+      <i class="sq p bubble b2"><i class="ico" data-icon="folder-plus"></i></i>
+    </div>
+    <div class="col">
+      <p class="num in" style="--i:1"><b>01</b> / 08</p>
+      <p class="kicker in" style="--i:2">المرحلة الأولى</p>
+      <h2 class="in" style="--i:3">تجهيز المشروع</h2>
+      <p class="sub in" style="--i:4"><b class="en">Git</b> كشبكة أمان، وبعدها الـ <b class="en">setup</b></p>
+    </div>
+    <ol class="mini in" style="--i:6" data-stage="1"></ol>
+  </section>
+
+  <!-- 16 · Git as a safety net -->
+  <section class="slide s-git" data-steps="2">
+    <p class="kicker in" style="--i:0"><i class="ico" data-icon="lightbulb"></i>المرحلة 1 · المفهوم</p>
+    <h2 class="h in" style="--i:1"><span class="lat">Git</span> كشبكة أمان</h2>
+    <div class="gitline in" style="--i:2">
+      <ol class="commits">
+        <li class="ok"><i class="dot"><i class="ico" data-icon="check"></i></i><b class="en">ticket 1</b><small class="en">commit</small></li>
+        <li class="ok"><i class="dot"><i class="ico" data-icon="check"></i></i><b class="en">ticket 2</b><small class="en">commit</small></li>
+        <li class="ok safe"><i class="dot"><i class="ico" data-icon="check"></i></i><b class="en">ticket 3</b><small class="en">commit</small></li>
+        <li class="bad" data-step="1"><i class="dot"><i class="ico" data-icon="bug"></i></i><b class="en">ticket 4</b><small>الـ <span class="en">AI</span> خرّب حاجة</small></li>
+      </ol>
+      <svg class="undo" data-step="2" viewBox="0 0 360 120" aria-hidden="true"><path pathLength="1" d="M0 112 C 30 -14 330 -14 358 104 M358 104 l-27 -6 M358 104 l8 -27"/></svg>
+    </div>
+    <div class="pair">
+      <div class="surface in" style="--i:4"><i class="sq p"><i class="ico" data-icon="git-commit-horizontal"></i></i><span><span class="en">commit</span> بعد كل <span class="en">ticket</span></span></div>
+      <div class="surface" data-step="2"><i class="sq p"><i class="ico" data-icon="undo-2"></i></i><span>لو الـ <span class="en">AI</span> خرّب حاجة، ترجع بخطوة وحدة</span></div>
+    </div>
+  </section>
+
+  <!-- 17 · stage 1 in practice -->
+  <section class="slide s-do">
+    <p class="kicker in" style="--i:0"><i class="ico" data-icon="hammer"></i>المرحلة 1 · العملي</p>
+    <h2 class="h in" style="--i:1">نجهّزو المشروع في 4 خطوات</h2>
+    <ol class="do">
+      <li class="surface" data-step="1"><span class="no">1</span><div class="pics"><i class="sq flat"><i class="logo" data-logo="git"></i></i><i class="sq flat"><i class="logo" data-logo="node"></i></i></div><span>الـ <span class="en">agent</span> ينزّل <span class="en">Git</span> و <span class="en">Node</span></span><small>لو مش موجودين عندك</small></li>
+      <li class="surface" data-step="2"><span class="no">2</span><div class="pics"><i class="sq p"><i class="ico" data-icon="download"></i></i></div><span>تنزيل <span class="en">Matt skills</span></span><small>نختارو الكل</small></li>
+      <li class="surface" data-step="3"><span class="no">3</span><div class="pics"><i class="sq p"><i class="ico" data-icon="folder-plus"></i></i></div><span>إنشاء مجلد المشروع</span></li>
+      <li class="surface" data-step="4"><span class="no">4</span><div class="pics"><i class="sq p"><i class="ico" data-icon="settings"></i></i></div><span>تشغيل الـ <span class="en">setup</span></span><small class="en">setup-matt-pocock-skills</small></li>
+    </ol>
+    <div class="prompts">
+      <button type="button" class="prompt" data-step="1"><i class="ico" data-icon="copy"></i><span>Check if Git and Node.js are installed. If they are not, install them.</span></button>
+      <button type="button" class="prompt" data-step="2"><i class="ico" data-icon="copy"></i><span>Install all the skills from mattpocock/skills on GitHub.</span></button>
+      <button type="button" class="prompt" data-step="3"><i class="ico" data-icon="copy"></i><span>Create a folder for my project and start Git in it.</span></button>
+      <button type="button" class="prompt" data-step="4"><i class="ico" data-icon="copy"></i><span>/setup-matt-pocock-skills</span></button>
+    </div>
+    <p class="under" data-step="4"><i class="ico" data-icon="ticket"></i><span>الـ <span class="en">tracker</span> متاع الـ <span class="en">tickets</span>، تختاره وقت الـ <span class="en">setup</span>:</span>
+      <span class="chip en"><i class="logo" data-logo="github"></i>GitHub</span><span>أو</span><span class="chip en"><i class="ico" data-icon="file-text"></i>local markdown</span></p>
+  </section>
+
+  <!-- ---------- المرحلة 2: الـ PRD ---------- -->
+
+  <!-- 18 · stage 2 opener -->
+  <section class="slide s-stage" data-kind="quiet" style="--hs:210px">
+    <div class="scene pop" style="--i:0" aria-hidden="true">
+      <div class="doc surface">
+        <p class="doc-head"><i class="ico" data-icon="file-text"></i>PRD.md</p>
+        <i class="l hot" style="--w:46%; --n:0"></i><i class="l" style="--w:100%; --n:1"></i><i class="l" style="--w:88%; --n:2"></i>
+        <i class="l" style="--w:94%; --n:3"></i><i class="l hot" style="--w:38%; --n:4"></i><i class="l" style="--w:100%; --n:5"></i>
+        <i class="l" style="--w:72%; --n:6"></i><i class="l" style="--w:90%; --n:7"></i><i class="l" style="--w:56%; --n:8"></i>
+      </div>
+      <i class="sq p bubble b1"><i class="ico" data-icon="message-circle-question-mark"></i></i>
+      <i class="sq k bubble b2"><i class="ico" data-icon="message-circle-question-mark"></i></i>
+    </div>
+    <div class="col">
+      <p class="num in" style="--i:1"><b>02</b> / 08</p>
+      <p class="kicker in" style="--i:2">المرحلة الثانية</p>
+      <h2 class="in" style="--i:3">الـ <span class="lat">PRD</span></h2>
+      <p class="sub in" style="--i:4"><b class="en">SRS</b> مقابل <b class="en">PRD</b>، وبعدها الـ <b class="en">grill</b></p>
+    </div>
+    <ol class="mini in" style="--i:6" data-stage="2"></ol>
+  </section>
+
+  <!-- 19 · SRS and PRD -->
+  <section class="slide s-vs">
+    <p class="kicker in" style="--i:0"><i class="ico" data-icon="lightbulb"></i>المرحلة 2 · المفهوم</p>
+    <h2 class="h in" style="--i:1"><span class="lat">SRS</span> مقابل <span class="lat">PRD</span></h2>
+    <div class="vs">
+      <div class="vs-card surface in" style="--i:2">
+        <span class="chip flat"><i class="ico" data-icon="graduation-cap"></i>اللي درسناه في الجامعة</span>
+        <h3><span class="en">SRS</span></h3>
+        <p class="quote">The system shall…</p>
+        <p>رسمي وتقني</p>
+        <p class="last">مناسب للعقود والـ <span class="en">waterfall</span></p>
+      </div>
+      <div class="vs-card pick" data-step="1">
+        <span class="chip"><i class="ico" data-icon="target"></i>يركّز على المنتج</span>
+        <h3><span class="en">PRD</span></h3>
+        <ul>
+          <li class="chip">المشكلة</li><li class="chip">المستخدمين</li><li class="chip">الأهداف</li>
+          <li class="chip en">user stories</li><li class="chip">الـ <span class="en">scope</span></li><li class="chip">مقاييس النجاح</li>
+        </ul>
+        <p class="last">يجاوب على «ليش» و«شن»، مش «كيف»</p>
+      </div>
+    </div>
+    <p class="note" data-step="2"><span>أنسب مع الـ <span class="en">AI</span> لأنه يحمل الـ <span class="en">intent</span></span></p>
+    <p class="cap" data-step="2" style="margin-top:16px">التفاصيل التقنية تجي بعدين، في الـ <span class="en">spec</span> والـ <span class="en">tickets</span></p>
+  </section>
+
+  <!-- 20 · the grill writes the PRD -->
+  <section class="slide s-grill">
+    <p class="kicker in" style="--i:0"><i class="ico" data-icon="hammer"></i>المرحلة 2 · العملي</p>
+    <h2 class="h in" style="--i:1">الـ <span class="lat">AI</span> يسألك، وبعدها يكتب الـ <span class="lat">PRD</span></h2>
+    <div class="trip">
+      <div class="zone surface in" style="--i:2"><i class="sq p"><i class="ico" data-icon="user-round"></i></i><h3>البرومبت متاعك</h3>
+        <button type="button" class="prompt big"><i class="ico" data-icon="copy"></i><span>/grill-with-docs (<bdi>متطلبات المشروع</bdi>) and we need all things in PRD.md</span></button></div>
+      <i class="ico go" data-icon="arrow-left" data-step="1"></i>
+      <div class="zone surface" data-step="1"><i class="sq k"><i class="ico" data-icon="bot"></i></i><h3>الـ <span class="en">AI</span> يستجوبك</h3>
+        <div class="asks">
+          <span class="float" style="--n:0"><i class="ico" data-icon="message-circle-question-mark"></i>مين المستخدم؟</span>
+          <span class="float" style="--n:1"><i class="ico" data-icon="message-circle-question-mark"></i>شن المشكلة بالضبط؟</span>
+          <span class="float" style="--n:2"><i class="ico" data-icon="message-circle-question-mark"></i><span>شن برّا الـ <span class="en">scope</span>؟</span></span>
+        </div></div>
+      <i class="ico go" data-icon="arrow-left" data-step="2"></i>
+      <div class="zone surface" data-step="2"><i class="sq p"><i class="ico" data-icon="file-text"></i></i><h3>يكتب <span class="en">PRD.md</span></h3>
+        <div class="doc" aria-hidden="true">
+          <i class="l hot" style="--w:46%; --n:0"></i><i class="l" style="--w:100%; --n:1"></i><i class="l" style="--w:88%; --n:2"></i>
+          <i class="l hot" style="--w:38%; --n:3"></i><i class="l" style="--w:100%; --n:4"></i><i class="l" style="--w:72%; --n:5"></i>
+        </div></div>
+    </div>
+    <p class="cap" data-step="1">هنا يبان كلام سلايد البرومبت عملياً: <b>الـ <span class="en">AI</span> هو اللي يسأل</b></p>
+  </section>
+
+  <!-- ---------- المرحلة 3: plan.md ---------- -->
+
+  <!-- 21 · stage 3 opener -->
+  <section class="slide s-stage" data-kind="quiet" style="--hs:200px">
+    <div class="scene pop" style="--i:0" aria-hidden="true">
+      <div class="doc surface">
+        <p class="doc-head"><i class="ico" data-icon="list-checks"></i>plan.md</p>
+        <div class="rowl"><span>Phase 1</span><i class="l hot" style="--w:52%; --n:0"></i></div>
+        <div class="rowl"><span></span><i class="l" style="--w:60%; --n:1"></i></div>
+        <div class="rowl"><span>Phase 2</span><i class="l hot" style="--w:44%; --n:2"></i></div>
+        <div class="rowl"><span></span><i class="l" style="--w:56%; --n:3"></i></div>
+        <div class="rowl"><span>Phase 3</span><i class="l hot" style="--w:58%; --n:4"></i></div>
+        <div class="rowl"><span></span><i class="l" style="--w:40%; --n:5"></i></div>
+        <div class="rowl"><span>Phase 4</span><i class="l hot" style="--w:48%; --n:6"></i></div>
+        <div class="rowl"><span></span><i class="l" style="--w:60%; --n:7"></i></div>
+      </div>
+      <i class="sq p bubble b1"><i class="ico" data-icon="file-text"></i></i>
+      <i class="sq k bubble b2"><i class="ico" data-icon="split"></i></i>
+    </div>
+    <div class="col">
+      <p class="num in" style="--i:1"><b>03</b> / 08</p>
+      <p class="kicker in" style="--i:2">المرحلة الثالثة</p>
+      <h2 class="in" style="--i:3"><span class="lat">plan.md</span></h2>
+      <p class="sub in" style="--i:4">الـ <b class="en">PRD</b> يتقسّم لـ <b class="en">phases</b></p>
+    </div>
+    <ol class="mini in" style="--i:6" data-stage="3"></ol>
+  </section>
+
+  <!-- 22 · from the PRD to plan.md -->
+  <section class="slide s-plan" data-steps="1">
+    <p class="kicker in" style="--i:0"><i class="ico" data-icon="hammer"></i>المرحلة 3 · العملي</p>
+    <h2 class="h in" style="--i:1">من الـ <span class="lat">PRD</span> نطلّعو <span class="lat">plan.md</span></h2>
+    <div class="planrow">
+      <div class="doc surface in" style="--i:2">
+        <p class="doc-head"><i class="ico" data-icon="file-text"></i>PRD.md</p>
+        <i class="l hot" style="--w:46%; --n:0"></i><i class="l" style="--w:100%; --n:1"></i><i class="l" style="--w:88%; --n:2"></i>
+        <i class="l hot" style="--w:38%; --n:3"></i><i class="l" style="--w:100%; --n:4"></i><i class="l" style="--w:72%; --n:5"></i><i class="l" style="--w:90%; --n:6"></i>
+      </div>
+      <i class="ico go in" data-icon="arrow-left" style="--i:3"></i>
+      <div class="doc surface in" style="--i:4">
+        <p class="doc-head"><i class="ico" data-icon="list-checks"></i>plan.md</p>
+        <ul class="phases">
+          <li><span>Phase 1</span><i style="--n:0"></i><em>نطبقوها اليوم</em></li>
+          <li><span>Phase 2</span><i style="--n:1"></i></li>
+          <li><span>Phase 3</span><i style="--n:2"></i></li>
+          <li><span>Phase 4</span><i style="--n:3"></i></li>
+        </ul>
+      </div>
+    </div>
+    <button type="button" class="prompt wide in"><i class="ico" data-icon="copy"></i><span>Read PRD.md and write plan.md. Split the work into small phases that I can test one by one.</span></button>
+    <p class="cap in" style="--i:6">الـ <span class="en">plan</span> مقسّم لـ <span class="en">phases</span>، وكل <span class="en">phase</span> تتبنى وتتراجع بروحها</p>
+  </section>
+
+  <!-- ---------- المرحلة 4: التصميم ---------- -->
+
+  <!-- 23 · stage 4 opener -->
+  <section class="slide s-stage" data-kind="quiet" style="--hs:200px">
+    <div class="scene pop" style="--i:0" aria-hidden="true">
+      <div class="doc surface" style="bottom:auto">
+        <p class="doc-head"><i class="ico" data-icon="palette"></i>directions</p>
+        <div class="tiles">
+          <div><i style="--w:60%"></i><i class="blk2"></i><i class="pd" style="--w:36%"></i></div>
+          <div><i class="blk2"></i><i style="--w:80%"></i><i style="--w:50%"></i></div>
+          <div><i class="pd" style="--w:44%"></i><i style="--w:90%"></i><i class="blk2"></i></div>
+          <div><i style="--w:70%"></i><i style="--w:40%"></i><i class="blk2"></i></div>
+        </div>
+      </div>
+      <i class="sq p bubble b1"><i class="ico" data-icon="eye"></i></i>
+      <i class="sq k bubble b2" style="top:330px"><i class="ico" data-icon="repeat"></i></i>
+    </div>
+    <div class="col">
+      <p class="num in" style="--i:1"><b>04</b> / 08</p>
+      <p class="kicker in" style="--i:2">المرحلة الرابعة</p>
+      <h2 class="in" style="--i:3">التصميم</h2>
+      <p class="sub in" style="--i:4">ليش كل التطبيقات نفس الشكل؟</p>
+    </div>
+    <ol class="mini in" style="--i:6" data-stage="4"></ol>
+  </section>
+
+  <!-- 24 · AI slop -->
+  <section class="slide s-slop">
+    <p class="kicker in" style="--i:0"><i class="ico" data-icon="lightbulb"></i>المرحلة 4 · المفهوم</p>
+    <h2 class="h in" style="--i:1">ليش كل التطبيقات نفس الشكل؟</h2>
+    <div class="sum in" style="--i:2"><span class="chip">نفس الـ <span class="en">AI</span></span>+<span class="chip">نفس الـ <span class="en">skills</span></span>=<span class="chip k">نفس النتيجة</span></div>
+    <div class="slops" aria-hidden="true">
+      <div class="slop surface pop" style="--i:3"><header><i></i><i></i><i></i></header><div><span></span><span></span><span></span></div></div>
+      <div class="slop surface pop" style="--i:5"><header><i></i><i></i><i></i></header><div><span></span><span></span><span></span></div></div>
+      <div class="slop surface pop" style="--i:7"><header><i></i><i></i><i></i></header><div><span></span><span></span><span></span></div></div>
+    </div>
+    <div class="tags">
+      <span class="chip" data-step="1" style="--i:0">خط <span class="en">Inter</span></span>
+      <span class="chip" data-step="1" style="--i:1"><span class="en">gradient</span> بنفسجي</span>
+      <span class="chip" data-step="1" style="--i:2"><span class="en">hero</span> في النص</span>
+      <span class="chip" data-step="1" style="--i:3"><span class="en">grid</span> من الكروت</span>
+      <span class="chip en" data-step="1" style="--i:4">emojis</span>
+    </div>
+    <p class="cap" data-step="1" style="--i:5">الموديل يميل للمتوسط الإحصائي، وهذا اسمه <b class="en">AI slop</b></p>
+  </section>
+
+  <!-- 25 · the difference is your taste -->
+  <section class="slide s-taste">
+    <p class="kicker in" style="--i:0"><i class="ico" data-icon="lightbulb"></i>المرحلة 4 · المفهوم</p>
+    <h2 class="h in" style="--i:1">الفرق الحقيقي هو <em>ذوقك</em></h2>
+    <p class="sub in" style="--i:2">الـ <span class="en">skills</span> تشيل العلامات الواضحة بس</p>
+    <div class="duo">
+      <div class="surface" data-step="1"><i class="sq p"><i class="ico" data-icon="swatch-book"></i></i><h3>وضّح للـ <span class="en">AI</span> ذوقك</h3>
+        <ul><li class="chip flat">الألوان</li><li class="chip flat">الخطوط</li><li class="chip flat">مين المستخدمين</li></ul></div>
+      <div class="surface" data-step="1" style="--i:1"><i class="sq p"><i class="ico" data-icon="repeat"></i></i><h3>حسّن معاه في أكثر من <span class="en">iteration</span></h3>
+        <div class="iter" aria-hidden="true"><b class="en" style="--n:0">v1</b><i class="ico go" data-icon="arrow-left"></i><b class="en" style="--n:1">v2</b><i class="ico go" data-icon="arrow-left"></i><b class="en" style="--n:2">v3</b><i class="ico go" data-icon="arrow-left"></i><b>أفضل نسخة</b></div></div>
+    </div>
+    <div class="warn" data-step="2"><i class="ico" data-icon="triangle-alert"></i><span>لو خلّيته يخمّن، حتى مع الـ <span class="en">skills</span> حا يعطيك نفس النتيجة اللي يعطيها للكل.</span></div>
+  </section>
+
+  <!-- 26 · the portfolio story: round one -->
+  <section class="slide s-v1">
+    <p class="kicker in" style="--i:0"><i class="ico" data-icon="book-open"></i>المرحلة 4 · قصة حقيقية</p>
+    <h2 class="h in" style="--i:1">البورتفوليو متاعي: الجولة الأولى</h2>
+    <p class="sub in" style="--i:2"><b>6</b> <span class="en">directions</span> من موديلين، والـ <span class="en">brief</span> يقول: ما يبانش <span class="en">AI slop</span></p>
+    <div class="shots">
+      <figure class="shot in" style="--i:3"><img src="img/v1-1.jpg" alt=""><i class="no-x" style="--n:0"><i class="ico" data-icon="x"></i></i></figure>
+      <figure class="shot in" style="--i:4"><img src="img/v1-2.jpg" alt=""><i class="no-x" style="--n:1"><i class="ico" data-icon="x"></i></i></figure>
+      <figure class="shot in" style="--i:5"><img src="img/v1-3.jpg" alt=""><i class="no-x" style="--n:2"><i class="ico" data-icon="x"></i></i></figure>
+      <figure class="shot in" style="--i:6"><img src="img/v1-4.jpg" alt=""><i class="no-x" style="--n:3"><i class="ico" data-icon="x"></i></i></figure>
+      <figure class="shot in" style="--i:7"><img src="img/v1-5.jpg" alt=""><i class="no-x" style="--n:4"><i class="ico" data-icon="x"></i></i></figure>
+      <figure class="shot in" style="--i:8"><img src="img/v1-6.jpg" alt=""><i class="no-x" style="--n:5"><i class="ico" data-icon="x"></i></i></figure>
+    </div>
+    <p class="note" data-step="1">الستة كلهم مرفوضين</p>
+  </section>
+
+  <!-- 27 · the portfolio story: from v2 to v6 -->
+  <section class="slide s-rounds">
+    <p class="kicker in" style="--i:0"><i class="ico" data-icon="book-open"></i>المرحلة 4 · قصة حقيقية</p>
+    <h2 class="h in" style="--i:1">6 جولات لين اعتمدنا التصميم</h2>
+    <ol class="rounds">
+      <li class="in" style="--i:2"><figure class="shot"><img src="img/v2-a.jpg" alt=""></figure><b>v2</b><small>3 <span class="en">skills</span> على موديلين، وما اخترناش ولا وحدة</small></li>
+      <li class="in" style="--i:3"><figure class="shot"><img src="img/v3.jpg" alt=""></figure><b>v3</b><small><span class="en">direction</span> واحد بس، وصار هو الأساس</small></li>
+      <li class="in" style="--i:4"><figure class="shot"><img src="img/v4.jpg" alt=""></figure><b>v4</b><small>نفس الـ <span class="en">layout</span> بـ 4 ألوان</small></li>
+      <li class="in" style="--i:5"><figure class="shot"><img src="img/v5.jpg" alt=""></figure><b>v5</b><small>نخلطو: خطوط، ألوان، وخلفيات</small></li>
+      <li class="in won" style="--i:6"><figure class="shot"><img src="img/v6.jpg" alt=""></figure><b>v6</b><small>10 <span class="en">palettes</span> و 4 خطوط، واعتمدناه</small></li>
+    </ol>
+    <div class="result" data-step="1"><i class="ico" data-icon="globe"></i><span>الموقع الحقيقي</span><b class="en">alzubair.dev</b><span class="chip en"><i class="logo" data-logo="git"></i>d2e5da0 · Build the site from the v6 design</span></div>
+  </section>
+
+  <!-- 28 · stage 4 in practice -->
+  <section class="slide s-do">
+    <p class="kicker in" style="--i:0"><i class="ico" data-icon="hammer"></i>المرحلة 4 · العملي</p>
+    <h2 class="h in" style="--i:1">التصميم يتحدد قبل الكود</h2>
+    <ol class="do">
+      <li class="surface" data-step="1"><span class="no">1</span><div class="pics"><i class="sq p"><i class="ico" data-icon="layout-grid"></i></i></div><span>ملف <span class="en">HTML</span> فيه أكثر من <span class="en">direction</span></span><small>بـ <span class="en">impeccable</span></small></li>
+      <li class="surface" data-step="2"><span class="no">2</span><div class="pics"><i class="sq p"><i class="ico" data-icon="mouse-pointer-click"></i></i></div><span>نختارو واحد</span></li>
+      <li class="surface" data-step="3"><span class="no">3</span><div class="pics"><i class="sq p"><i class="ico" data-icon="repeat"></i></i></div><span>نحسّنو عليه في أكثر من <span class="en">iteration</span></span></li>
+      <li class="surface" data-step="4"><span class="no">4</span><div class="pics"><i class="sq p"><i class="ico" data-icon="save"></i></i></div><span>نحفظو <span class="en">DESIGN.md</span> والـ <span class="en">HTML</span> النهائي</span><small>في المشروع، قبل الـ <span class="en">implement</span></small></li>
+    </ol>
+    <div class="prompts">
+      <button type="button" class="prompt" data-step="1"><i class="ico" data-icon="copy"></i><span>/impeccable Read PRD.md and make one HTML file with 4 design directions.</span></button>
+      <button type="button" class="prompt" data-step="2"><i class="ico" data-icon="copy"></i><span>I choose direction <bdi>الرقم</bdi>.</span></button>
+      <button type="button" class="prompt" data-step="3"><i class="ico" data-icon="copy"></i><span>Change <bdi>شن تبي تغيّر</bdi>. Keep everything else.</span></button>
+      <button type="button" class="prompt" data-step="4"><i class="ico" data-icon="copy"></i><span>Save the final HTML, and write DESIGN.md from it.</span></button>
+    </div>
+  </section>
+
+  <!-- ---------- المرحلة 5: phase ثم spec ثم tickets ---------- -->
+
+  <!-- 29 · stage 5 opener -->
+  <section class="slide s-stage" data-kind="quiet" style="--hs:128px">
+    <div class="scene pop" style="--i:0" aria-hidden="true">
+      <div class="doc surface" style="bottom:auto">
+        <p class="doc-head"><i class="ico" data-icon="ticket"></i>tickets</p>
+        <div class="tk" style="--n:0"><i class="ico" data-icon="ticket"></i><i class="l hot" style="--w:58%; --n:0"></i></div>
+        <div class="tk" style="--n:1"><i class="ico" data-icon="ticket"></i><i class="l" style="--w:72%; --n:1"></i></div>
+        <div class="tk" style="--n:2"><i class="ico" data-icon="ticket"></i><i class="l hot" style="--w:46%; --n:2"></i></div>
+        <div class="tk" style="--n:3; margin-bottom:0"><i class="ico" data-icon="ticket"></i><i class="l" style="--w:64%; --n:3"></i></div>
+      </div>
+      <i class="sq p bubble b1"><i class="ico" data-icon="file-code"></i></i>
+      <i class="sq k bubble b2" style="top:330px"><i class="ico" data-icon="list-checks"></i></i>
+    </div>
+    <div class="col">
+      <p class="num in" style="--i:1"><b>05</b> / 08</p>
+      <p class="kicker in" style="--i:2">المرحلة الخامسة</p>
+      <h2 class="in" style="--i:3"><span class="lat">spec</span> و <span class="lat">tickets</span></h2>
+      <p class="sub in" style="--i:4">ناخذو <b class="en">phase</b> وحدة، ونقسّموها</p>
+    </div>
+    <ol class="mini in" style="--i:6" data-stage="5"></ol>
+  </section>
+
+  <!-- 30 · stage 5 in practice -->
+  <section class="slide s-do">
+    <p class="kicker in" style="--i:0"><i class="ico" data-icon="hammer"></i>المرحلة 5 · العملي</p>
+    <h2 class="h in" style="--i:1">من الـ <span class="lat">phase</span> للـ <span class="lat">tickets</span></h2>
+    <ol class="do">
+      <li class="surface" data-step="1"><span class="no">1</span><div class="pics"><i class="sq p"><i class="ico" data-icon="app-window"></i></i></div><span><span class="en">session</span> جديدة</span><small>سياق نظيف لكل <span class="en">phase</span></small></li>
+      <li class="surface" data-step="2"><span class="no">2</span><span class="chip flat opt">اختياري</span><div class="pics"><i class="sq p"><i class="ico" data-icon="message-circle-question-mark"></i></i></div><span>أسئلة على الـ <span class="en">phase</span></span><small>لو تبي الـ <span class="en">AI</span> يسأل أكثر</small></li>
+      <li class="surface" data-step="3"><span class="no">3</span><div class="pics"><i class="sq p"><i class="ico" data-icon="file-code"></i></i></div><span>نكتبو الـ <span class="en">spec</span></span></li>
+      <li class="surface" data-step="4"><span class="no">4</span><div class="pics"><i class="sq p"><i class="ico" data-icon="ticket"></i></i></div><span>نقسّموه لـ <span class="en">tickets</span></span></li>
+    </ol>
+    <div class="prompts">
+      <span></span>
+      <button type="button" class="prompt" data-step="2"><i class="ico" data-icon="copy"></i><span>/grill-with-docs for phase 1 from plan.md</span></button>
+      <button type="button" class="prompt" data-step="3"><i class="ico" data-icon="copy"></i><span>/to-spec for phase 1 from plan.md</span></button>
+      <button type="button" class="prompt" data-step="4"><i class="ico" data-icon="copy"></i><span>/to-tickets</span></button>
+    </div>
+    <div class="strip" data-step="4">
+      <span class="chip en"><i class="ico" data-icon="list-checks"></i>plan.md · Phase 1</span><i class="flowline"></i>
+      <span class="chip en"><i class="ico" data-icon="file-code"></i>spec</span><i class="flowline"></i>
+      <span class="chip en"><i class="ico" data-icon="ticket"></i>ticket</span><span class="chip en"><i class="ico" data-icon="ticket"></i>ticket</span><span class="chip en"><i class="ico" data-icon="ticket"></i>ticket</span>
+    </div>
+  </section>
+
+  <!-- ---------- المرحلة 6: الـ implement ---------- -->
+
+  <!-- 31 · stage 6 opener -->
+  <section class="slide s-stage" data-kind="quiet" style="--hs:132px">
+    <div class="scene pop" style="--i:0" aria-hidden="true">
+      <div class="sys">
+        <div class="ring" style="--r:215px; --d:26s">
+          <span class="sat" style="--a:20deg"><i class="sq"><i class="ico" data-icon="bot"></i></i></span>
+          <span class="sat" style="--a:140deg"><i class="sq"><i class="ico" data-icon="bot"></i></i></span>
+          <span class="sat" style="--a:260deg"><i class="sq"><i class="ico" data-icon="bot"></i></i></span>
+        </div>
+        <div class="core"><i class="ico" data-icon="code-xml"></i></div>
+      </div>
+    </div>
+    <div class="col">
+      <p class="num in" style="--i:1"><b>06</b> / 08</p>
+      <p class="kicker in" style="--i:2">المرحلة السادسة</p>
+      <h2 class="in" style="--i:3">الـ <span class="lat">implement</span></h2>
+      <p class="sub in" style="--i:4">الـ <b class="en">subagents</b>، الموديلات، والتوكنز</p>
+    </div>
+    <ol class="mini in" style="--i:6" data-stage="6"></ol>
+  </section>
+
+  <!-- 32 · the subagent -->
+  <section class="slide s-sub">
+    <p class="kicker in" style="--i:0"><i class="ico" data-icon="lightbulb"></i>المرحلة 6 · المفهوم</p>
+    <h2 class="h in" style="--i:1">الـ <span class="lat">subagent</span>: سياق منفصل، وخلاصة بس</h2>
+    <div class="subs">
+      <div class="mainctx in" style="--i:2"><i class="sq"><i class="ico" data-icon="bot"></i></i><h3>السياق الرئيسي</h3><div class="meter" aria-hidden="true"><i></i></div><p>يبقى نظيف</p></div>
+      <div class="wires in" style="--i:3" aria-hidden="true"><i class="flowline back" style="--n:0"></i><i class="flowline back" style="--n:1"></i><i class="flowline back" style="--n:2"></i></div>
+      <div class="kids">
+        <div class="kid surface in" style="--i:4"><i class="sq p"><i class="ico" data-icon="search"></i></i><b>يبحث في الكود</b><div class="busy" aria-hidden="true"><i style="--w:100%; --n:0"></i><i style="--w:74%; --n:1"></i><i style="--w:88%; --n:2"></i></div></div>
+        <div class="kid surface in" style="--i:5"><i class="sq p"><i class="ico" data-icon="book-open"></i></i><b>يقرا الـ <span class="en">docs</span></b><div class="busy" aria-hidden="true"><i style="--w:82%; --n:1"></i><i style="--w:100%; --n:2"></i><i style="--w:60%; --n:3"></i></div></div>
+        <div class="kid surface in" style="--i:6"><i class="sq p"><i class="ico" data-icon="code-xml"></i></i><b>ينفّذ <span class="en">ticket</span></b><div class="busy" aria-hidden="true"><i style="--w:92%; --n:2"></i><i style="--w:66%; --n:3"></i><i style="--w:100%; --n:4"></i></div></div>
+      </div>
+    </div>
+    <p class="cap in" style="--i:8">يخدم في سياقه الخاص ويرجعلك <b>الخلاصة بس</b>، فالسياق الرئيسي يبقى نظيف</p>
+  </section>
+
+  <!-- 33 · a model for each job -->
+  <section class="slide s-models">
+    <p class="kicker in" style="--i:0"><i class="ico" data-icon="lightbulb"></i>المرحلة 6 · المفهوم</p>
+    <h2 class="h in" style="--i:1">موديل مناسب لكل شغلة</h2>
+    <div class="tiers">
+      <div class="tier surface in" style="--i:2"><div class="power" aria-hidden="true"><i class="on" style="--h:26px; --n:0"></i><i style="--h:50px"></i><i style="--h:74px"></i></div>
+        <h3>البحث</h3><p>الموديل الأرخص</p>
+        <div class="who"><i class="sq flat"><i class="logo" data-logo="claude"></i></i><div><b>sincro-scout</b><small>Haiku</small></div></div></div>
+      <div class="tier surface in" style="--i:3"><div class="power" aria-hidden="true"><i class="on" style="--h:26px; --n:0"></i><i class="on" style="--h:50px; --n:1"></i><i style="--h:74px"></i></div>
+        <h3>التنفيذ</h3><p>الموديل المتوسط</p>
+        <div class="who"><i class="sq flat"><i class="logo" data-logo="claude"></i></i><div><b>sincro-implementer</b><small>Sonnet</small></div></div></div>
+      <div class="tier surface in" style="--i:4"><div class="power" aria-hidden="true"><i class="on" style="--h:26px; --n:0"></i><i class="on" style="--h:50px; --n:1"></i><i class="on" style="--h:74px; --n:2"></i></div>
+        <h3>المراجعة</h3><p>الموديل الأقوى</p>
+        <div class="who"><i class="sq flat"><i class="logo" data-logo="claude"></i></i><div><b>sincro-reviewer</b><small>Opus</small></div></div></div>
+    </div>
+    <p class="cap in" style="--i:6">مثال حقيقي من شغلي: ثلاثة <span class="en">subagents</span>، كل واحد على موديل</p>
+  </section>
+
+  <!-- 34 · delegation -->
+  <section class="slide s-deleg">
+    <p class="kicker in" style="--i:0"><i class="ico" data-icon="lightbulb"></i>المرحلة 6 · المفهوم</p>
+    <h2 class="h in" style="--i:1">الـ <span class="lat">delegation</span>: تعطي الـ <span class="lat">implement</span> لأداة ثانية</h2>
+    <div class="deleg">
+      <div class="boss in" style="--i:2"><i class="sq"><i class="logo" data-logo="claudecode"></i></i><h3>الـ <span class="en">agent</span> الأساسي</h3><p>يراجع الـ <span class="en">diff</span></p></div>
+      <div class="lines in" style="--i:3">
+        <div><span>الـ <span class="en">implement</span></span><i class="flowline"></i></div>
+        <div><i class="flowline back"></i><span>الـ <span class="en">diff</span></span></div>
+      </div>
+      <div class="crew surface in" style="--i:4"><div class="logos"><i class="sq flat float" style="--n:0"><i class="logo" data-logo="codex"></i></i><i class="sq flat float" style="--n:1"><i class="logo" data-logo="opencode"></i></i><i class="sq flat float" style="--n:2"><i class="logo" data-logo="antigravity"></i></i></div>
+        <h3>أداة ثانية تنفّذ</h3><p><span class="en">Codex</span> أو <span class="en">OpenCode</span> أو <span class="en">Antigravity</span></p></div>
+    </div>
+    <p class="note" data-step="1"><span>هكي تستعمل <span class="en">limits</span> أكثر من اشتراك</span></p>
+  </section>
+
+  <!-- 35 · saving tokens -->
+  <section class="slide s-tokens">
+    <p class="kicker in" style="--i:0"><i class="ico" data-icon="lightbulb"></i>المرحلة 6 · المفهوم</p>
+    <h2 class="h in" style="--i:1">التوفير في التوكنز</h2>
+    <div class="lanes in" style="--i:2">
+      <div class="lane surface"><span>محادثة وحدة طويلة</span><div class="fill"><i></i></div><small>السياق يتعبّى</small></div>
+      <div class="lane surface"><span><span class="en">session</span> لكل <span class="en">phase</span></span><div class="ses"><div class="fill short"><i></i></div><div class="fill short"><i></i></div><div class="fill short"><i></i></div></div><small>يبدا نظيف كل مرة</small></div>
+    </div>
+    <ul class="quad">
+      <li class="surface" data-step="1"><i class="sq p"><i class="ico" data-icon="app-window"></i></i><span><span class="en">session</span> جديدة لكل <span class="en">phase</span></span></li>
+      <li class="surface" data-step="2"><i class="sq p"><i class="ico" data-icon="file-text"></i></i><span>الملفات هي الذاكرة، مش المحادثة</span><div><span class="chip en">PRD</span><span class="chip en">plan</span><span class="chip en">spec</span></div></li>
+      <li class="surface" data-step="3"><i class="sq p"><i class="ico" data-icon="search"></i></i><span>الـ <span class="en">subagents</span> للبحث</span></li>
+      <li class="surface" data-step="4"><i class="sq p"><i class="ico" data-icon="send"></i></i><span><span class="en">handoff</span> لنقل السياق لـ <span class="en">session</span> جديدة</span></li>
+    </ul>
+  </section>
+
+  <!-- 36 · stage 6 in practice -->
+  <section class="slide s-impl">
+    <p class="kicker in" style="--i:0"><i class="ico" data-icon="hammer"></i>المرحلة 6 · العملي</p>
+    <h2 class="h in" style="--i:1"><span class="lat">implement</span> على الـ <span class="lat">tickets</span></h2>
+    <div class="impl">
+      <ul class="caps">
+        <li class="surface in" style="--i:2"><i class="sq p"><i class="ico" data-icon="code-xml"></i></i><span><span class="en">implement</span> على الـ <span class="en">tickets</span></span></li>
+        <li class="surface in" style="--i:3"><i class="sq p"><i class="ico" data-icon="bot"></i></i><span>كل واحد يختار طريقته في الـ <span class="en">subagents</span></span></li>
+        <li class="surface in" style="--i:4"><i class="sq p"><i class="ico" data-icon="git-commit-horizontal"></i></i><span><span class="en">commit</span> لكل <span class="en">ticket</span></span></li>
+      </ul>
+      <ul class="board surface pop" style="--i:3" aria-hidden="true">
+        <li><i class="ico" data-icon="ticket"></i><span>ticket 1</span><i class="bar2"></i><span class="chip" style="--n:0"><i class="logo" data-logo="git"></i>commit</span><b style="--n:0"><i class="ico" data-icon="check"></i></b></li>
+        <li><i class="ico" data-icon="ticket"></i><span>ticket 2</span><i class="bar2"></i><span class="chip" style="--n:1"><i class="logo" data-logo="git"></i>commit</span><b style="--n:1"><i class="ico" data-icon="check"></i></b></li>
+        <li><i class="ico" data-icon="ticket"></i><span>ticket 3</span><i class="bar2"></i><span class="chip" style="--n:2"><i class="logo" data-logo="git"></i>commit</span><b style="--n:2"><i class="ico" data-icon="check"></i></b></li>
+        <li><i class="ico" data-icon="ticket"></i><span>ticket 4</span><i class="bar2"></i><span class="chip" style="--n:3"><i class="logo" data-logo="git"></i>commit</span><b style="--n:3"><i class="ico" data-icon="check"></i></b></li>
+        <li><i class="ico" data-icon="ticket"></i><span>ticket 5</span><i class="bar2"></i><span class="chip" style="--n:4"><i class="logo" data-logo="git"></i>commit</span><b style="--n:4"><i class="ico" data-icon="check"></i></b></li>
+      </ul>
+    </div>
+    <div class="prompts two">
+      <button type="button" class="prompt"><i class="ico" data-icon="copy"></i><span>/implement ticket 01</span></button>
+      <button type="button" class="prompt"><i class="ico" data-icon="copy"></i><span>/implement all the tickets one by one. Use a subagent for each ticket, and commit after each one.</span></button>
+    </div>
+  </section>
+
+  <!-- ---------- المرحلة 7: التأكد من الكود ---------- -->
+
+  <!-- 37 · stage 7 opener -->
+  <section class="slide s-stage" data-kind="quiet" style="--hs:128px">
+    <div class="scene pop" style="--i:0" aria-hidden="true">
+      <div class="doc surface">
+        <p class="doc-head"><i class="ico" data-icon="search-check"></i>review</p>
+        <div class="rowl"><b style="--n:0"><i class="ico" data-icon="check"></i></b><i class="l" style="--w:70%; --n:0"></i></div>
+        <div class="rowl"><b style="--n:1"><i class="ico" data-icon="check"></i></b><i class="l hot" style="--w:48%; --n:1"></i></div>
+        <div class="rowl"><b style="--n:2"><i class="ico" data-icon="check"></i></b><i class="l" style="--w:82%; --n:2"></i></div>
+        <div class="rowl"><b style="--n:3"><i class="ico" data-icon="check"></i></b><i class="l" style="--w:60%; --n:3"></i></div>
+        <div class="rowl"><b style="--n:4"><i class="ico" data-icon="check"></i></b><i class="l hot" style="--w:54%; --n:4"></i></div>
+        <div class="rowl"><b style="--n:5"><i class="ico" data-icon="check"></i></b><i class="l" style="--w:76%; --n:5"></i></div>
+        <div class="rowl"><b style="--n:6"><i class="ico" data-icon="check"></i></b><i class="l" style="--w:64%; --n:6"></i></div>
+      </div>
+      <i class="sq p bubble b1"><i class="ico" data-icon="shield-check"></i></i>
+      <i class="sq k bubble b2"><i class="ico" data-icon="monitor"></i></i>
+    </div>
+    <div class="col">
+      <p class="num in" style="--i:1"><b>07</b> / 08</p>
+      <p class="kicker in" style="--i:2">المرحلة السابعة</p>
+      <h2 class="in" style="--i:3">التأكد من الكود</h2>
+      <p class="sub in" style="--i:4"><b class="en">loop</b> تتكرر بعد كل <b class="en">phase</b></p>
+    </div>
+    <ol class="mini in" style="--i:6" data-stage="7"></ol>
+  </section>
+
+  <!-- 38 · the checking loop -->
+  <section class="slide s-loop" data-steps="5">
+    <p class="kicker in" style="--i:0"><i class="ico" data-icon="hammer"></i>المرحلة 7 · المفهوم والعملي</p>
+    <h2 class="h in" style="--i:1">التأكد من الكود في 5 خطوات</h2>
+    <div class="loop in" style="--i:2">
+      <ol class="nodes">
+        <li data-node="types"><i class="dot" data-anchor><i class="ico" data-icon="shield-check"></i></i><b><span class="en">typecheck</span> و <span class="en">lint</span></b></li>
+        <li data-node="review"><i class="dot" data-anchor><i class="ico" data-icon="search-check"></i></i><b class="en">code review skill</b></li>
+        <li data-node="browser"><i class="dot" data-anchor><i class="ico" data-icon="monitor"></i></i><b>فحص الـ <span class="en">frontend</span> من الـ <span class="en">browser</span></b><small>الـ <span class="en">agent</span> أو <span class="en">Playwright</span></small></li>
+        <li data-node="try"><i class="dot" data-anchor><i class="ico" data-icon="mouse-pointer-click"></i></i><b>تشغّل التطبيق وتجرّبه بنفسك</b></li>
+        <li data-node="commit"><i class="dot" data-anchor><i class="ico" data-icon="git-commit-horizontal"></i></i><b class="en">commit</b></li>
+      </ol>
+      <div class="ret"><div class="pstack"><button type="button" class="prompt" data-step="1"><i class="ico" data-icon="copy"></i><span>Run the typecheck and the lint, and fix every error.</span></button><button type="button" class="prompt" data-step="2"><i class="ico" data-icon="copy"></i><span>/code-review Review this phase against its spec.</span></button><button type="button" class="prompt" data-step="3"><i class="ico" data-icon="copy"></i><span>Open the app in the browser, test this phase, and fix what is broken.</span></button><button type="button" class="prompt" data-step="4"><i class="ico" data-icon="copy"></i><span>I did <bdi>شن درت</bdi>, I expected <bdi>شن توقعت</bdi>, but I got <bdi>شن صار</bdi>. Fix it.</span></button><button type="button" class="prompt" data-step="5"><i class="ico" data-icon="copy"></i><span>Commit this phase.</span></button></div><span class="chip"><i class="ico" data-icon="repeat"></i><span>تتكرر بعد كل <span class="en">phase</span></span></span></div>
+      <div class="halo" data-marker data-targets="types|review|browser|try|commit" data-pad="10"></div>
+    </div>
+  </section>
+
+  <!-- ---------- المرحلة 8: النشر ---------- -->
+
+  <!-- 39 · stage 8 opener -->
+  <section class="slide s-stage" data-kind="quiet" style="--hs:210px">
+    <div class="scene pop" style="--i:0" aria-hidden="true">
+      <div class="browser surface">
+        <header><i></i><i></i><i></i><span>your-app.com</span></header>
+        <div class="doc">
+          <i class="l hot" style="--w:54%; --n:0"></i><i class="l" style="--w:100%; --n:1"></i><i class="l" style="--w:86%; --n:2"></i>
+          <i class="l" style="--w:94%; --n:3"></i><i class="l hot" style="--w:40%; --n:4"></i><i class="l" style="--w:100%; --n:5"></i><i class="l" style="--w:70%; --n:6"></i>
+        </div>
+      </div>
+      <i class="sq bubble b1"><i class="logo" data-logo="vercel"></i></i>
+      <i class="sq p bubble b2" style="top:300px; left:-20px"><i class="ico" data-icon="server"></i></i>
+      <i class="sq k bubble b3"><i class="ico" data-icon="rocket"></i></i>
+    </div>
+    <div class="col">
+      <p class="num in" style="--i:1"><b>08</b> / 08</p>
+      <p class="kicker in" style="--i:2">المرحلة الثامنة</p>
+      <h2 class="in" style="--i:3">النشر</h2>
+      <p class="sub in" style="--i:4">نظري: <b class="en">Vercel</b> مقابل <b class="en">VPS</b></p>
+    </div>
+    <ol class="mini in" style="--i:6" data-stage="8"></ol>
+  </section>
+
+  <!-- 40 · Vercel and a VPS -->
+  <section class="slide s-deploy">
+    <p class="kicker in" style="--i:0"><i class="ico" data-icon="lightbulb"></i>المرحلة 8 · نظري</p>
+    <h2 class="h in" style="--i:1"><span class="lat">Vercel</span> مقابل <span class="lat">VPS</span></h2>
+    <div class="table">
+      <span></span>
+      <div class="th surface in" style="--i:2"><i class="sq flat"><i class="logo" data-logo="vercel"></i></i><span class="en">Vercel</span></div>
+      <div class="th surface in" style="--i:3"><i class="sq flat"><i class="ico" data-icon="server"></i></i><div><span class="en">VPS</span><small>مثلاً <span class="en">Contabo</span></small></div></div>
+      <div class="rl" data-step="1"><i class="ico" data-icon="gauge"></i>السهولة</div>
+      <div class="td surface" data-step="1"><span>سهل وسريع، <span class="en">push</span> ويتنشر</span></div>
+      <div class="td surface" data-step="1" style="--i:1">يحتاج إعداد</div>
+      <div class="rl" data-step="2"><i class="ico" data-icon="sliders-horizontal"></i>التحكم</div>
+      <div class="td surface" data-step="2">أقل</div>
+      <div class="td surface" data-step="2" style="--i:1">كامل</div>
+      <div class="rl" data-step="3"><i class="ico" data-icon="coins"></i>التكلفة</div>
+      <div class="td surface" data-step="3">مجاني للبداية</div>
+      <div class="td surface" data-step="3" style="--i:1">أرخص على المدى الطويل للمشاريع الكبيرة</div>
+    </div>
+    <p class="cap in" style="--i:5"><i class="ico" data-icon="book-open" style="width:28px; height:28px; vertical-align:-5px; margin-inline-end:10px"></i>التفاصيل الكاملة في الـ <span class="en">handbook</span></p>
+  </section>
+
+  <!-- ====================== الختام ====================== -->
+
+  <!-- 41 · my daily tools -->
+  <section class="slide s-kit">
+    <p class="kicker in" style="--i:0">الختام</p>
+    <h2 class="h in" style="--i:1">أدواتي في الشغل اليومي</h2>
+    <div class="kit">
+      <div class="surface in" style="--i:2"><h3><span class="en">AI agents</span></h3>
+        <div class="tool"><i class="sq"><i class="logo" data-logo="claudecode"></i></i><div><b><span class="en">Claude Code</span></b></div><span class="chip k">الأساسي</span></div>
+        <div class="minis"><i class="sq"><i class="logo" data-logo="antigravity"></i></i><i class="sq"><i class="logo" data-logo="codex"></i></i><i class="sq"><i class="logo" data-logo="opencode"></i></i><span>أحياناً</span></div>
+      </div>
+      <div class="surface in" style="--i:3"><h3><span class="en">MCP / plugins</span></h3>
+        <div class="tool"><i class="sq"><i class="logo"><img src="img/context7.png" alt=""></i></i><div><b><span class="en">Context7</span></b><small><span class="en">docs</span> محدّثة للمكتبات، باش الـ <span class="en">AI</span> ما يخترعش <span class="en">APIs</span></small></div></div>
+        <div class="tool"><i class="sq"><i class="logo" data-logo="playwright"></i></i><div><b><span class="en">Playwright</span></b><small><span class="en">browser</span> خاص بالـ <span class="en">agent</span></small></div></div>
+      </div>
+      <div class="surface in" style="--i:4"><h3>النشر</h3>
+        <div class="tool"><i class="sq"><i class="logo" data-logo="vercel"></i></i><div><b><span class="en">Vercel</span></b></div></div>
+        <div class="tool"><i class="sq"><i class="ico" data-icon="server"></i></i><div><b><span class="en">VPS</span></b><small>من <span class="en">Contabo</span></small></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 42 · my skills -->
+  <section class="slide s-skills">
+    <p class="kicker in" style="--i:0">الختام</p>
+    <h2 class="h in" style="--i:1">والـ <span class="lat">skills</span> اللي نخدم بيهم</h2>
+    <ul class="six">
+      <li class="surface in" style="--i:2"><i class="sq p"><i class="ico" data-icon="workflow"></i></i><div><b><span class="en">Matt Pocock workflow</span></b>
+        <div><span class="chip">grill-with-docs</span><span class="chip">to-spec</span><span class="chip">to-tickets</span><span class="chip">implement</span></div></div></li>
+      <li class="surface in" style="--i:3"><i class="sq p"><i class="ico" data-icon="palette"></i></i><div><b><span class="en">impeccable</span></b><small>المواقع والتصميم</small></div></li>
+      <li class="surface in" style="--i:4"><i class="sq p"><i class="ico" data-icon="panels-top-left"></i></i><div><b><span class="en">ui-ux-pro-max</span></b><small>البرزنتيشن وملفات الـ <span class="en">PDF</span></small></div></li>
+      <li class="surface in" style="--i:5"><i class="sq p"><i class="ico" data-icon="zap"></i></i><div><b><span class="en">emil-design-eng</span></b><small>الـ <span class="en">animations</span> والـ <span class="en">transitions</span></small></div></li>
+      <li class="surface in" style="--i:6"><i class="sq p"><i class="ico" data-icon="shield-check"></i></i><div><b><span class="en">guard skills</span></b><small>مراجعة الكود</small>
+        <div><span class="chip">clean-code-guard</span><span class="chip">test-guard</span><span class="chip">docs-guard</span></div></div></li>
+      <li class="surface in" style="--i:7"><i class="sq p"><i class="ico" data-icon="split"></i></i><div><b><span class="en">delegate skills</span></b><small>توزيع الشغل بين الـ <span class="en">agents</span></small>
+        <div><span class="chip">codex-delegate</span><span class="chip">opencode-delegate</span><span class="chip">agy-delegate</span></div></div></li>
+    </ul>
+  </section>
+
+  <!-- 43 · the map, one last time -->
+  <section class="slide s-map s-recap">
+    <p class="kicker in" style="--i:0">الختام</p>
+    <h2 class="h in" style="--i:1">الخريطة، مرة أخيرة</h2>
+    <div class="map">
+      <div class="track in" style="--i:2">
+        <p class="tl surface">مرة وحدة للمشروع</p>
+        <ol class="nodes">
+          <li class="is-done"><i class="dot"><i class="ico" data-icon="settings"></i></i><b class="en">setup</b></li>
+          <li class="is-done"><i class="dot"><i class="ico" data-icon="message-circle-question-mark"></i></i><b class="en">grill-with-docs</b></li>
+          <li class="is-done"><i class="dot"><i class="ico" data-icon="file-text"></i></i><b class="en">PRD.md</b></li>
+          <li class="is-done"><i class="dot"><i class="ico" data-icon="list-checks"></i></i><b class="en">plan.md</b></li>
+          <li class="is-done"><i class="dot"><i class="ico" data-icon="palette"></i></i><b class="ar">التصميم</b></li>
+        </ol>
+      </div>
+      <div class="track in" style="--i:4">
+        <p class="tl surface"><i class="ico" data-icon="repeat"></i><span>لكل <span class="en">phase</span>، في <span class="en">session</span> جديدة</span></p>
+        <ol class="nodes">
+          <li class="is-done"><i class="dot"><i class="ico" data-icon="message-circle-question-mark"></i></i><b class="en">grill-with-docs</b><small>اختياري</small></li>
+          <li class="is-done"><i class="dot"><i class="ico" data-icon="file-code"></i></i><b class="en">to-spec</b></li>
+          <li class="is-done"><i class="dot"><i class="ico" data-icon="ticket"></i></i><b class="en">to-tickets</b></li>
+          <li class="is-done"><i class="dot"><i class="ico" data-icon="code-xml"></i></i><b class="en">implement</b></li>
+          <li class="is-done"><i class="dot"><i class="ico" data-icon="search-check"></i></i><b class="en">review</b></li>
+        </ol>
+      </div>
+    </div>
+    <p class="cap in" style="--i:6">وفي الآخر: <b>النشر</b> على <span class="en">Vercel</span> أو <span class="en">VPS</span></p>
+  </section>
+
+  <!-- 44 · the repo and questions -->
+  <section class="slide s-end">
+    <div class="bigqr pop" style="--i:0"><i class="sq"><i class="logo" data-logo="qr"></i></i><p>github.com/alzubair-alojali/build-system-with-ai</p></div>
+    <div class="col">
+      <p class="kicker in" style="--i:1">الختام</p>
+      <h2 class="in" style="--i:2">أسئلة؟</h2>
+      <p class="sub in" style="--i:3">البرزنتيشن والـ <b class="en">handbook</b> في الـ <b class="en">repo</b></p>
+      <ul class="meta in" style="--i:5">
+        <li class="surface"><i class="ico" data-icon="user"></i>الزبير الاوجلي</li>
+        <li class="surface"><i class="ico" data-icon="globe"></i><span class="en">alzubair.dev</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- The break. Not part of the running order: the B key, or the button in the presenter window, shows and hides it. -->
+  <section class="slide s-break">
+    <div class="cup in" style="--i:0" aria-hidden="true"><span></span><span></span><span></span><i class="sq p"><i class="ico" data-icon="coffee"></i></i></div>
+    <h2 class="big in" style="--i:1">استراحة</h2>
+    <p class="note in" style="--i:3"><i class="ico" data-icon="timer"></i>10 دقايق</p>
+  </section>
+
+</main>
+<script>
+/* The small map at the bottom of every stage opener. One list, so the stages can never drift apart. */
+(function () {
+  var NODES = [
+    ['setup', 'settings', 'setup'], ['grill', 'message-circle-question-mark', 'grill'], ['prd', 'file-text', 'PRD.md'],
+    ['plan', 'list-checks', 'plan.md'], ['design', 'palette', 'التصميم', 1],
+    ['grill2', 'message-circle-question-mark', 'grill'], ['spec', 'file-code', 'to-spec'], ['tickets', 'ticket', 'to-tickets'],
+    ['implement', 'code-xml', 'implement'], ['review', 'search-check', 'review'], ['deploy', 'rocket', 'النشر', 1]
+  ];
+  var HERE = { 1: ['setup'], 2: ['grill', 'prd'], 3: ['plan'], 4: ['design'], 5: ['grill2', 'spec', 'tickets'], 6: ['implement'], 7: ['review'], 8: ['deploy'], 9: [] };
+  document.querySelectorAll('.mini[data-stage]').forEach(function (list) {
+    var here = HERE[list.dataset.stage] || [], first = NODES.length;
+    NODES.forEach(function (n, k) { if (here.indexOf(n[0]) > -1 && k < first) first = k; });
+    list.innerHTML = NODES.map(function (n, k) {
+      var cls = here.indexOf(n[0]) > -1 ? 'is-here' : (k < first ? 'is-done' : '');
+      if (k === 5 || k === 10) cls += ' gap';
+      return '<li class="' + cls + '"><i class="dot"><i class="ico" data-icon="' + n[1] + '"></i></i><b class="' + (n[3] ? 'ar' : 'en') + '">' + n[2] + '</b></li>';
+    }).join('');
+  });
+})();
+</script>
+<script src="assets.js?v=7"></script>
+<script src="fx.js?v=7"></script>
+<script src="deck.js?v=7"></script>
+</body>
+</html>

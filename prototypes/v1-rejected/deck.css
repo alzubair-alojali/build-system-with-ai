@@ -1,0 +1,32 @@
+/* Shared scaffolding for the design directions.
+   A fixed 1920x1080 stage is scaled to the window by deck.js. */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; overflow: hidden; background: var(--bg, #000); }
+body { cursor: default; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+
+.stage {
+  position: fixed; left: 50%; top: 50%;
+  width: 1920px; height: 1080px;
+  transform-origin: center; overflow: hidden;
+  background: var(--bg); color: var(--ink);
+}
+.slide { position: absolute; inset: 0; visibility: hidden; opacity: 0; }
+.slide.is-active { visibility: visible; opacity: 1; }
+
+/* Latin terms inside Arabic text: isolated so punctuation and arrows stay put. */
+.en { direction: ltr; unicode-bidi: isolate; font-family: var(--f-en, inherit); }
+
+/* Build steps: hidden until the presenter reaches them. */
+[data-step] { opacity: 0; }
+[data-step].on { opacity: 1; }
+
+/* The travelling highlight on the workflow map. Positioned by deck.js. */
+[data-marker] { position: absolute; left: 0; top: 0; pointer-events: none; opacity: 0; }
+[data-marker].is-on { opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important; animation-delay: 0s !important;
+    transition-duration: .01ms !important; transition-delay: 0s !important;
+  }
+}
